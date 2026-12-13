@@ -1,0 +1,603 @@
+#+title: 004 — ct ring latency: test kinds =ring= and =c2c=
+#+date: [2026-12-14 Mon]
+#+startup: content
+#+todo: TODO | DONE
+
+- This adds two test kinds to *ct* (plan 002):
+  - =ring=: how long a message takes to get from M writer processes to N reader processes on one machine.
+    - The main subject is our own *shared-memory ring* (=medium: shm=).
+    - Aeron and WebSocket run the same runs as *comparison media*.
+  - =c2c=: the core-to-core hand-off floor the ring is judged against.
+- This file is the whole brief. Read all of it before writing code.
+  - *MUST* = do exactly that.
+  - *Open choice* = pick the simplest option that works; record it in =DECISIONS.org=.
+- It builds on what ct already has; do not rebuild it:
+  - =ct-core= (one C++ binary, =--test <kind>=), =ct/kinds/<kind>.py=, YAML testsuites, =ct run / plan / show=;
+  - =hostinv= (plan 003): topology, inventory per suite, snapshot + drift per run;
+  - the =write= kind (plan 001): its results choose the ring's fill and prefault ([[*6.6 Pre-fault and memory][§6.6]], [[*6.7 Payload fill][§6.7]]).
+- Changes from the first draft (the standalone "c3" spec), decided 2026-12-14:
+  - names fit ct ([[*2. Names in ct][§2]]);
+  - ring size 128 MiB by default and configurable (=ring_bytes=); the ring wraps;
+  - runs are sized in *bytes*, not messages or seconds (=bytes=, =warmup_bytes=);
+  - every shipped testsuite uses =rate: max= + =policy: block= for now; =rate= stays a key;
+  - =overwrite= policy, SBE encoding: later;
+  - prefault with =MADV_POPULATE_WRITE=, not =MAP_POPULATE= (plan 001 finding);
+  - the TCP node agent is kept.
+
+
+* 1. Motive
+- Goal: know, with numbers we trust:
+  - *what* it costs to move one message from a writer's core to a reader's core;
+  - *why* it costs that: cache-line transfers, CCD crossings, back-pressure, queueing.
+- Questions it MUST answer:
+  1. What is the latency floor for a hand-off between two cores? Same L3 (CCD), different L3, SMT siblings.
+  2. How close does the ring get to that floor, at each message size from 64 B to 64 KiB?
+  3. What does each ring design choice cost? Commit mode, slot alignment, framing, batch size, window, fill.
+  4. What happens under load? Saturation; fan-out to many readers; M writers x N readers.
+  5. How do Aeron IPC / UDP and WebSocket compare at an *equal window*?
+- Explainable results, recorded automatically next to every number: exact CPUs, hardware counters, machine state.
+  - "it was faster" is not an answer; "the reader pulled 2.95 lines per message from the other CCD" is.
+- Grafana-style plots (time on x) in marimo: every run MUST emit a per-interval time series, not only a summary.
+- Portability: one testsuite runs on any Linux x86-64 host; runs that don't fit the host are skipped, not failed. ARM later.
+- Note on =rate: max= + =block= (the current default): =e2e= and =transit= then mostly measure how full the
+  ring is (≈ bytes in flight ÷ throughput). Questions 1–2 are answered by =c2c= and, later, paced runs.
+
+* 2. Names in ct
+| First draft (c3)               | ct                                                                 |
+|--------------------------------+--------------------------------------------------------------------|
+| =c3= CLI                       | =ct= (=ct run=, =ct plan=, =ct agent=, =ct topology=, =ct run-info=) |
+| =c3_worker=                    | =ct-core --test ring --role writer\vert{}reader ...=                    |
+| =c3_c2c=                       | =ct-core --test c2c ...= (kind =c2c=, run through a testsuite)       |
+| =c3_ringtest=                  | CTest =test_ring= (+ a TSan build)                                 |
+| =C3_NATIVE=, =C3_OUTPUT=       | =CT_NATIVE=, =CT_OUTPUT= (exist)                                   |
+| =/dev/shm/c3-*=, ="C3RING03"=  | =/dev/shm/ct-<run_id>-w<i>=, ="CTRING01"=                          |
+| §12 host facts (minimum)       | hostinv (exists)                                                   |
+| =topology.hosts=               | =host:= block of the testsuite, plus =agents:= ([[*13. Testsuites][§13]])                       |
+| =results/c2c/<host>.csv=       | =results/<suite>/...= like every kind; the notebook finds c2c runs by =test= |
+
+** Glossary
+| Term       | Meaning                                                                                                   |
+|------------+-----------------------------------------------------------------------------------------------------------|
+| Medium     | How bytes travel: =shm= (our ring), =aeron_ipc=, =aeron_udp=, =uws=; later =tcp=, =udp=                   |
+| Writer     | A process that publishes exactly one stream                                                               |
+| Stream     | One writer's message sequence: one ring, one Aeron stream id, one WebSocket server                        |
+| Reader     | A process that subscribes to one or more streams                                                          |
+| Delivery   | One message received by one reader. A message read by 3 readers = 3 deliveries                            |
+| Message    | =msg_size= bytes = *message header (32 B) + payload*. =msg_size= always includes the header               |
+| Framing    | Bytes a medium adds around a message. Never counted in =msg_size=                                         |
+| Slot       | One fixed-size cell of the ring: framing + message, rounded up to =slot_align=                            |
+| Window     | Bytes one writer may have in flight (published, not yet consumed by the slowest reader)                   |
+| L3 group   | CPUs that share one L3 cache. On AMD = a CCD. Read from sysfs, never hard-coded                           |
+| Placement  | Which CPU each process and driver thread runs on                                                          |
+| Run        | One parameter set of one kind (here: M writers x N readers, one medium, one placement)                    |
+| Testsuite / group | As in ct (plan 002)                                                                                |
+| Node agent | Long-running process per host that spawns, pins and collects =ring= workers                               |
+
+* 3. Toolchain and build
+- As ct: C++20, LLVM 21 + libc++ from the flake, CMake + Ninja, =-O3 -march=native= (=-DCT_NATIVE=OFF= = portable build).
+- =ct-core --version= JSON gains the Aeron version *and its store path* (packaged version strings can lie).
+- New dependencies (flake):
+  - Aeron C client + C media driver =aeronmd= (=aeron-cpp= in nixpkgs, 1.50.x). The =aeronmd= on =PATH= MUST be the flake's.
+  - uWebSockets + uSockets as pinned source inputs (not in nixpkgs).
+- Python: as ct (typer, rich, pydantic v2, polars, pytest). Notebook: marimo + polars + plotly.
+- Traps (still true): =NIX_ENFORCE_NO_NATIVE=0=; use the flake's libc++ =$CXX=; =nix develop -c= resets =PYTHONPATH=.
+
+* 4. Architecture
+#+begin_example
+          control plane: TCP, JSON lines, never on measured cores
+  +-------------+   testsuite.yaml -> runs -> agents -> results/
+  | ct run      |   (runner: one run at a time)
+  +------+------+
+         |
+  +------v------+      one per host, long-running, pinned to agent_cpu
+  | ct agent    |
+  +------+------+
+         | spawns + pins, barrier, collects
+  ct-core --test ring --role writer / reader, aeronmd
+         \____ data plane: the medium under test ____/
+#+end_example
+
+- =ring= runs go through the agent. =c2c= (and =write=, =latency=) stay one pinned =ct-core= process spawned by the runner.
+
+** 4.1 Controller (=ct run=)
+- As ct: load testsuite → validate → expand → plan → run one at a time → write results.
+- Plan places every =ring= run; a run that doesn't fit gets =skipped: needs N cores in one L3 group, host has M=.
+- Resume: runs whose folder has =status ok= are kept (=--force= re-runs).
+- A worker error or timeout makes the run =failed: <reason>=; cleanup always runs; the suite continues.
+- =ct run= starts a local agent when none is listening on the host's =control_port= (unless =--no-spawn=), and stops it at the end.
+
+** 4.2 Node agent (=ct agent=)
+- Listens on =control_port= (default 7000); pinned to =agent_cpu=.
+- Per run:
+  - start =aeronmd= when needed (pinned, own =AERON_DIR=/dev/shm/ct-aeron-<run_id>=);
+  - create rings? No: the *writer* creates its ring (first touch on its own core); the agent only names it;
+  - spawn workers pinned to their CPUs; run the barrier; forward the start time;
+  - return result files (a tar, base64 in the reply, or a path when the agent is local);
+  - take a hostinv snapshot at prepare and at end.
+- Cleanup MUST verify nothing is left: no worker processes, no =/dev/shm/ct-<run_id>-*=, no Aeron dir.
+
+** 4.3 Control protocol
+- JSON lines over TCP, =TCP_NODELAY=. Every request gets exactly one reply.
+- Requests: =hello=, =prepare= (run spec), =start=, =wait= (until workers done or timeout), =collect=, =cleanup=, =shutdown=.
+- Every request and reply carries =run_id=; a reply for another run id is an error, never taken for the current run.
+- Never use a medium under test for control.
+
+** 4.4 Worker protocol (agent ↔ =ct-core --test ring=, stdin/stdout, one line each)
+#+begin_example
+worker -> agent   READY {"tsc_hz":..., "perf_counters":0|1, "cpu":N}
+agent  -> worker  START <realtime_ns>
+worker -> agent   DONE {...summary JSON...}  |  DONE {"status":"failed","reason":"..."}
+#+end_example
+- Start time: a =CLOCK_REALTIME= time ~300 ms in the future; workers sleep until 2 ms before it, then spin.
+- Ordering:
+  - shm: writers start first and create their rings (READY = ring created + pre-faulted), then readers
+    (READY = registered in every ring they read). Writers publish only after START.
+  - Aeron: readers are READY when every subscribed stream has an image.
+  - uws: writers are servers (READY = listening), readers connect (READY = handshake done with every server).
+- Pinning: workers refuse to run without =--cpu=; they pin themselves before allocating or touching shared
+  memory; they report =sched_getcpu()=.
+
+** 4.5 Run states (same for every medium)
+| State   | What happens                                                                            |
+|---------+-----------------------------------------------------------------------------------------|
+| PREPARE | start driver, spawn workers, create + pre-fault rings / streams                         |
+| READY   | barrier: every worker READY                                                             |
+| WARMUP  | first =warmup_bytes= of each stream; recorded, marked =warmup=                          |
+| MEASURE | the next =bytes= of each stream (or until =max_s=); only this counts in headline numbers |
+| DRAIN   | writers send an END message; readers finish when every stream ended (=drain_timeout_ms=) |
+| COLLECT | agent returns result files                                                              |
+| CLEANUP | kill leftovers, stop driver, delete shm; verify nothing is left                         |
+
+* 5. Message schema
+** 5.1 Layers
+| Layer             | Owner                         | Size                                                                    | In =msg_size=? |
+|-------------------+-------------------------------+-------------------------------------------------------------------------+----------------|
+| Message header    | ct, identical on every medium | 32 B                                                                    | yes            |
+| Payload           | ct                            | =msg_size - 32=                                                         | yes            |
+| Ring framing      | =shm=                         | 0 B (=framing: inline=, default) or 16 B (=framing: separate=)          | no             |
+| Aeron framing     | Aeron                         | 32 B data frame header; frame aligned to 32 B                           | no             |
+| WebSocket framing | RFC 6455                      | 2 B (≤125 B), 4 B (≤64 KiB), 10 B above; +4 B mask client→server only   | no             |
+
+- =runs.csv= records =msg_size=, =header_bytes= (32), =payload_bytes=, =framing_bytes=, =slot_bytes= (shm) or
+  =frame_bytes= (Aeron), and =lines_per_msg= (cache lines one message occupies in the medium's buffer).
+
+** 5.2 Message header (32 B, little-endian, every medium)
+#+begin_src c++
+struct MsgHeader {          // offset
+  uint64_t seq;             //  0  0,1,2,... per writer. In the ring (framing: inline) this is also the commit word
+  uint64_t t_sched;         //  8  TSC: scheduled send time (paced) or first attempt (rate = max)
+  uint64_t t_commit;        // 16  TSC: taken just before the commit store
+  uint32_t len;             // 24  msg_size of this message (header included)
+  uint16_t writer_id;       // 28
+  uint16_t flags;           // 30  bit 0: END (end of stream)
+};
+static_assert(sizeof(MsgHeader) == 32);
+#+end_src
+- Minimum =msg_size= = 32. Payload: every byte = =seq & 0xff=; the reader checks every byte (catches torn
+  messages, and touches the data like a real consumer).
+- =len= is in the header so variable sizes fit later; for now =len == msg_size=.
+- END: =flags = END=, a normal =seq=, not counted in any metric.
+- The layout is SBE-like (fixed offsets, written in place). Real SBE codecs (=encode: sbe=) are later.
+
+* 6. The shm ring
+** 6.1 Shape
+- Single writer, multiple readers, broadcast; each reader has its own cursor.
+- One ring per writer in one POSIX shm segment =/dev/shm/ct-<run_id>-w<i>= (tmpfs, RAM).
+- A reader of several writers polls their rings round-robin, =poll_limit= messages per ring per turn.
+- Busy-poll only; keep a =wait_strategy= field in the control line for futex / eventfd later.
+
+** 6.2 Segment layout (byte-exact)
+#+begin_example
+offset 0      ControlLine   (64 B)   magic "CTRING01", version, policy, commit, framing,
+                                     slot_size, slot_count, msg_size, batch, window_slots, writer_pid, created_tsc
+offset 64     WriteLine     (64 B)   write_seq (u64): next seq to be published (batch commit; slot commit: advisory)
+offset 128    ReadyLine     (64 B)   ready (u32), writer_heartbeat (u64, TSC, updated every interval)
+offset 192    ReaderCursor[max_readers]  (64 B each, x pad_lines)
+                 next_seq (u64), active (u32), reader_pid (u32), heartbeat (u64)
+offset H      Slots[slot_count]     H rounded up to 4096 so slot 0 starts a page
+#+end_example
+- =max_readers= default 64. Every field one side writes and the other reads has its own line; =alignas(64)= + =static_assert=.
+- =pad_lines: 2= puts each hot line on its own 128 B pair (adjacent-line prefetch); measure whether it matters.
+- Segment size = =H + slot_count * slot_size=, rounded up to the page size in use.
+
+** 6.3 Slot, size, wrap
+| =framing=          | Slot contents                                          | =slot_size=                           |
+|--------------------+--------------------------------------------------------+---------------------------------------|
+| =inline= (default) | message; header =seq= = commit word                    | =round_up(msg_size, slot_align)=      |
+| =separate=         | =SlotHeader {u64 ver; u32 len; u32 pad}= then message  | =round_up(16 + msg_size, slot_align)= |
+- =slot_align= ∈ {16, 32, 64, 128, 256}, default 64. =inline= + =slot_align < 32= is invalid.
+- *=ring_bytes=* (default =128m=): =slot_count = ring_bytes / slot_size= (floor), at least 2.
+  - =slot_count= need not be a power of two: writer and readers keep a running slot index that wraps to 0
+    (=if (++i == slot_count) i = 0=), no division, no mask.
+  - Messages beyond =ring_bytes= wrap: writing 1 GiB through a 128 MiB ring = 8 laps.
+- *=window=* (optional, bytes): the writer blocks when =seq - min_reader_seq >= window_slots=,
+  =window_slots = clamp(window / slot_size, 1, slot_count)=. Unset = =slot_count= (the whole ring).
+
+** 6.4 Commit protocol (memory ordering is part of the spec)
+- =store_rel= = release store, =load_acq= = acquire load, =EMPTY = ~0ull=. Slots start =EMPTY= (inline) or =ver = 0= (separate).
+
+*=commit: slot=* (default) --- every message is its own hand-off.
+#+begin_example
+writer publish(s):
+  wait-free check: if s - cached_min >= window_slots: refresh cached_min from active cursors;
+                   still full -> return BackPressured
+  write payload, then header fields except seq / commit word
+  t_commit = rdtsc(); header.t_commit = t_commit
+  [fill: nt] sfence          // NT stores are not ordered by a release store
+  store_rel(slot.commit, PUBLISHED(s))
+  (write_seq is stored once per interval only, for late joiners)
+
+inline:   PUBLISHED(s) = s       separate: PUBLISHED(s) = 2*s + 2
+
+reader poll(next):
+  c = load_acq(slot.commit)
+  c == PUBLISHED(next)            -> message ready
+  otherwise                       -> not yet
+#+end_example
+- With =block=, a slot is never rewritten while a reader still needs it, so no BUSY marker is needed. (Overwrite later adds one.)
+- Inline: =EMPTY = ~0= never equals a real =seq=; a slot from the previous lap holds =next - slot_count= ≠ =next=.
+
+*=commit: batch=* --- the writer fills =batch= slots, then publishes them with one =store_rel(write_seq)=.
+- It flushes early when it has nothing more to send (end of stream; paced: nothing due).
+- The reader =load_acq(write_seq)= once, reads every slot below it, stores its cursor once per poll.
+- Slots still carry =seq= (inline), so the reader checks it; a wrong =seq= = corrupt.
+
+*Policy =block=* (the only one for now; =overwrite= is later and =skipped: not implemented=):
+- The writer never reuses a slot until every *live* reader has moved past it.
+- Reader cursor =store_rel(next_seq)= after it is done with the slot: slot commit every =cursor_every= messages
+  (default 1; 16 / 64 to measure the saving); batch commit once per poll.
+- The writer keeps =cached_min= and re-reads cursors only when it thinks the ring is full.
+- Copy length: the reader clamps to =msg_size= from the control line before trusting =len= from a slot.
+
+** 6.5 Reader join, leave and liveness
+- Join: claim the cursor index the agent gives; =next_seq= = current write position (=write_seq=, which the writer
+  keeps exact until START); store =reader_pid=; =store_rel(active = 1)=. Leave: =active = 0=.
+- *Dead readers MUST NOT block the writer forever*:
+  - readers update =heartbeat= every interval (100 ms);
+  - when back-pressured for longer than =dead_reader_ms= (default 2000), the writer checks =kill(reader_pid, 0)=
+    and the heartbeat age of the blocking cursor; a dead reader is set =active = 0= and the run flagged =reader_died=.
+- The writer heartbeat lets readers detect a dead writer (=writer_died=, run failed).
+
+** 6.6 Pre-fault and memory
+- The writer creates the segment, then pre-faults every page with =madvise(MADV_POPULATE_WRITE)=, falling back to a
+  write per page. *Not* =MAP_POPULATE=: on shared 4 KiB mappings it leaves every page's first write ~110 ns slower
+  (plan 001, =results/archive/2026-12-13-map-populate/=).
+- Then one =memset= pass sets every slot to =EMPTY= / =ver = 0=.
+- Verify =getrusage= minor faults during MEASURE = 0 on every worker; record the number.
+- =pages: 4k | thp | 2m | 1g=:
+  - =thp=: =madvise(MADV_HUGEPAGE)= on the =/dev/shm= mapping; needs =shmem_enabled= ≠ =never=. Record
+    =ShmemPmdMapped= fraction from smaps.
+  - =2m= / =1g=: segment on a hugetlbfs mount (=host.hugetlbfs_2m= / =_1g=); the reader opens the same path.
+  - Unavailable → =skipped: <reason>=, never a crash. =1g= needs =ring_bytes + header= ≤ the reserved pages.
+
+** 6.7 Payload fill
+- =fill: memset= (default): the writer builds the message *in place in the slot*: header then =memset= of the payload.
+- =fill: memcpy=: build the message in a staging buffer, then =memcpy= it into the slot (a real producer's extra copy).
+  - plan 001: =memcpy= is as fast as any copy at 256 B (11.8 ns); an inlined AVX-512 copy is ~12 % faster at 1 KiB.
+- =fill: loop= (plain u64 store loop), =fill: rep_stosb=.
+- =fill: nt=: AVX non-temporal stores + =sfence= per commit (per batch with =commit: batch=). Readers miss in
+  every cache by design; with one fence per message it costs ~97 ns (plan 001). A trade-off to measure, not a bug.
+- Header stores come after the payload; the commit store comes last.
+
+** 6.8 Ring parameters (all appear in =runs.csv=)
+| Key              | Default   | Values                                              |
+|------------------+-----------+-----------------------------------------------------|
+| =ring_bytes=     | =128m=    | ≥ 2 slots                                           |
+| =window=         | unset     | bytes in flight; unset = whole ring                 |
+| =commit=         | =slot=    | =slot=, =batch=                                     |
+| =batch=          | 1         | 1..=slot_count/2= (only with =commit: batch=)       |
+| =policy=         | =block=   | =block= (=overwrite= later)                         |
+| =framing=        | =inline=  | =inline=, =separate=                                |
+| =slot_align=     | 64        | 16..256, power of two                               |
+| =cursor_every=   | 1         | 1, 16, 64 (=commit: slot= only)                     |
+| =pad_lines=      | 1         | 1, 2                                                |
+| =pages=          | =4k=      | =4k=, =thp=, =2m=, =1g=                             |
+| =fill=           | =memset=  | =memset=, =memcpy=, =loop=, =rep_stosb=, =nt=       |
+| =poll_limit=     | 64        | messages per ring per poll turn                     |
+| =max_readers=    | 64        |                                                     |
+| =dead_reader_ms= | 2000      |                                                     |
+
+* 7. Window: equal across media
+- =window= = bytes one writer may have in flight. When set, it is the same on every medium:
+  - =shm=: =window_slots= ([[*6.3 Slot, size, wrap][§6.3]]); the ring itself stays =ring_bytes=;
+  - Aeron:
+    - publication window (=AERON_IPC_PUBLICATION_TERM_WINDOW_LENGTH= / =AERON_PUBLICATION_TERM_WINDOW_LENGTH=) = =window=;
+    - UDP receiver window =AERON_RCV_INITIAL_WINDOW_LENGTH= = =window=;
+    - =term_length= = smallest power of two ≥ 2 × window (min 64 KiB): Aeron caps the window at term_length / 2;
+    - =socket_buf= ≥ window;
+  - =uws=: =ws_max_backpressure= = =window=.
+- Unset: each medium keeps its own: the ring =ring_bytes= (128 MiB in flight), Aeron =term_length= (default
+  =32m=: a 96 MiB log of 3 terms, at most 16 MiB in flight), uws =4m=.
+  - Aeron's log is always 3 terms of a power of two: it can't be exactly 128 MiB.
+- Record the derived =buffer_bytes= (memory) and =window_bytes= (in flight) per run.
+- Why: at =rate: max=, latency ≈ window ÷ throughput, so unequal windows decide the ranking.
+  Suites that compare media MUST set =window=.
+
+* 8. Latency: what is measured, from whose side, and whether blocked time counts
+This is the section most likely to be got wrong. Implement it exactly.
+
+** 8.1 The old behaviour (do not copy)
+- One TSC stamp per message, subtracted by the reader. Paced: the stamp was the scheduled time (back-pressure
+  counted). =rate: max=: each failed attempt re-took the stamp (blocked time did not count). One column, two meanings.
+
+** 8.2 Timestamps (TSC ticks; ns via the calibrated =tsc_hz=)
+| Name        | Taken by | When                                                                                         |
+|-------------+----------+----------------------------------------------------------------------------------------------|
+| =t_sched=   | writer   | Paced: =t0 + seq * period=. =rate: max=: equal to =t_attempt=. In the header                 |
+| =t_attempt= | writer   | The first =publish= call for this =seq= (kept locally)                                       |
+| =t_commit=  | writer   | Just before the commit store / =write_seq= store / Aeron commit / uws cork write. In the header |
+| =t_recv=    | reader   | =rdtsc= when the poll first hands this message over, *before* verify or copy; one per message  |
+- =rdtsc= (not =rdtscp=) on the hot path. =t_commit= is read before the release store, which can't move above it.
+- Calibrate =tsc_hz= against =CLOCK_MONOTONIC_RAW= over 200 ms, median of 5; record it.
+  Refuse to run without =constant_tsc= + =nonstop_tsc=.
+- Record =stamp_overhead_ns= (min / median of 1M back-to-back =rdtsc= pairs). Do not subtract it.
+- =commit: batch=: =t_commit= is per message, so the wait for the batch to fill shows in =transit=. Say so in reports.
+- Same host only: TSCs of two hosts are not comparable ([[*20. Later][§20]]).
+
+** 8.3 Metrics (each its own histogram and columns)
+| Metric           | Formula                | Side   | Blocked time included?                                       | Per      |
+|------------------+------------------------+--------+--------------------------------------------------------------+----------|
+| =e2e= (headline) | =t_recv - t_sched=     | reader | *yes*: lag, back-pressure wait, time in buffer, reader backlog | delivery |
+| =transit=        | =t_recv - t_commit=    | reader | *no*: time in the medium + waiting for the reader to reach it | delivery |
+| =wait=           | =t_commit - t_attempt= | writer | *is* the blocked time (full ring / Aeron window / uws limit)  | message  |
+| =lag=            | =t_attempt - t_sched=  | writer | how late the writer first tried (0 at =rate: max=)            | message  |
+- Identity: =e2e = lag + wait + transit= per delivery. A test checks it on a real run (within histogram error).
+- =transit= is "how long the message stayed in the ring": the writer's stamp in the message, the reader's own stamp on arrival.
+- Rules:
+  - Headline = =e2e=, reader's side. Columns always prefixed: =e2e_p50=, =transit_p99=, ...
+  - Readers record =e2e= and =transit=; writers record =wait= and =lag=.
+  - Paced writer behind schedule sends the backlog back to back, each with its original =t_sched=.
+  - =rate: max=: =e2e= ≈ queueing ≈ window ÷ throughput; reports say so next to the number.
+  - Phase is decided per message by its =seq= (=seq < warmup_msgs= → =warmup=), on both sides.
+  - uws =ws_batch=: =t_commit= = when the message enters the cork buffer, so corking delay lands in =transit=.
+  - Aeron UDP: driver sender and receiver threads are inside =transit=.
+  - Merge every reader-stream histogram into the run histogram; keep per reader-stream histograms in =raw/=.
+
+** 8.4 Histogram
+- Our own log-linear (HdrHistogram-style): < 1.6 % relative error; ns, 1 ns .. 60 s; no allocation on the hot path.
+- One per interval (reset each interval, for the time series), plus one per run (MEASURE only).
+- Saved as CSV buckets =low_ns,high_ns,count=; Python merges by adding counts.
+
+** 8.5 Throughput, loss, corruption
+- Writer: =tx_msgs=, =tx_bytes=, =backpressure= (failed publish attempts).
+- Reader, per stream: =rx_msgs=, =rx_bytes=, =lost= (sequence gaps), =corrupt=, =empty_polls=.
+- =read_mode=: =checksum= (default, verify every payload byte in place) or =copy= (memcpy out, then verify).
+- Rates over MEASURE: msgs/s and GB/s per writer, per reader, total.
+
+* 9. Run size: bytes, not messages
+| Key                | Default | Meaning                                                                         |
+|--------------------+---------+---------------------------------------------------------------------------------|
+| =bytes=            | =1g=    | message bytes each writer sends in MEASURE (=msg_size= units; framing excluded) |
+| =warmup_bytes=     | =128m=  | message bytes before MEASURE (default = one lap of the default ring)            |
+| =max_s=            | 10      | a writer stops MEASURE early after this long; the run is flagged =truncated=    |
+| =interval_ms=      | 100     | time-series interval                                                            |
+| =drain_timeout_ms= | 3000    |                                                                                 |
+- =msgs = ceil(bytes / msg_size)=, =warmup_msgs = ceil(warmup_bytes / msg_size)=.
+- Slow media (uws at 64 B ≈ 20 MB/s) end by =max_s=, not by =bytes=: the flag says so.
+
+* 10. Placement: CPUs, L3 groups (CCDs), SMT
+** 10.1 Topology
+- From =hostinv.topology()= (sysfs): =l3_groups=, =smt_siblings=, =physical_cores_by_l3=, =numa_nodes=.
+  =topology(root=...)= runs on saved trees for tests.
+
+** 10.2 Placement names
+| Name          | Writers                   | Readers                                                     | Aeron driver          |
+|---------------+---------------------------+-------------------------------------------------------------+-----------------------|
+| =same_l3=     | group 0                   | group 0                                                     | group 0               |
+| =cross_l3=    | group 0                   | group 1                                                     | group 0 (writer side) |
+| =spread=      | writer i on group =i % G= | reader j on group =(j+1) % G=                               | group 0               |
+| =smt_sibling= | group 0                   | reader j on the SMT sibling of writer =j % M= (needs N ≤ M) | group 0               |
+| =explicit=    | =cpus_writers: [..]=      | =cpus_readers: [..]=                                        | =cpus_driver: [..]=   |
+- Rules:
+  - Only the first hardware thread of each core, except =smt_sibling= readers.
+  - Never use the agent's CPU, =reserve_cpus=, or by default the *first core of each group* (=skip_first_core: true=), or their siblings.
+  - The SMT sibling of every used CPU stays idle, except in =smt_sibling= runs.
+  - =explicit= CPUs are checked against the same rules; a violation is a schema error with the reason.
+  - Not enough cores → =skipped=; =cross_l3= on a one-group host → =skipped: one L3 group=.
+- =agent_cpu: auto= = last physical core of the last L3 group.
+- Record exact CPUs per process and their L3 groups in =run.json= and =runs.csv= (=writer_cpus=, =reader_cpus=,
+  =driver_cpus=, =writer_l3=, =reader_l3=).
+- Placement invariant tests: no CPU twice, no reserved / agent CPU, correct groups, on made-up topologies
+  (2-CCD Zen, 1-L3 Intel P/E, 2-socket Xeon, 8-CCD EPYC, single-L3 Graviton) and saved real hosts.
+
+** 10.3 The floor: kind =c2c=
+- Two threads pinned to CPUs A and B ping-pong: A writes =lines= lines then a flag; B reads every line, then answers.
+- one-way = round trip / 2; =round_trips= (default 1M); report min / p50 / p99 / p999 in ns.
+- Keys: =placement= (=same_l3=, =cross_l3=, =smt_sibling=, =matrix=), =lines= (1, 2, 4 .. 1024 = 64 B .. 64 KiB).
+  - =matrix=: every pair of usable physical cores, fewer round trips per pair; result =matrix.csv= (heatmap).
+- The notebook draws ring =transit_p50= against =c2c= for the same placement and =lines_per_msg=.
+- Shipped: =testsuites/c2c.yaml=.
+
+* 11. Comparison media
+All media implement one interface; the worker has no medium-specific logic beyond setup.
+#+begin_src c++
+enum class PubResult { Ok, BackPressured, NotConnected, Error };
+// fill(uint8_t* dst) writes header + payload in place; called only when space exists.
+template <class Fill> PubResult publish(size_t len, Fill&& fill);
+void flush();                                         // publish a partly filled batch
+template <class H> int poll(H&& handler, int limit);  // handler(const uint8_t*, size_t)
+#+end_src
+- =publish= never spins internally: it returns =BackPressured= and the worker loop retries. That is how =wait= is measured.
+
+** 11.1 =aeron_ipc= / =aeron_udp=
+- Aeron *C API* (=aeronc.h=, =libaeron=); agent-invoker mode, =do_work= from the worker loop.
+- Writer i: one exclusive publication, stream id =1000 + i=; channel =aeron:ipc= or
+  =aeron:udp?endpoint=127.0.0.1:<udp_port_base + i>=, with =term-length= from the run.
+- Publish: =try_claim= when the message fits one frame, else =offer=.
+- Reader: fragment assembler only when the message exceeds the max payload.
+- Media driver: the C =aeronmd=, one per host per run: =AERON_DIR=/dev/shm/ct-aeron-<run_id>=; threading
+  =dedicated= / =shared=; idle =noop= / =spin=; =AERON_TERM_BUFFER_SPARSE_FILE=false=,
+  =AERON_PRE_TOUCH_MAPPED_MEMORY=true=; driver threads pinned per placement; env names checked against the linked version.
+- Pitfalls: =aeronmd= rejects =AERON_RCV_INITIAL_WINDOW_LENGTH= above =SO_RCVBUF= (raise =socket_buf= with the window;
+  =net.core.rmem_max= may need raising in nix-config); UDP receivers keep their own log, so memory doubles.
+
+** 11.2 =uws= (WebSocket over loopback TCP)
+- uWebSockets + uSockets; no TLS, no compression.
+- Writer: one server per writer on =ws_port_base + i=, event loop turned with zero-timeout passes (busy-spin).
+  =ws_batch= messages corked into one write per reader; =ws_max_backpressure= bytes per reader.
+- Reader: minimal RFC 6455 client: blocking connect + handshake, then non-blocking =recv=, in-place frame parsing.
+- Unbatched it tops out near 300k sends/s (one syscall each). That is the medium, not a bug.
+
+** 11.3 Later: =tcp=, =udp=. The interface MUST NOT need changing for them.
+
+* 12. Perf modes
+| Mode       | What                                                                                                    | Use                      |
+|------------+---------------------------------------------------------------------------------------------------------+--------------------------|
+| =off=      | nothing                                                                                                 | headline latency         |
+| =counters= | in-process =perf_event_open= (ct's =Counters=): cycles, instructions, LLC misses, dTLB misses; per interval | default                |
+| =stat=     | the agent wraps each worker in =perf stat=, incl. fill-source events (AMD =ls_any_fills_from_sys.*=)    | lines pulled per message |
+| =record=   | =perf record -g --user-callchains= + report text                                                        | where cycles go          |
+- Headline numbers only from =off= / =counters=. Per-message counter numbers only from =rate: max= runs.
+- A counter that can't be opened is recorded as unavailable; the run never fails over it.
+- =getrusage= per worker at start and end of MEASURE: minor / major faults, voluntary / involuntary context switches;
+  any > 0 is a flag on the run.
+
+* 13. Testsuites
+- ct's format (plan 002): =test: ring= / =test: c2c=, =defaults=, =groups= with =matrix=; =file:line= errors.
+- New, for =ring=:
+  - per-group sub-matrices on a key's value, applied only to runs with that value:
+    #+begin_src yaml
+    when:
+      medium: { uws: { ws_batch: [1, 64] } }
+      commit: { batch: { batch: [8, 64] } }
+    #+end_src
+  - keys that don't apply are dropped before hashing (=batch= with =commit: slot=, ring keys on Aeron, Aeron keys on shm),
+    so there are no duplicate runs; adding a key with its default value MUST NOT change existing ids.
+  - =host:= gains =agent_cpu= (=auto=), =control_port= (7000), =skip_first_core= (true).
+- Example:
+#+begin_src yaml
+# testsuites/ring-latency.yaml
+name: ring-latency
+description: shm ring, 1x1, rate max + block, 64 B .. 64 KiB, three placements.
+defaults:
+  test: ring
+  medium: shm
+  writers: 1
+  readers: 1
+  repeats: 1
+  bytes: 1g
+  perf: "off"
+groups:
+  - name: size-placement
+    matrix:
+      msg_size:  [64, 128, 256, 512, 1k, 2k, 4k, 8k, 16k, 32k, 64k]
+      placement: [same_l3, cross_l3, smt_sibling]
+#+end_src
+- Built-in defaults for =ring= (ring keys in [[*6.8 Ring parameters (all appear in =runs.csv=)][§6.8]]):
+| Key                                                 | Default                | Medium    |
+|-----------------------------------------------------+------------------------+-----------|
+| =medium= / =writers= / =readers=                    | =shm= / 1 / 1          | all       |
+| =bytes= / =warmup_bytes= / =max_s=                  | =1g= / =128m= / 10     | all       |
+| =repeats=                                           | 1                      | all       |
+| =interval_ms= / =drain_timeout_ms=                  | 100 / 3000             | all       |
+| =perf=                                              | =counters=             | all       |
+| =read_mode=                                         | =checksum=             | all       |
+| =rate=                                              | =max=                  | all       |
+| =msg_size=                                          | 64                     | all       |
+| =placement=                                         | =same_l3=              | all       |
+| =window=                                            | unset                  | all       |
+| =threading= / =idle=                                | =dedicated= / =noop=   | aeron     |
+| =term_length= / =mtu= / =socket_buf=                | =32m= / 1408 / =2m=    | aeron     |
+| =udp_port_base=                                     | 40100                  | aeron_udp |
+| =ws_batch= / =ws_max_backpressure= / =ws_port_base= | 1 / =4m= / 41100       | uws       |
+- =repeats= for =ring= = separate runs with =repeat = 0..K-1= (not repeats inside one process).
+- Shipped: =smoke= (gains a 1x1 =ring= per medium and a short =c2c=), =c2c=, =ring-latency=, =ring-design=,
+  =ring-saturation=, =fair= (media at equal window), =fan-out=, =mxn= (2x2, 4x4, 8x8). All at =rate: max= + =block=.
+
+* 14. Results layout
+#+begin_example
+results/<suite>/
+  testsuite.yaml  runs.csv  runs.parquet  run.log  host.json  hosts/<host>.json     (as ct)
+  r0042-1a2b3c/
+    run.json            params, groups, exact CPUs + L3 groups, hostinv snapshots + drift, driver env,
+                        derived sizes, tsc_hz, stamp_overhead_ns, flags
+    status              ok | failed: <reason> | skipped: <reason>
+    timeseries.csv      long format, one row per worker per stream per interval
+    hist_e2e.csv  hist_transit.csv  hist_wait.csv  hist_lag.csv
+    workers.json        every worker's summary
+    raw/<host>/         worker logs, per reader-stream histograms, perf output
+#+end_example
+- =timeseries.csv=: =run_id, t_ns, phase, host, cpu, l3, role, id, medium, stream, msgs, bytes=,
+  =e2e_{p50,p90,p99,p999,max}=, =transit_{p50,p99,max}=, =wait_{p50,p99,max}=, =lag_{p50,p99,max}=,
+  =backpressure, lost, corrupt, empty_polls, cycles, instructions, llc_miss, dtlb_miss=.
+  Reader rows leave writer columns empty and back. Rows are buffered in memory and written after the run.
+- =runs.csv= (=ring=), at least: every parameter, =status=, groups, flags; =msg_size=, =header_bytes=, =payload_bytes=,
+  =framing_bytes=, =slot_bytes=, =lines_per_msg=, =buffer_bytes=, =window_bytes=; =writer_cpus=, =reader_cpus=,
+  =driver_cpus=, =writer_l3=, =reader_l3=; =tx_msgs_per_s=, =tx_gb_per_s=, =rx_msgs_per_s=, =rx_gb_per_s=;
+  =backpressure=, =lost=, =corrupt=; =e2e_{count,mean,p50,p90,p99,p999,p9999,max}=, =transit_{p50,p99,p999,max}=,
+  =wait_{p50,p99,p999,max}=, =lag_{p50,p99,max}=; =reader_cycles_per_msg=, =reader_llc_miss_per_msg= and the writer's;
+  faults and context switches during MEASURE.
+- =runs.csv= (=c2c=): =placement=, =lines=, =cpu_a=, =cpu_b=, =one_way_{min,p50,p99,p999}_ns=.
+
+* 15. CLI
+| Command                                   | What                                                                         |
+|-------------------------------------------+------------------------------------------------------------------------------|
+| =ct run SUITE [--only] [--force] [--no-spawn]= | as ct; live table shows rx M msg/s, e2e p50/p99, wait p99, lost for =ring= |
+| =ct plan SUITE=                           | as ct, plus the CPUs each =ring= run would use                               |
+| =ct run-info results/<suite>/<run_id>=    | one run: params, CPUs, metrics, the =e2e = lag + wait + transit= check, flags |
+| =ct topology=                             | L3 groups, SMT pairs, NUMA, the CPUs each placement would use                |
+| =ct agent [--port] [--cpu] [--bind]=      | run a node agent                                                             |
+- =justfile=: =c2c=, =agent=, =tsan=.
+
+* 16. Notebook (=notebooks/ring.py=, marimo + plotly)
+1. *Latency vs message size*: =e2e_p50= / =p99= / =transit_p50= per placement, =c2c= floor on the same axes, =lines_per_msg= steps.
+2. *Ring design*: framing x slot_align x commit x fill at 64 B cross-L3: p50 / p99 bars.
+3. *Saturation*: window on x, =e2e= and throughput.
+4. *Where the time goes*: stacked =lag= / =wait= / =transit= per run.
+5. *Fan-out*: readers on x, writer msgs/s and reader p99.
+6. *Media at equal window*.
+7. *One run over time*: msgs/s + e2e percentiles per interval, warmup shaded.
+8. *c2c matrix* heatmap.
+- Every chart filters to one host hash and warns when the selection mixes hosts or flagged runs.
+
+* 17. Tests (=just test= MUST pass)
+- C++ (CTest): histogram error bound + merge; =MsgHeader= layout; payload fill / verify; ring for every
+  commit x framing x fill: single thread (order, wrap, full → =BackPressured=, window), two threads 10M messages
+  (no loss, no corruption), torn =len= can't overflow, dead reader unblocks the writer after =dead_reader_ms=,
+  late joiner starts at the current position; ring tests under TSan in a separate build (=just tsan=).
+- Python (pytest): schema errors with file:line; expansion (=when:= sub-matrices, medium-only keys, dropped keys, dedup,
+  repeats); run-id stability; placement invariants; plan skips; histogram merging; agent protocol (run_id mismatch);
+  =e2e = lag + wait + transit= on a real run.
+- End to end: =ct run testsuites/smoke.yaml= completes every run =ok= or =skipped=, zero page faults during MEASURE on =shm=.
+
+* 18. Known pitfalls
+- At =rate: max= with a big window, =e2e= is milliseconds of queueing. Don't report it as "Aeron is slow" or "the ring is slow".
+- Compare media at equal =window=, never at each medium's default.
+- 128 MiB is 4x one CCD's L3: at =rate: max= the reader trails the writer by up to the window, so it reads from DRAM,
+  not from the writer's cache. To see the cache-to-cache hand-off use a small =window= (or =ring_bytes=).
+- =slot_align: 64= with a 16 B slot header doubles the lines for a 64 B message: check =lines_per_msg=.
+- hugetlbfs fails when no huge pages are reserved: skip with the reason. THP on =/dev/shm=: check smaps.
+- Placing a worker on CPU 0 or next to the agent adds IRQ / housekeeping noise to p99.
+- A per-message =rdtsc= costs ~8–20 ns at 64 B; it is part of the measured cost (=stamp_overhead_ns=).
+
+* 19. Lessons from the earlier implementation (do not repeat)
+- One timestamp with two meanings → =t_sched= + =t_attempt= + =t_commit= + =t_recv=, four metrics.
+- A 64 B message used a 128 B slot → =framing: inline= default; =lines_per_msg= recorded.
+- =seq= stored twice → the header =seq= is the commit word.
+- =slot= commit stored =write_seq= on every message → only on interval ticks.
+- A crashed reader blocked the writer forever → pid + heartbeat liveness.
+- The reader copied =len= from the slot unclamped → clamp to =msg_size=.
+- Writer 0 on CPU 0 → =skip_first_core=.
+- No hardware floor → =c2c=.
+- Media at their own default buffers → =window=.
+- No fault / context-switch check during MEASURE → =getrusage= deltas and flags.
+
+* 20. Later
+- =policy: overwrite= (BUSY marker, lap detection, =overwrite_margin=, =laps=).
+- Paced runs as the default for latency questions; =encode: sbe=.
+- Cross-host runs: ping-pong RTT mode, PTP offsets, NIC counters, multicast / MDC.
+- =tcp= / =udp= media; =futex= / =eventfd= wake-up; variable-size messages; CPU isolation as a parameter;
+  confidence intervals across repeats.
+
+* 21. Deliverables, in order
+1. Flake: Aeron; =--version= with Aeron path.
+2. C++ common: clock (calibration, stamp overhead), histogram, =MsgHeader=, fill / verify; tests.
+3. Kind =c2c= + =testsuites/c2c.yaml= + notebook panel. This gives the floor first.
+4. The shm ring with every option in §6.8; ring tests + TSan.
+5. =ct-core --test ring= worker on =shm=; a 1x1 run by hand.
+6. Python: kind =ring= schema, =when:= expansion, placement, plan; pytest.
+7. Agent + controller + results + CLI; =smoke= passes end to end on =shm=.
+8. =ring-latency=, =ring-design=, =ring-saturation= suites; notebook panels 1–4.
+9. Aeron IPC / UDP, then uws; =fair=, =fan-out=, =mxn=; the remaining panels.
+10. Perf modes =stat= / =record= for =ring=.
+- After each step: tests green, commit (this repo has no remote).
