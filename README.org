@@ -97,15 +97,15 @@ core cycles, dTLB misses and DRAM fills per hop.
 
 | Level | Per instance | Shared by       | Measured (thp) |
 |-------+--------------+-----------------+----------------|
-| L1d   | 32 KiB       | 1 core          | 0.74 ns (4 cycles)   |
-| L2    | 1 MiB        | 1 core          | 2.6 ns (14 cycles)   |
-| L3    | 32 MiB       | 8 cores (1 CCD) | 7–9 ns (40–50 cycles) |
-| DRAM  | —            | all             | 87–111 ns            |
+| L1d   | 32 KiB       | 1 core          | 0.76 ns (4 cycles)   |
+| L2    | 1 MiB        | 1 core          | 2.65 ns (14 cycles)  |
+| L3    | 32 MiB       | 8 cores (1 CCD) | 7–10 ns (40–50 cycles) |
+| DRAM  | —            | all             | 89–111 ns            |
 
 One thread uses its own core's L1 / L2 and its own CCD's 32 MiB of L3, so the
 steps fall at 32 KiB, 1 MiB and 32 MiB. With 4 KiB pages the same sweep costs
-more once the buffer outgrows the TLB: 5.6 ns at 1 MiB (vs 2.7), 13.9 ns at
-16 MiB (vs 9.1), 117 ns at 1 GiB (vs 111): page walks.
+more once the buffer outgrows the TLB: 5.8 ns at 1 MiB (vs 2.8), 17.5 ns at
+16 MiB (vs 10.2), 123 ns at 1 GiB (vs 111): page walks. Explicit 2 MiB pages match THP.
 
 * Test kind: write
 
@@ -126,18 +126,22 @@ and every choice: =plans/001_write.org=, =DECISIONS.org=.
 
 | Question                                 | Answer                                                              |
 |------------------------------------------+---------------------------------------------------------------------|
-| fastest method                           | NT stores (=avx2_nt=, =avx512_nt=): 27.5 GB/s at every size; cached stores ~24 GB/s |
-| =sfence= per NT message (ring publish)    | ~95 ns per message: 0.7 GB/s at 64 B, 17.9 at 4 KiB, 26.7 at 64 KiB |
-| copy (stage buffer -> region)            | 12–23 GB/s; =memcpy= / =rep movsb= fall to ~15 GB/s from 16 KiB     |
-| does =create= matter                     | no: 23.6–25.7 GB/s steady for every create x pages                  |
-| prefault                                 | =none=, 4 KiB: 262,144 faults, 2.0 GB/s first pass; 2 MiB / THP: 11–13 GB/s |
-|                                          | =populate= (=MAP_POPULATE=), 4 KiB shared: first pass only 14.5 GB/s, no faults |
-|                                          | =madvise= (=MADV_POPULATE_WRITE=, default): first pass = steady (~24 GB/s) |
-| prefault cost                            | ~420 ms for 1 GiB of 4 KiB pages, ~70–90 ms with 2 MiB / THP        |
-| =pwrite=                                 | 1 syscall / message: 0.2 GB/s at 64 B, 8.4 at 64 KiB                |
+| fastest method                           | NT stores (=avx2_nt=, =avx512_nt=): 26.5 GB/s at every size; cached stores 19–20 GB/s |
+| =sfence= per NT message (ring publish)    | ~97 ns per message: 0.66 GB/s at 64 B, 17.4 at 4 KiB, 25.5 at 64 KiB |
+| copy (stage buffer -> region)            | 11–19 GB/s; =memcpy= / =rep movsb= / =avx512_copy= ~13 GB/s at 64 KiB |
+| does =create= matter                     | no: 26.4–27.5 GB/s steady (avx512_nt) for every create x pages      |
+| prefault                                 | =none=, 4 KiB: 262,144 faults, 2.1 GB/s first pass; 2 MiB / THP: 13.5–15.7 GB/s |
+|                                          | =populate= (=MAP_POPULATE=), 4 KiB shared: first pass 15.9 GB/s, no faults |
+|                                          | =madvise= (=MADV_POPULATE_WRITE=, default): first pass ~ steady (26 vs 27 GB/s) |
+| prefault cost                            | ~400 ms for 1 GiB of 4 KiB pages, 45–55 ms with 2 MiB / THP         |
+| =pwrite=                                 | 1 syscall / message: 0.21 GB/s at 64 B, 7.5 at 64 KiB               |
+
+Cached stores into DRAM measured ~24 GB/s in the previous run (git history, =353d477=) and 19–20
+here; NT stores did not move. 11 runs carry =load-rose@prepare=: something else was busy. Re-run before
+trusting the cached-vs-NT gap to better than ~20 %.
 
 *Prefault with =MADV_POPULATE_WRITE= (or a write per page), not =MAP_POPULATE=*: on a
-shared 4 KiB mapping =MAP_POPULATE= leaves every page's first write ~113 ns slower
+shared 4 KiB mapping =MAP_POPULATE= leaves every page's first write ~110 ns slower
 (an extra dTLB miss per page). Results from before this was the default:
 =results/archive/2026-12-13-map-populate/=.
 
@@ -147,15 +151,15 @@ GB/s, steady, one core:
 
 | Method                 | 64 B, 256K..16M | 4 KiB, 256K..16M | 4 KiB, 32 MiB | 64 KiB, 256K..16M |
 |------------------------+-----------------+------------------+---------------+-------------------|
-| =avx512= (cached)      | 71–78           | 132–151          | 56            | 133–147           |
-| =memset=               | 27–30           | 131–150          | 58            | 132–148           |
-| =rep_stosb=            | 27–28           | 120–139          | 49            | 131–150           |
-| =memcpy= / =avx512_copy= | 12–13         | 75–80            | 44–48         | 46–54             |
-| =avx512_nt=, fence per block | 27–29     | 28–30            | 27.5          | 28–36             |
-| =avx512_nt=, fence per message | 0.7     | 18               | 18            | 27–33             |
+| =avx512= (cached)      | 67–74           | 120–143          | 41            | 116–142           |
+| =memset=               | 26–29           | 126–145          | 41            | 123–145           |
+| =rep_stosb=            | 25–27           | 106–134          | 39            | 117–146           |
+| =memcpy= / =avx512_copy= | 11–12         | 68–77            | 32–35         | 38–52             |
+| =avx512_nt=, fence per block | 27–29     | 27–29            | 26.6          | 27–34             |
+| =avx512_nt=, fence per message | 0.66    | 18               | 17.5          | 26–33             |
 
 - In cache, cached stores are *5x* faster than NT stores; NT stores go to DRAM at any region size.
-- At 64 B an inlined AVX-512 store is 3x =memset= (0.84 vs 2.3 ns per message: call overhead).
+- At 64 B an inlined AVX-512 store is ~2.6x =memset= (0.87 vs 2.3 ns per message: call overhead).
 - The step at 32 MiB is the CCD's L3 filling up.
 - For a ring a reader polls, keep it in L3 and use cached stores; NT stores make the reader pay DRAM latency (~110 ns, see latency).
 

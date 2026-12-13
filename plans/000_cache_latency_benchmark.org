@@ -2,6 +2,11 @@
 #+date: [2026-12-13 Sun]
 #+todo: TODO | DONE
 
+* Status (2026-12-13)
+- Implemented, then folded into ct as the =latency= test kind (plan 002): =src/latency/=, =ct/kinds/latency.py=.
+- =just bench= is gone: =just run testsuites/latency.yaml=. Results: =results/latency=, summary in =README.org=.
+
+
 * DONE Cache and RAM latency benchmark
 CLOSED: [2026-12-13 Sun]
 

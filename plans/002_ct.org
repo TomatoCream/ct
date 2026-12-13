@@ -16,3 +16,9 @@ CLOSED: [2026-12-13 Sun]
 - Testsuites: =smoke.yaml= (both kinds), =latency.yaml=, =write-1g.yaml=.
 - Results of plan 001 migrated; =results/latency= run.
 - README: "Adding a test kind"; decisions in =DECISIONS.org=.
+
+** Later (same day)
+- write: default =prefault: madvise=; =write-ring.yaml= (256 KiB .. 32 MiB); =write-1g= trimmed (pwrite once, 6 sizes, smaller regions group).
+- Suites may keep YAML anchors under =vars:=; a full =ct run= removes run folders no longer in the suite.
+- Machine inventory (=hostinv/=, plan 003) per suite and per run; =ct pack= / =ct check-pack=.
+- Repository renamed to =~/projects/ct=.

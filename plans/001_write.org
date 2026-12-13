@@ -15,9 +15,14 @@
 
 * DONE wbench: implement deliverables 1-7
 CLOSED: [2026-12-13 Sun]
-- Implemented in =wbench/=; full =write-1g= run in =wbench/results/write-1g= (412 ok, 180 skipped, 0 failed).
+- Implemented in =wbench/=; full =write-1g= run in =wbench/results/write-1g= (412 ok, 180 skipped, 0 failed);
+  that run is archived in =results/archive/2026-12-13-map-populate/=.
 - Open: =1g= pages are skipped until the reboot that reserves the 1 GiB page (nix-config has it).
 - Location: =wbench/= subdirectory of this =latency= repo (own flake, CMake, justfile), not a new repo.
+- Since then (2026-12-13): merged into ct as the =write= test kind (plan 002; =wbench= → =ct=, =wbench-core= → =ct-core --test write=);
+  default =prefault= is now =madvise= (amendment 9 measured: =MAP_POPULATE= first pass is slow, see =DECISIONS.org=);
+  =write-1g= trimmed to ~13 min (364 runs); new =write-ring.yaml= (cache-resident regions); results carry a hostinv inventory (plan 003).
+  The spec below is kept as written.
 - Host config for this machine lives in =~/nix-config= (=machines/n1n1/hugepages.nix=).
 - Amendments from the review of 2026-12-13 override the text below where they conflict.
 ** Amendments (review 2026-12-13)
