@@ -1,0 +1,13 @@
+#+title: Archive: 2026-12-13, write kind with prefault = MAP_POPULATE
+
+Results as first run (write-1g, latency, smoke), kept for comparison.
+
+Why superseded: the write kind's default =prefault: populate= uses =MAP_POPULATE=.
+On a shared mapping the kernel populates with read faults, and the first write to
+each 4 KiB page then costs ~113 ns more (an extra dTLB miss per page, no page fault
+counted). So every =first_touch= number here for 4 KiB =shm_open= / =memfd= /
+=anon_shared= regions is ~40 % slower than with =MADV_POPULATE_WRITE= or a touch per
+page (avx512_nt: 15.3 vs 26 GB/s). Steady-state numbers are not affected.
+
+The new default is =prefault: madvise= (=MADV_POPULATE_WRITE=); see =DECISIONS.org=.
+Per-block time series (=blocks.csv.gz=) are local only, as before.

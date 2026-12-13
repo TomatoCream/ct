@@ -79,6 +79,6 @@ __pycache__/
 notebooks/__marimo__/
 
 # ct results: per-block time series and perf data stay local (see DECISIONS.org)
-results/*/r*/blocks.csv
-results/*/r*/blocks.csv.gz
-results/*/r*/perf/perf.data*
+results/**/blocks.csv
+results/**/blocks.csv.gz
+results/**/perf/perf.data*
