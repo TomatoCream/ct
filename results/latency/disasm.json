@@ -1,0 +1,121 @@
+{
+ "byte_loop": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "u64_loop": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "u64_unroll8": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "autovec": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "memset": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "avx2": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "ymm"
+ },
+ "avx2_nt": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "ymm"
+ },
+ "avx512": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "avx512_nt": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "rep_stosb": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "pwrite": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "memcpy": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "avx2_copy": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "ymm"
+ },
+ "avx512_copy": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "avx512_nt_copy": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "rep_movsb": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "latency": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ }
+}

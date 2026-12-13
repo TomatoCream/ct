@@ -1,0 +1,41 @@
+{
+ "run_id": "r0479-eedadd",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "2m",
+  "region_size": 1073741824,
+  "align": 64,
+  "create": "shm_open",
+  "prefault": "populate",
+  "pattern": "fill",
+  "fence": "per_block",
+  "warmup_passes": 1,
+  "passes": 5,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "method": "avx512_nt",
+  "msg_size": 65536,
+  "test": "write"
+ },
+ "cpu": 1,
+ "host_hash": "8eeb874fe860",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "glibc": null,
+ "note": "NT stores: lands in DRAM, not cache",
+ "status": "skipped",
+ "reason": "shm_open supports 4k / thp only",
+ "test": "write"
+}

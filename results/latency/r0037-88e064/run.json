@@ -1,0 +1,207 @@
+{
+ "run_id": "r0037-88e064",
+ "groups": [
+  "pages"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "4k",
+  "hops": 8388608,
+  "test": "latency",
+  "buffer_size": 32768
+ },
+ "cpu": 1,
+ "host_hash": "b79dcd99e9cb",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "latency",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "glibc": null,
+ "cmd": [
+  "/home/df/projects/latency/build/ct-core",
+  "--run_id",
+  "r0037-88e064",
+  "--out",
+  "results/latency/r0037-88e064",
+  "--cpu",
+  "1",
+  "--repeats",
+  "3",
+  "--perf",
+  "counters",
+  "--pages",
+  "4k",
+  "--hops",
+  "8388608",
+  "--test",
+  "latency",
+  "--buffer_size",
+  "32768",
+  "--events",
+  "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
+ ],
+ "temps_before": {
+  "k10temp.Tccd1": 71.375,
+  "k10temp.Tccd2": 51.875,
+  "k10temp.Tctl": 68.5
+ },
+ "cpu_mhz_before": 5388.746,
+ "wall_s": 0.12321069699828513,
+ "temps_after": {
+  "k10temp.Tccd1": 72.375,
+  "k10temp.Tccd2": 51.375,
+  "k10temp.Tctl": 69.625
+ },
+ "cpu_mhz_after": 5414.555,
+ "status": "ok",
+ "reason": null,
+ "core": {
+  "status": "ok",
+  "reason": null,
+  "test": "latency",
+  "run_id": "r0037-88e064",
+  "params": {
+   "test": "latency",
+   "buffer_size": 32768,
+   "hops": 8388608,
+   "repeats": 3,
+   "pages": "4k",
+   "perf": "counters"
+  },
+  "cpu": 1,
+  "tsc_hz": 2495309095,
+  "lines": 512,
+  "mapped_bytes": 2097152,
+  "huge_bytes": 0,
+  "build_ns": 42880,
+  "warmup_ns": 781,
+  "counters": [
+   {
+    "slot": "cycles",
+    "name": "cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "instructions",
+    "name": "instructions",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "ref_cycles",
+    "name": "ref-cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "page_faults",
+    "name": "page-faults",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "context_switches",
+    "name": "context-switches",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "cpu_migrations",
+    "name": "cpu-migrations",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "llc_miss",
+    "name": "ls_any_fills_from_sys.dram_io_all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "dtlb_miss",
+    "name": "ls_l1_d_tlb_miss.all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   }
+  ],
+  "build": {
+   "name": "ct-core",
+   "compiler": "Clang",
+   "compiler_version": "21.1.8",
+   "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+   "build_type": "Release",
+   "git_commit": "9912526a9b0b",
+   "git_dirty": true,
+   "avx2": true,
+   "avx512": true,
+   "glibc": "2.42",
+   "glibc_tunables_env": null
+  },
+  "repeats": [
+   {
+    "repeat": 0,
+    "hops": 8388608,
+    "tsc_cycles": 15534050,
+    "ns": 6225300,
+    "cycles": 33621177,
+    "instructions": 8651353,
+    "ref_cycles": 15473050,
+    "llc_miss": 3,
+    "dtlb_miss": 46,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   },
+   {
+    "repeat": 1,
+    "hops": 8388608,
+    "tsc_cycles": 15536600,
+    "ns": 6226322,
+    "cycles": 33614369,
+    "instructions": 8651353,
+    "ref_cycles": 15490475,
+    "llc_miss": 2,
+    "dtlb_miss": 35,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   },
+   {
+    "repeat": 2,
+    "hops": 8388608,
+    "tsc_cycles": 18881450,
+    "ns": 7566778,
+    "cycles": 40750845,
+    "instructions": 8651334,
+    "ref_cycles": 18790125,
+    "llc_miss": 30,
+    "dtlb_miss": 471,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   }
+  ]
+ }
+}

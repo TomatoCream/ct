@@ -1,5 +1,5 @@
 {
-  description = "Pointer-chasing L1/L2/L3/DRAM latency benchmark";
+  description = "ct: CPU tests (memory latency, shared-memory write bandwidth, ...)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -44,6 +44,21 @@
             llvmPkgs.libcxxClang
           ] ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux) mold;
 
+          # Python driver (ct/), notebook, tests
+          python = pkgs.python3.withPackages (
+            ps: with ps; [
+              typer
+              rich
+              pydantic
+              pyyaml
+              polars
+              pyarrow
+              plotly
+              marimo
+              pytest
+            ]
+          );
+
           # Run-time dependencies
           buildInputs = with pkgs; [
             # Add libraries here
@@ -63,7 +78,7 @@
 
           # Main package definition
           packages.default = stdenv.mkDerivation {
-            pname = "latency";
+            pname = "ct";
             version = "0.1.0";
             src = ./.;
 
@@ -96,9 +111,19 @@
               pahole
               valgrind
               just
+              # ct driver + measurement tools
+              python
+              perf
+              strace
+              binutils
             ] ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux) mold;
 
+            # The Nix cc-wrapper drops -march=native unless this is set.
+            NIX_ENFORCE_NO_NATIVE = 0;
+
             shellHook = ''
+              export PYTHONPATH="$PWD''${PYTHONPATH:+:$PYTHONPATH}"
+              export PATH="$PWD/bin:$PWD/build:$PATH"
               echo "--- C++ Development Environment ---"
               # Export flags for tools that don't pick up the stdenv automatically
               # Absolute paths, so no other clang on PATH can be picked up.

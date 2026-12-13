@@ -1,0 +1,45 @@
+{
+ "run_id": "r0346-8bbecd",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "1g",
+  "region_size": 1073741824,
+  "align": 64,
+  "create": "hugetlbfs",
+  "prefault": "populate",
+  "pattern": "fill",
+  "warmup_passes": 1,
+  "passes": 5,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "method": "memset",
+  "msg_size": 4096,
+  "test": "write"
+ },
+ "cpu": 1,
+ "host_hash": "8eeb874fe860",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "ymm"
+ },
+ "glibc": {
+  "version": "ld.so (GNU libc) stable release version 2.42.",
+  "x86_non_temporal_threshold": "0x1800000",
+  "x86_rep_stosb_threshold": "0xffffffffffffffff",
+  "x86_rep_movsb_threshold": "0x1800000",
+  "GLIBC_TUNABLES": null
+ },
+ "status": "skipped",
+ "reason": "needs 1 free 1g huge pages, host has 0 (of 0 reserved)",
+ "test": "write"
+}

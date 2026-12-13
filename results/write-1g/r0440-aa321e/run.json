@@ -1,0 +1,39 @@
+{
+ "run_id": "r0440-aa321e",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "1g",
+  "region_size": 1073741824,
+  "align": 64,
+  "create": "anon_shared",
+  "prefault": "populate",
+  "pattern": "fill",
+  "warmup_passes": 1,
+  "passes": 5,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "method": "avx512",
+  "msg_size": 65536,
+  "test": "write"
+ },
+ "cpu": 1,
+ "host_hash": "8eeb874fe860",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "glibc": null,
+ "status": "skipped",
+ "reason": "anon_shared supports 4k / thp only",
+ "test": "write"
+}

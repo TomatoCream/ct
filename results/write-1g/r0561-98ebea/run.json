@@ -1,0 +1,41 @@
+{
+ "run_id": "r0561-98ebea",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "4k",
+  "region_size": 1073741824,
+  "align": 64,
+  "create": "hugetlbfs",
+  "prefault": "populate",
+  "pattern": "fill",
+  "fence": "per_block",
+  "warmup_passes": 1,
+  "passes": 5,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "method": "avx512_nt",
+  "msg_size": 64,
+  "test": "write"
+ },
+ "cpu": 1,
+ "host_hash": "8eeb874fe860",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "glibc": null,
+ "note": "NT stores: lands in DRAM, not cache",
+ "status": "skipped",
+ "reason": "hugetlbfs supports 1g / 2m only",
+ "test": "write"
+}

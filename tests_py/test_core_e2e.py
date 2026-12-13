@@ -1,0 +1,62 @@
+"""Needs the built binary (just build); skipped otherwise."""
+
+import json
+import subprocess
+
+import pytest
+
+from ct import runner
+from ct.suite import METHODS, expand, load_suite
+
+try:
+    CORE = runner.core_binary()
+except FileNotFoundError:
+    CORE = None
+
+needs_core = pytest.mark.skipif(CORE is None, reason="ct-core not built")
+
+
+@needs_core
+def test_methods_match_core():
+    core = json.loads(subprocess.run([CORE, "--methods"], capture_output=True, text=True, check=True).stdout)
+    assert {m["name"] for m in core} == set(METHODS)
+
+
+@needs_core
+def test_core_skip_exit_code(tmp_path):
+    r = subprocess.run([CORE, "--test", "write", "--method", "memset", "--msg_size", "64", "--region_size", "4m", "--create", "shm_open",
+                        "--pages", "2m", "--out", str(tmp_path)], capture_output=True, text=True)
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["status"] == "skipped"
+
+
+@needs_core
+def test_smoke_end_to_end(tmp_path):
+    suite, text = load_suite(runner.REPO / "testsuites" / "smoke.yaml")
+    lines = []
+    d = runner.run_suite(runner.REPO / "testsuites/smoke.yaml", text, suite.name, expand(suite), suite.host.model_dump(),
+                         tmp_path, None, False, lines.append)
+    assert lines and all(l["status"] in ("ok", "skipped") for l in lines), lines
+    assert (d / "runs.csv").exists() and (d / "runs.parquet").exists() and (d / "host.json").exists()
+    for p in d.glob("r0*"):
+        rj = json.loads((p / "run.json").read_text())
+        if rj["status"] == "ok" and rj["test"] == "write":
+            assert (p / "blocks.csv.gz").exists()
+    assert {l["test"] for l in lines} == {"write", "latency"}
+
+
+@needs_core
+def test_core_tests_match_kinds():
+    from ct.kinds import KINDS
+
+    core = json.loads(subprocess.run([CORE, "--tests"], capture_output=True, text=True, check=True).stdout)
+    assert [k["name"] for k in core] == list(KINDS)
+
+
+@needs_core
+def test_core_latency(tmp_path):
+    r = subprocess.run([CORE, "--test", "latency", "--buffer_size", "64k", "--hops", "100000", "--repeats", "2",
+                        "--perf", "off", "--out", str(tmp_path)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    d = json.loads(r.stdout)
+    assert d["status"] == "ok" and len(d["repeats"]) == 2 and d["repeats"][0]["ns"] > 0

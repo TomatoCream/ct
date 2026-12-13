@@ -1,0 +1,45 @@
+{
+ "run_id": "r0287-1d0a36",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "thp",
+  "region_size": 1073741824,
+  "align": 64,
+  "create": "sysv",
+  "prefault": "populate",
+  "pattern": "fill",
+  "warmup_passes": 1,
+  "passes": 5,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "method": "memset",
+  "msg_size": 65536,
+  "test": "write"
+ },
+ "cpu": 1,
+ "host_hash": "8eeb874fe860",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "ymm"
+ },
+ "glibc": {
+  "version": "ld.so (GNU libc) stable release version 2.42.",
+  "x86_non_temporal_threshold": "0x1800000",
+  "x86_rep_stosb_threshold": "0xffffffffffffffff",
+  "x86_rep_movsb_threshold": "0x1800000",
+  "GLIBC_TUNABLES": null
+ },
+ "status": "skipped",
+ "reason": "sysv supports 2m / 4k only",
+ "test": "write"
+}

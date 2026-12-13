@@ -1,127 +1,201 @@
-#+title: latency
-#+subtitle: How long one load takes from L1, L2, L3 and RAM
+#+title: ct
+#+subtitle: CPU tests: measured costs of memory operations on this machine, driven by YAML testsuites
 
-* Why
+* What it is
 
-Every memory access costs time, and how much depends on where the data is.
-A load that hits L1 takes under a nanosecond. One that has to go to DRAM takes
-about a hundred times longer. Spec sheets give cache /sizes/, not
-/latencies/, and quoted latencies vary by chip, memory and setup.
+=ct= measures what basic memory operations really cost on the machine it runs
+on, so that data layouts, ring buffers and working-set sizes in other code can
+be judged against numbers rather than rules of thumb.
 
-This repo measures those latencies directly on the machine it runs on. The
-goal is to know the real cost of each level, so that working-set sizes and
-data layouts in other code can be judged against measured numbers rather than
-rules of thumb.
+Every measurement is a *test kind*. A YAML *testsuite* picks kinds with the
+=test:= key and sweeps their parameters; the driver runs each combination as
+one pinned process and collects the results.
 
-* Method: pointer chasing
+| Test kind | Question                                                                 | Spec                                   |
+|-----------+--------------------------------------------------------------------------+----------------------------------------|
+| =latency= | How long does one dependent load take from L1, L2, L3 and DRAM?          | =plans/000_cache_latency_benchmark.org= |
+| =write=   | What is the fastest way for one writer to put messages into shared memory? | =plans/001_write.org=                  |
 
-The program allocates a buffer of size S, splits it into 64-byte cache lines,
-and links the lines into *one random cycle*. It then times a loop that
-follows the chain:
+More kinds will be added (see [[*Adding a test kind][Adding a test kind]]).
 
-#+begin_src cpp
-p = p->next;   // the next address is unknown until this load completes
-#+end_src
-
-- Each load depends on the one before it, so out-of-order execution cannot
-  overlap them. The time per hop is the full round trip.
-- The order is random, so stride and next-line prefetchers cannot guess the
-  next address.
-- Each line holds exactly one node, so no hop is a free hit on a line just
-  loaded.
-- Sweeping S from 4 KiB to 512 MiB gives a staircase: one flat step per cache
-  level, then DRAM.
-
-Steps taken against the usual measurement errors:
-
-| Error                         | Fix                                                        |
-|-------------------------------+------------------------------------------------------------|
-| TLB misses inflate L3/RAM     | Buffer 2 MiB aligned, =madvise(MADV_HUGEPAGE)=             |
-| Two hops on one cache line    | One node per 64-byte line                                  |
-| Compiler deletes the loop     | Final pointer fed into =asm volatile=; =chase= is noinline |
-| Cold caches                   | One full warmup pass before timing                         |
-| Thread migrates between cores | Pinned with =sched_setaffinity=                            |
-| Noise                         | Best of 3 runs of 8M hops, =CLOCK_MONOTONIC_RAW=           |
-
-Not controlled: CPU frequency. Set the governor yourself (see below).
-
-* Usage
+* Quick start
 
 #+begin_src sh
-nix develop            # dev shell (direnv enters it automatically)
-just bench             # sweep 4 KiB .. 512 MiB, pinned to cpu 0
-just bench 1024 2      # sweep up to 1 GiB, pinned to cpu 2
-./build/main 512 0     # the built binary, same arguments
+nix develop                          # direnv enters it automatically
+just build                           # ct-core
+just test                            # CTest + pytest, incl. every kind end to end
+just host                            # host facts + warnings with the fix for each
+ct tests                             # list test kinds and their keys
+ct plan testsuites/latency.yaml      # what runs, what is skipped and why, estimated time
+just run testsuites/latency.yaml     # ~1 min
+just run testsuites/write-1g.yaml    # ~30 min
+ct show results/latency
+ct show results/write-1g --best-by msg_size --where pages=4k
+just notebook                        # marimo: charts over results/
 #+end_src
 
-For steadier numbers:
+For steadier numbers set the governor to =performance= and keep the machine
+idle; =ct host= warns when it is not.
 
-#+begin_src sh
-sudo cpupower frequency-set -g performance
+* Testsuites
+
+#+begin_src yaml
+name: latency
+defaults:
+  test: latency          # which test kind (ct tests)
+  hops: 8m
+  repeats: 3
+  pages: thp
+groups:
+  - name: staircase
+    matrix:
+      buffer_size: [4k, 6k, 8k, 12k, ..., 512m, 768m, 1g]
+  - name: pages
+    matrix:
+      pages: [4k, thp, 2m]
+      buffer_size: [32k, 1m, 16m, 64m, 256m, 1g]
 #+end_src
 
-Other recipes:
+- Precedence: built-in defaults of the kind < file =defaults= < group =defaults= < group =matrix=.
+- Every combination of =matrix= lists is a run. A run keeps only the keys of its own
+  kind, so one file can mix kinds (=testsuites/smoke.yaml= does).
+- Unknown keys are errors with =file:line= and the nearest valid key.
+- Sizes accept =64=, =4k=, =1.5m=, =1g=.
+- Run id = =r<NNNN>-<6 hex of sha256(params)>=; re-running keeps runs already =ok= (=--force= re-runs).
+- A combination the host can't make (no huge pages, no AVX-512, ...) is =skipped= with the
+  reason; =ct plan= shows these before anything runs.
 
-| Recipe          | What it does                                               |
-|-----------------+------------------------------------------------------------|
-| =just build=    | Configure and build (Release by default)                   |
-| =just disasm=   | Show the optimized =chase= loop, to check it is unchanged  |
-| =just sanitize= | Debug build with ASan + UBSan, then run the tests          |
-| =just lsp=      | Regenerate =.clangd= and the =compile_commands.json= link  |
-| =just clean=    | Remove build outputs                                       |
+Shipped: =smoke.yaml= (every kind, < 10 s), =latency.yaml=, =write-1g.yaml=.
 
-Tests check that the chain is a single cycle covering every line:
+* Test kind: latency
 
-#+begin_src sh
-ctest --test-dir build --output-on-failure
-#+end_src
+Pointer chasing. Allocate a buffer of S bytes, split it into 64 B lines, link
+the lines into *one random cycle*, and time =p = p->next=.
 
-* Results: AMD Ryzen 9 7945HX
+- Each load's address comes from the previous load, so out-of-order execution
+  cannot overlap them: the time per hop is the full round trip.
+- The order is random, so prefetchers cannot guess the next address.
+- One node per line, so no hop is a free hit on a line just loaded.
+- Sweeping S gives a staircase: one flat step per cache level, then DRAM.
 
-16 cores / 32 threads, two CCDs. Cache sizes from =lscpu -C=, all with
-64-byte lines:
+| Key           | Default | Meaning                                                    |
+|---------------+---------+------------------------------------------------------------|
+| =buffer_size= | —       | bytes in the cycle (multiple of 64)                        |
+| =hops=        | =8m=    | dependent loads per timed chase                            |
+| =repeats=     | =3=     | timed chases; headline =ns_per_hop_min= = best of them     |
+| =pages=       | =thp=   | =4k= (=MADV_NOHUGEPAGE=), =thp= (=MADV_HUGEPAGE=), =2m= (hugetlb) |
 
-| Level | Per instance | Shared by       | Total   | Ways | Measured      |
-|-------+--------------+-----------------+---------+------+---------------|
-| L1d   | 32 KiB       | 1 core          | 512 KiB |    8 | 0.74 ns       |
-| L2    | 1 MiB        | 1 core          | 16 MiB  |    8 | 2.6 ns        |
-| L3    | 32 MiB       | 8 cores (1 CCD) | 64 MiB  |   16 | 7–9 ns        |
-| DRAM  | —            | all             | —       |    — | ~86–107 ns    |
+One warmup traversal touches every line before timing. Counters per repeat:
+core cycles, dTLB misses and DRAM fills per hop.
 
-One thread can only use its own core's L1 and L2 and its own CCD's 32 MiB of
-L3. That is why the steps fall at 32 KiB, 1 MiB and 32 MiB, not at the totals.
-The 32–48 MiB rows sit between L3 and DRAM because the buffer only partly
-fits in L3. DRAM latency still rises a little past 64 MiB, probably TLB
-misses that huge pages do not fully remove.
+** Results: AMD Ryzen 9 7945HX (=results/latency=)
 
-Run on cpu 2, default governor:
+16 cores / 32 threads, two CCDs, 64 B lines.
+
+| Level | Per instance | Shared by       | Measured (thp) |
+|-------+--------------+-----------------+----------------|
+| L1d   | 32 KiB       | 1 core          | 0.74 ns (4 cycles)   |
+| L2    | 1 MiB        | 1 core          | 2.6 ns (14 cycles)   |
+| L3    | 32 MiB       | 8 cores (1 CCD) | 7–9 ns (40–50 cycles) |
+| DRAM  | —            | all             | 87–111 ns            |
+
+One thread uses its own core's L1 / L2 and its own CCD's 32 MiB of L3, so the
+steps fall at 32 KiB, 1 MiB and 32 MiB. With 4 KiB pages the same sweep costs
+more once the buffer outgrows the TLB: 5.6 ns at 1 MiB (vs 2.7), 13.9 ns at
+16 MiB (vs 9.1), 117 ns at 1 GiB (vs 111): page walks.
+
+* Test kind: write
+
+One writer stores messages (32 B header + payload, 64 B .. 64 KiB) into a
+shared-memory region, by every combination of:
+
+- *method*: =byte_loop=, =u64_loop=, =u64_unroll8=, =autovec=, =memset=, =avx2[_nt]=,
+  =avx512[_nt]=, =rep_stosb=, =pwrite=; copy methods =memcpy=, =avx2_copy=,
+  =avx512[_nt]_copy=, =rep_movsb=;
+- *create*: =shm_open=, =memfd=, =sysv=, =anon_shared=, =hugetlbfs=; *pages* =4k= / =thp= / =2m= / =1g=;
+- *prefault*: =none=, =populate=, =madvise=, =touch=, =mlock=; *fence* for NT stores.
+
+Timed per 1 MiB block with =rdtsc=; counters read per block with =rdpmc=
+(no syscall); first touch reported apart from steady passes. Full design
+and every choice: =plans/001_write.org=, =DECISIONS.org=.
+
+** Results (=results/write-1g=, 1 GiB region, one core)
+
+| Question                                 | Answer                                                              |
+|------------------------------------------+---------------------------------------------------------------------|
+| fastest method                           | NT AVX-512 stores: ~27.5 GB/s at every size; best cached ~24 GB/s   |
+| =sfence= per NT message (ring publish)    | ~95 ns per message: 0.66 GB/s at 64 B; cheap only above ~16 KiB    |
+| best cached at small sizes               | AVX-512 store: 64 B in 2.7 ns; glibc =memset= half that speed at 64 B |
+| does =create= matter                     | not in steady state (26.4–27.3 GB/s for all); only first touch      |
+| first touch                              | 4 KiB pages: 262,144 faults, ~1.5 µs each, 2.4 GB/s; 2 MiB: 15.8 GB/s |
+| =pwrite=                                 | 1 syscall / message (verified): 0.22 GB/s at 64 B, 9.8 at 64 KiB    |
+
+*NT stores land in DRAM, not cache*: the fastest write can be the slowest
+hand-off to a reader. 1 GiB is far past L3, so these are DRAM-bound numbers.
+
+* Host setup (one time, outside ct)
+
+ct never changes system settings. =ct host= checks each item and prints the
+fix; runs that need a missing item are skipped with the reason. On n1n1 all of
+these live in =~/nix-config/machines/n1n1/hugepages.nix=.
+
+| Need                               | Check                                                       | Enable (NixOS)                                                          |
+|------------------------------------+-------------------------------------------------------------+-------------------------------------------------------------------------|
+| 512 x 2 MiB huge pages             | =HugePages_Total= >= 512                                     | =boot.kernel.sysctl."vm.nr_hugepages" = 520;=                           |
+| 1 GiB huge page                    | =hugepages-1048576kB/nr_hugepages= >= 1                      | =boot.kernelParams = [ "hugepagesz=1G" "hugepages=1" ];= + reboot       |
+| writable hugetlbfs                 | a =hugetlbfs= mount per page size, =mode=1777=              | =fileSystems."/mnt/hugepages-2M"= (=pagesize=2M mode=1777=), same for 1G |
+| THP for shm                        | =shmem_enabled= not =never= / =deny=                        | =advise= is enough                                                      |
+| SysV =SHM_HUGETLB=                 | =vm.hugetlb_shm_group= = your gid                           | =boot.kernel.sysctl."vm.hugetlb_shm_group" = <gid>;=                    |
+| =prefault: mlock= of 1 GiB         | =ulimit -l=                                                 | =security.pam.loginLimits= memlock unlimited; log in again              |
+| syscall tracepoints (=perf: stat=) | =perf_event_paranoid= <= -1, tracefs readable               | sysctl =kernel.perf_event_paranoid = -1=; =/sys/kernel/tracing= readable |
+
+* Results layout
 
 #+begin_example
-        size    ns/load
-       4 KiB       0.74
-      32 KiB       0.79
-      48 KiB       2.59  ##
-     1.0 MiB       2.67  ##
-     1.5 MiB       6.77  ####
-    24.0 MiB       9.25  ######
-    32.0 MiB      32.64  ####################
-    64.0 MiB      85.60  ###################################################
-   512.0 MiB     106.71  ################################################################
+results/<suite>/
+  testsuite.yaml  host.json  disasm.json  run.log
+  runs.csv  runs.parquet   one row per run: test, params, headline (median across repeats)
+  repeats.csv              one row per repeat
+  r0007-1a2b3c/
+    run.json  status  counters.json  stderr.log  [blocks.csv.gz]  [perf/]
 #+end_example
+
+=runs.csv= has the union of every kind's columns; a column a kind doesn't
+have is empty. =blocks.csv.gz= (write's per-block time series) and
+=perf.data= stay local, not committed.
 
 * Code
 
-| File                  | Contents                                          |
-|-----------------------+---------------------------------------------------|
-| =src/latency.hpp=     | API: =Line=, allocate, build cycle, chase, time   |
-| =src/latency.cpp=     | Implementation                                    |
-| =src/main.cpp=        | Pin the thread, sweep sizes, print the table      |
-| =tests/test_main.cpp= | Single-cycle and =chase= correctness checks       |
-| =flake.nix=           | Dev shell: LLVM 21 + libc++, CMake, Ninja, mold   |
+| Path                        | Contents                                                        |
+|-----------------------------+-----------------------------------------------------------------|
+| =src/main.cpp=              | =ct-core=: dispatch =--test <kind>=; =--version=, =--tests=     |
+| =src/common/=               | args + exit protocol, JSON, TSC timing + pinning, perf counters, =/proc= |
+| =src/latency/=              | latency kind: buffer, cycle, =chase=, the run                    |
+| =src/write/=                | write kind: methods, regions, messages, the run                  |
+| =tests/=                    | C++ tests per kind, =check_disasm.py= (hot loops of every kind)  |
+| =ct/=                       | Python: =cli=, =suite= (schema + expansion), =plan=, =host=, =runner=, =results=, =disasm= |
+| =ct/kinds/=                 | one module per test kind + the registry                          |
+| =tests_py/=                 | pytest                                                           |
+| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-1g.yaml=                    |
+| =notebooks/ct.py=           | marimo: latency staircase + write panels                         |
+| =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace |
 
-* wbench: store bandwidth into shared memory
+=ct-core= protocol: one run per process, =--key value= args, one JSON summary
+line on stdout, exit 0 ok / 2 skipped / 1 failed.
 
-=wbench/= is a second, self-contained benchmark in this repo: the fastest way
-for one writer to put 64 B .. 64 KiB messages into a 1 GiB shared-memory region
-(store method x region creation x page size x fence). See =wbench/README.org=
-and the spec =plans/001_write.org=.
+* Adding a test kind
+
+1. C++: =src/<kind>/= with =int run_<kind>(const ct::ArgMap&)=: parse your keys,
+   pin (=--cpu=), time, print the summary JSON (=status=, =params=, =tsc_hz=,
+   =repeats= = one object per repeat). Use =src/common/= for timing and counters.
+   Add it to =kKinds= in =src/main.cpp= and its sources to =CMakeLists.txt=.
+2. Python: =ct/kinds/<kind>.py= with a =Kind= subclass: =params= (pydantic model of
+   your keys), =defaults=, =required=, =skip_reason=, =estimate_s=, =repeat_rows=
+   (headline numbers per repeat), =metric=, =describe= / =live= for tables.
+   Register it in =ct/kinds/__init__.py=.
+3. Tests: a C++ correctness test in =tests/=, a disassembly rule in =ct/disasm.py=
+   if the hot loop matters, pytest for expansion and headline numbers, and a group
+   in =testsuites/smoke.yaml=.
+4. A testsuite =testsuites/<kind>.yaml= and a notebook panel.
+
+=ct tests= and =ct-core --tests= must list the same kinds (a pytest checks it).

@@ -1,0 +1,27 @@
+# testsuites/latency.yaml
+name: latency
+description: Load latency (ns per dependent load) from L1 to DRAM, pointer chasing, one core.
+
+host:
+  cpu: auto
+
+defaults:
+  test: latency
+  hops: 8m               # 8 Mi dependent loads per timed chase
+  repeats: 3             # headline = best (min) of the repeats
+  pages: thp
+  perf: counters
+
+# 4 KiB .. 1 GiB: each power of two and 1.5x it, so the cache steps show sharp edges.
+sizes: &buffers [4k, 6k, 8k, 12k, 16k, 24k, 32k, 48k, 64k, 96k, 128k, 192k, 256k, 384k, 512k, 768k,
+                 1m, 1.5m, 2m, 3m, 4m, 6m, 8m, 12m, 16m, 24m, 32m, 48m, 64m, 96m, 128m, 192m, 256m, 384m, 512m, 768m, 1g]
+
+groups:
+  - name: staircase             # L1 -> L2 -> L3 -> DRAM, THP keeps TLB misses out
+    matrix:
+      buffer_size: *buffers
+
+  - name: pages                 # how much of the DRAM latency is page walks?
+    matrix:
+      pages: [4k, thp, 2m]
+      buffer_size: [32k, 1m, 16m, 64m, 256m, 1g]

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# ct entry point: runs the Python package from this checkout.
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m ct.cli "$@"

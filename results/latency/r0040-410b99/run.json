@@ -1,0 +1,207 @@
+{
+ "run_id": "r0040-410b99",
+ "groups": [
+  "pages"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "4k",
+  "hops": 8388608,
+  "test": "latency",
+  "buffer_size": 67108864
+ },
+ "cpu": 1,
+ "host_hash": "b79dcd99e9cb",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "latency",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "glibc": null,
+ "cmd": [
+  "/home/df/projects/latency/build/ct-core",
+  "--run_id",
+  "r0040-410b99",
+  "--out",
+  "results/latency/r0040-410b99",
+  "--cpu",
+  "1",
+  "--repeats",
+  "3",
+  "--perf",
+  "counters",
+  "--pages",
+  "4k",
+  "--hops",
+  "8388608",
+  "--test",
+  "latency",
+  "--buffer_size",
+  "67108864",
+  "--events",
+  "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
+ ],
+ "temps_before": {
+  "k10temp.Tccd1": 62.75,
+  "k10temp.Tccd2": 51.875,
+  "k10temp.Tctl": 70.25
+ },
+ "cpu_mhz_before": 5439.425,
+ "wall_s": 2.616133898998669,
+ "temps_after": {
+  "k10temp.Tccd1": 71.375,
+  "k10temp.Tccd2": 52.75,
+  "k10temp.Tctl": 67.75
+ },
+ "cpu_mhz_after": 5363.648,
+ "status": "ok",
+ "reason": null,
+ "core": {
+  "status": "ok",
+  "reason": null,
+  "test": "latency",
+  "run_id": "r0040-410b99",
+  "params": {
+   "test": "latency",
+   "buffer_size": 67108864,
+   "hops": 8388608,
+   "repeats": 3,
+   "pages": "4k",
+   "perf": "counters"
+  },
+  "cpu": 1,
+  "tsc_hz": 2495311366,
+  "lines": 1048576,
+  "mapped_bytes": 67108864,
+  "huge_bytes": 0,
+  "build_ns": 37489950,
+  "warmup_ns": 91357977,
+  "counters": [
+   {
+    "slot": "cycles",
+    "name": "cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "instructions",
+    "name": "instructions",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "ref_cycles",
+    "name": "ref-cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "page_faults",
+    "name": "page-faults",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "context_switches",
+    "name": "context-switches",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "cpu_migrations",
+    "name": "cpu-migrations",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "llc_miss",
+    "name": "ls_any_fills_from_sys.dram_io_all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "dtlb_miss",
+    "name": "ls_l1_d_tlb_miss.all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   }
+  ],
+  "build": {
+   "name": "ct-core",
+   "compiler": "Clang",
+   "compiler_version": "21.1.8",
+   "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+   "build_type": "Release",
+   "git_commit": "9912526a9b0b",
+   "git_dirty": true,
+   "avx2": true,
+   "avx512": true,
+   "glibc": "2.42",
+   "glibc_tunables_env": null
+  },
+  "repeats": [
+   {
+    "repeat": 0,
+    "hops": 8388608,
+    "tsc_cycles": 1997231050,
+    "ns": 800393520,
+    "cycles": 4331873742,
+    "instructions": 8652564,
+    "ref_cycles": 1987221375,
+    "llc_miss": 6790247,
+    "dtlb_miss": 8355760,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 10
+   },
+   {
+    "repeat": 1,
+    "hops": 8388608,
+    "tsc_cycles": 1977488500,
+    "ns": 792481662,
+    "cycles": 4289982738,
+    "instructions": 8652532,
+    "ref_cycles": 1968709775,
+    "llc_miss": 6750859,
+    "dtlb_miss": 8355665,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 5
+   },
+   {
+    "repeat": 2,
+    "hops": 8388608,
+    "tsc_cycles": 1964188950,
+    "ns": 787151846,
+    "cycles": 4263303725,
+    "instructions": 8652524,
+    "ref_cycles": 1955645300,
+    "llc_miss": 6786966,
+    "dtlb_miss": 8356040,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 4
+   }
+  ]
+ }
+}

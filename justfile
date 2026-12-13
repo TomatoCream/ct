@@ -1,56 +1,76 @@
-# Justfile for the latency benchmark
+# ct: CPU tests. Run inside `nix develop` (direnv enters it automatically).
 
-# Default recipe: build the project
+# Default recipe: build
 default: build
 
 # Install git hooks (pre-commit runs nix fmt)
 setup:
     @mkdir -p .git/hooks
-    @cat <<'EOF' > .git/hooks/pre-commit
+    @cat <<'HOOK' > .git/hooks/pre-commit
     #!/bin/sh
     nix fmt
-    EOF
+    HOOK
     @chmod +x .git/hooks/pre-commit
     @echo "Installed pre-commit hook (runs nix fmt)."
 
 # Configure CMake and generate compile_commands.json
 configure:
-    cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -GNinja
+    cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-# Build the project
+# Build ct-core and the C++ tests
 build: configure
     cmake --build build
 
-# Run the application
-run: build
-    ./build/main
+# C++ tests (CTest, incl. disassembly check) + pytest (incl. smoke end to end)
+test: build
+    ctest --test-dir build --output-on-failure
+    python3 -m pytest -q tests_py
 
-# Latency sweep: just bench [max_MiB] [cpu]
-bench max="512" cpu="0": build
-    ./build/main {{max}} {{cpu}}
+# Every test kind end to end, < 10 s
+smoke: build
+    ct run testsuites/smoke.yaml
+
+# Run a testsuite: just run testsuites/latency.yaml
+run SUITE: build
+    ct run {{SUITE}}
+
+# What a testsuite would run and skip, and how long it takes
+plan SUITE: build
+    ct plan {{SUITE}}
+
+# Results table: just show results/latency
+show DIR: build
+    ct show {{DIR}}
+
+# marimo notebook over results/
+notebook:
+    marimo edit notebooks/ct.py
+
+# Host facts + warnings with fixes
+host: build
+    ct host
+
+# Disassembly of a hot loop: just disasm avx512_nt | just disasm chase
+disasm NAME: build
+    objdump -d -C -M intel --no-show-raw-insn build/ct-core | awk '/<(ct_write_{{NAME}}|latency::{{NAME}}\(.*\))>:/,/^$/'
 
 # Explicitly regenerate LSP files (.clangd and symlink)
-# Note: This is also handled automatically by entering the nix shell
 lsp: configure
     @if [ -f build/compile_commands.json ]; then \
         ln -sf build/compile_commands.json compile_commands.json; \
     fi
     @./generate_clangd.sh
 
-# Clean build artifacts and generated LSP files
-clean:
-    rm -rf build build-sanitize
-    rm -f compile_commands.json .clangd
-
-# Disassemble the optimized chase loop (check it is one dependent load per hop)
-disasm: build
-    objdump -d -C -M intel --no-show-raw-insn build/main | awk '/<latency::chase/,/^$/'
-
-# Build with AddressSanitizer + UBSan and run tests
+# Build with AddressSanitizer + UBSan and run the C++ tests
 sanitize:
     cmake -B build-sanitize -GNinja \
       -DCMAKE_BUILD_TYPE=Debug \
       -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all" \
       -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address"
     cmake --build build-sanitize
-    ctest --test-dir build-sanitize --output-on-failure
+    ctest --test-dir build-sanitize --output-on-failure -E disasm
+
+# Clean build artifacts and generated LSP files
+clean:
+    rm -rf build build-sanitize
+    rm -f compile_commands.json .clangd

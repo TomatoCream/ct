@@ -1,0 +1,18 @@
+#+title: 002 — ct: one project of CPU tests driven by YAML testsuites
+#+date: [2026-12-13 Sun]
+#+todo: TODO | DONE
+
+* DONE Combine latency and wbench into ct
+CLOSED: [2026-12-13 Sun]
+
+** Goal
+- One project, =ct= (CPU tests), for every measurement in this repo.
+- Each measurement is a *test kind*; YAML testsuites are the only way to run them.
+- More kinds will be added: adding one must not touch the others.
+
+** Done
+- =ct-core= dispatches =--test write|latency=; shared code in =src/common/=.
+- =ct/kinds/= registry: =write= (plan 001), =latency= (plan 000).
+- Testsuites: =smoke.yaml= (both kinds), =latency.yaml=, =write-1g.yaml=.
+- Results of plan 001 migrated; =results/latency= run.
+- README: "Adding a test kind"; decisions in =DECISIONS.org=.
