@@ -22,7 +22,7 @@
   "msg_size": 64
  },
  "cpu": 1,
- "host_hash": "99339264ed26",
+ "host_hash": "bb374c80c796",
  "perf_mode": "strace",
  "headline_valid": false,
  "test": "write",
@@ -85,19 +85,127 @@
   "--hugetlbfs_1g",
   "auto"
  ],
- "temps_before": {
-  "k10temp.Tccd1": 76.0,
-  "k10temp.Tccd2": 53.25,
-  "k10temp.Tctl": 78.5
+ "wall_s": 11.117940601001465,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "0d52628a6e52cfda",
+   "settings": "cd6fa16fd22418b6",
+   "all": "ac076274f99e5662"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-13T21:33:43+0800",
+    "loadavg": [
+     1.59,
+     2.23,
+     2.39
+    ],
+    "uptime_s": 25943.69,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 3574369,
+     "min": 1480856,
+     "max": 5340177
+    },
+    "temps_c": {
+     "k10temp.Tctl": 78.75,
+     "k10temp.Tccd1": 78.5,
+     "k10temp.Tccd2": 51.875
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": []
+   },
+   "end": {
+    "time": "2026-12-13T21:33:54+0800",
+    "loadavg": [
+     1.58,
+     2.21,
+     2.38
+    ],
+    "uptime_s": 25954.82,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5332757,
+     "min": 1480856,
+     "max": 5410484
+    },
+    "temps_c": {
+     "k10temp.Tctl": 77.25,
+     "k10temp.Tccd1": 67.375,
+     "k10temp.Tccd2": 51.875
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.59,
+      "cpu_pct": 5.3
+     },
+     {
+      "pid": 2706,
+      "comm": "transmission-da",
+      "cpu_s": 0.33,
+      "cpu_pct": 3.0
+     },
+     {
+      "pid": 137414,
+      "comm": "brave",
+      "cpu_s": 0.13,
+      "cpu_pct": 1.2
+     },
+     {
+      "pid": 264148,
+      "comm": "steamwebhelper",
+      "cpu_s": 0.1,
+      "cpu_pct": 0.9
+     },
+     {
+      "pid": 2529,
+      "comm": ".gitea-wrapped",
+      "cpu_s": 0.08,
+      "cpu_pct": 0.7
+     }
+    ]
+   }
+  },
+  "drift": []
  },
- "cpu_mhz_before": 5335.109,
- "wall_s": 11.191896303000249,
- "temps_after": {
-  "k10temp.Tccd1": 75.375,
-  "k10temp.Tccd2": 53.25,
-  "k10temp.Tctl": 78.5
- },
- "cpu_mhz_after": 5340.136,
  "status": "ok",
  "reason": null,
  "core": {
@@ -123,7 +231,7 @@
    "reader": "none"
   },
   "cpu": 1,
-  "tsc_hz": 2495312050,
+  "tsc_hz": 2495311366,
   "stage_fill_ns": null,
   "header_bytes": 32,
   "payload_bytes": 32,
@@ -139,7 +247,7 @@
    "compiler_version": "21.1.8",
    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
    "build_type": "Release",
-   "git_commit": "ac598d7f457b",
+   "git_commit": "353d477adefd",
    "git_dirty": true,
    "avx2": true,
    "avx512": true,
@@ -149,26 +257,26 @@
   "repeats": [
    {
     "repeat": 0,
-    "create_ns": 115397,
-    "prefault_ns": 426114210,
+    "create_ns": 103694,
+    "prefault_ns": 404196581,
     "populate_via": "MADV_POPULATE_WRITE",
     "huge_bytes": 0,
     "huge_bytes_after_prefault": 0,
     "setup_syscalls": 7,
-    "verify_checked": 125,
+    "verify_checked": 129,
     "verify_error": null,
     "passes": [
      {
       "repeat": 0,
       "pass": 0,
       "phase": "first_touch",
-      "ns": 5219831123,
-      "tsc_cycles": 13025107500,
-      "bytes": 32505856,
-      "msgs": 507904,
-      "blocks": 31,
+      "ns": 5205161047,
+      "tsc_cycles": 12988497525,
+      "bytes": 33554432,
+      "msgs": 524288,
+      "blocks": 32,
       "truncated": true,
-      "syscalls": 507904,
+      "syscalls": 524288,
       "cycles": null,
       "instructions": null,
       "ref_cycles": null,
@@ -179,20 +287,20 @@
       "cpu_migrations": null,
       "minflt": 3,
       "majflt": 0,
-      "nvcsw": 1015824,
-      "nivcsw": 40
+      "nvcsw": 1048592,
+      "nivcsw": 9
      },
      {
       "repeat": 0,
       "pass": 1,
       "phase": "steady",
-      "ns": 5206655626,
-      "tsc_cycles": 12992230525,
-      "bytes": 32505856,
-      "msgs": 507904,
-      "blocks": 31,
+      "ns": 5197959791,
+      "tsc_cycles": 12970528150,
+      "bytes": 33554432,
+      "msgs": 524288,
+      "blocks": 32,
       "truncated": true,
-      "syscalls": 507904,
+      "syscalls": 524288,
       "cycles": null,
       "instructions": null,
       "ref_cycles": null,
@@ -203,8 +311,8 @@
       "cpu_migrations": null,
       "minflt": 1,
       "majflt": 0,
-      "nvcsw": 1015824,
-      "nivcsw": 32
+      "nvcsw": 1048592,
+      "nivcsw": 10
      }
     ],
     "notes": [],
@@ -213,39 +321,39 @@
   ]
  },
  "strace": {
-  "pwrite64": 1015808,
+  "pwrite64": 1048576,
   "madvise": 1,
   "close": 28,
   "read": 53,
   "munmap": 4,
   "lseek": 15,
   "openat": 51,
-  "execve": 1,
   "mmap": 38,
   "fstat": 28,
   "mprotect": 9,
   "newfstatat": 16,
   "unlink": 2,
   "access": 4,
-  "gettid": 7,
   "getrusage": 4,
+  "gettid": 7,
   "brk": 4,
-  "sched_setaffinity": 1,
   "pread64": 2,
+  "sched_setaffinity": 1,
+  "set_robust_list": 1,
+  "getpid": 5,
   "arch_prctl": 1,
+  "set_tid_address": 1,
   "prlimit64": 1,
   "getrandom": 1,
   "rseq": 1,
-  "getpid": 4,
-  "set_tid_address": 1,
-  "set_robust_list": 1,
   "write": 4,
+  "execve": 1,
   "ftruncate": 1,
   "mkdir": 1,
   "getdents64": 6,
-  "total": 1016098
+  "total": 1048867
  },
- "syscalls_per_msg_trace": 1.0002854870211693,
+ "syscalls_per_msg_trace": 1.0002775192260742,
  "pwrite_per_msg_trace": 1.0,
  "trace_source": "strace"
 }
