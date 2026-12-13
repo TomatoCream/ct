@@ -73,6 +73,8 @@ def perf_wrap(p: dict[str, Any], name: str, host: dict[str, Any]) -> list[str]:
         return ["perf", "stat", "-x", ",", "-o", f"{{work}}/{name}.perf_stat.csv", "-e", ",".join(stat_events(host)), "--"]
     if p.get("perf") == "record":
         return ["perf", "record", "-g", "--user-callchains", "-q", "-o", f"{{work}}/{name}.perf.data", "--"]
+    if p.get("perf") == "strace":  # which syscalls, how many (ptrace slows every syscall: not for latency)
+        return ["strace", "-c", "-f", "-o", f"{{work}}/{name}.strace.txt", "--"]
     return []
 
 
@@ -278,6 +280,8 @@ def merge_results(run: Run, rdir: Path, raw: Path, host: dict[str, Any], pl: dic
         row.update(perf_stat_columns(raw, done, rj))
     elif p.get("perf") == "record":
         perf_reports(raw)
+    elif p.get("perf") == "strace":
+        row.update(strace_columns(raw, done, rj))
     rj["core"] = {"repeats": [row], "run": run_columns(p, pl, rj, done)}
     rj["tsc_hz"] = next((d.get("tsc_hz") for d in done.values() if d), None)
     rj["core"]["tsc_hz"] = rj["tsc_hz"]
@@ -308,6 +312,31 @@ def perf_stat_columns(raw: Path, done: dict[str, Any], rj: dict[str, Any]) -> di
         for ev, v in evs.items():
             short = ev.split(".")[-1].replace("-", "_")
             out[f"{role}_stat_{short}_per_msg"] = v / msgs[role] if msgs[role] else None
+    return out
+
+
+def strace_columns(raw: Path, done: dict[str, Any], rj: dict[str, Any]) -> dict[str, Any]:
+    """strace -c per worker (whole process): rj["strace"][worker] = {syscall: calls}; run row:
+    <role>_strace_syscalls_per_msg and <role>_top_syscalls ("recvfrom:1.00,sendto:0.02")."""
+    from .runner import parse_strace
+
+    out: dict[str, Any] = {}
+    per: dict[str, dict[str, int]] = {}
+    for role, pre, key in (("writer", "w", "tx_msgs"), ("reader", "r", "rx_msgs")):
+        tot: dict[str, int] = {}
+        msgs = 0
+        for name, d in done.items():
+            if not name.startswith(pre):
+                continue
+            sc = parse_strace(raw / f"{name}.strace.txt")
+            per[name] = sc
+            for k, v in sc.items():
+                tot[k] = tot.get(k, 0) + v
+            msgs += (d or {}).get(key, 0)
+        out[f"{role}_strace_syscalls_per_msg"] = tot.get("total", 0) / msgs if msgs else None
+        top = sorted(((k, v) for k, v in tot.items() if k != "total"), key=lambda kv: -kv[1])[:5]
+        out[f"{role}_top_syscalls"] = ",".join(f"{k}:{v / msgs:.2f}" for k, v in top) if msgs else ""
+    rj["strace"] = per
     return out
 
 
@@ -362,7 +391,8 @@ def headline(p: dict[str, Any], hs: dict[str, hist.Buckets], done: dict[str, Any
     for role, ds, n_key in (("writer", ws, "tx_msgs"), ("reader", rs, "rx_msgs")):
         msgs = sum(d.get(n_key, 0) for d in ds.values())
         for c, col in (("cycles", "cycles_per_msg"), ("instructions", "instructions_per_msg"),
-                       ("llc_miss", "llc_miss_per_msg"), ("dtlb_miss", "dtlb_miss_per_msg")):
+                       ("llc_miss", "llc_miss_per_msg"), ("dtlb_miss", "dtlb_miss_per_msg"),
+                       ("syscalls", "syscalls_per_msg")):
             vals = [(d.get("counters_measure") or {}).get(c) for d in ds.values()]
             row[f"{role}_{col}"] = sum(vals) / msgs if msgs and vals and None not in vals else None
         cyc, ins = row.get(f"{role}_cycles_per_msg"), row.get(f"{role}_instructions_per_msg")

@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include <x86intrin.h>
 
+#include <cerrno>
 #include <cstdint>
 #include <cstring>
 #include <fstream>
@@ -21,9 +22,27 @@
 namespace ct {
 
 // Fixed slots: every block row and pass total has one value per slot.
-enum Slot : int { kCycles, kInstructions, kRefCycles, kLlcMiss, kDtlbMiss, kPageFaults, kCtxSwitches, kMigrations, kSlots };
-inline constexpr const char* kSlotNames[kSlots] = {"cycles",   "instructions", "ref_cycles",       "llc_miss",
-                                                   "dtlb_miss", "page_faults", "context_switches", "cpu_migrations"};
+// Slots from kPageFaults on are kernel-side counts (software events, tracepoints), read with read().
+enum Slot : int {
+  kCycles, kInstructions, kRefCycles, kLlcMiss, kDtlbMiss, kPageFaults, kCtxSwitches, kMigrations, kSyscalls, kSlots
+};
+inline constexpr const char* kSlotNames[kSlots] = {"cycles",      "instructions",     "ref_cycles",
+                                                   "llc_miss",    "dtlb_miss",        "page_faults",
+                                                   "context_switches", "cpu_migrations", "syscalls"};
+
+// Kernel-side events: no PMC, so no rdpmc; read() them.
+inline bool kernel_side(uint32_t type) { return type == PERF_TYPE_SOFTWARE || type == PERF_TYPE_TRACEPOINT; }
+
+// raw_syscalls:sys_enter tracepoint id from tracefs, or ~0 when tracefs is not readable.
+inline uint64_t syscall_tracepoint_id() {
+  for (const char* p : {"/sys/kernel/tracing/events/raw_syscalls/sys_enter/id",
+                        "/sys/kernel/debug/tracing/events/raw_syscalls/sys_enter/id"}) {
+    std::ifstream f(p);
+    uint64_t id = 0;
+    if (f >> id) return id;
+  }
+  return ~uint64_t{0};
+}
 
 struct EventSpec {
   int slot;
@@ -49,6 +68,8 @@ inline std::vector<EventSpec> default_events() {
       {kPageFaults, "page-faults", PERF_TYPE_SOFTWARE, PERF_COUNT_SW_PAGE_FAULTS},
       {kCtxSwitches, "context-switches", PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CONTEXT_SWITCHES},
       {kMigrations, "cpu-migrations", PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CPU_MIGRATIONS},
+      // every syscall the thread makes (counted in the kernel: exclude_kernel off for it)
+      {kSyscalls, "raw_syscalls:sys_enter", PERF_TYPE_TRACEPOINT, syscall_tracepoint_id()},
   };
 }
 
@@ -88,13 +109,15 @@ class Counters {
       a.size = sizeof a;
       a.type = e.type;
       a.config = e.config;
-      a.exclude_kernel = 1;
+      a.exclude_kernel = e.type == PERF_TYPE_TRACEPOINT ? 0 : 1;
       a.exclude_hv = 1;
       a.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED | PERF_FORMAT_TOTAL_TIME_RUNNING;
-      c.fd = int(syscall(SYS_perf_event_open, &a, 0, -1, -1, 0));
+      c.fd = e.type == PERF_TYPE_TRACEPOINT && e.config == ~uint64_t{0}
+                 ? (errno = EACCES, -1) // tracefs not readable
+                 : int(syscall(SYS_perf_event_open, &a, 0, -1, -1, 0));
       if (c.fd < 0) {
         c.error = errstr(errno);
-      } else if (e.type != PERF_TYPE_SOFTWARE) {
+      } else if (!kernel_side(e.type)) {
         void* m = mmap(nullptr, size_t(sysconf(_SC_PAGESIZE)), PROT_READ, MAP_SHARED, c.fd, 0);
         if (m != MAP_FAILED) c.pg = static_cast<perf_event_mmap_page*>(m);
       }
@@ -107,7 +130,7 @@ class Counters {
   void sample_hw(Sample& s) {
     for (int i = 0; i < kSlots; ++i) s.have[i] = false, s.v[i] = 0;
     for (auto& c : ctrs) {
-      if (c.fd < 0 || c.spec.type == PERF_TYPE_SOFTWARE) continue;
+      if (c.fd < 0 || kernel_side(c.spec.type)) continue;
       s.v[c.spec.slot] += read_one(c);
       s.have[c.spec.slot] = true;
     }
@@ -116,7 +139,7 @@ class Counters {
   // Software counters via read(): page faults, context switches, migrations.
   void sample_sw(Sample& s) {
     for (auto& c : ctrs) {
-      if (c.fd < 0 || c.spec.type != PERF_TYPE_SOFTWARE) continue;
+      if (c.fd < 0 || !kernel_side(c.spec.type)) continue;
       s.v[c.spec.slot] += read_syscall(c);
       s.have[c.spec.slot] = true;
     }
