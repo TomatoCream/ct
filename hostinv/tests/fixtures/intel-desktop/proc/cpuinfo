@@ -1,0 +1,8 @@
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 151
+model name	: Intel(R) Core(TM) i7-12700K
+stepping	: 1
+microcode	: 0x2c
+flags		: fpu tsc constant_tsc nonstop_tsc rdtscp avx2 erms fsrm

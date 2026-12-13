@@ -1,0 +1,36 @@
+{
+  "hostname": "intel-desktop",
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "intel-desktop",
+    "release": "6.12.0-1-amd64",
+    "version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.0-1",
+    "machine": "x86_64"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rlimit_memlock": 8388608,
+  "rlimit_nofile": 1024,
+  "gids": [
+    1000
+  ],
+  "libc": "glibc 2.41",
+  "python": "3.13.1",
+  "env_GLIBC_TUNABLES": ""
+}

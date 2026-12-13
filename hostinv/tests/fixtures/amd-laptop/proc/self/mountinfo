@@ -1,0 +1,4 @@
+49 41 0:45 / /dev/shm rw,nosuid,nodev shared:11 - tmpfs tmpfs rw,size=48247772k,inode64,huge=advise
+38 41 0:32 / /dev/hugepages rw,nosuid,nodev,relatime shared:24 - hugetlbfs hugetlbfs rw,pagesize=2M
+500 44 0:160 / /mnt/hugepages-1G rw,relatime shared:1803 - hugetlbfs hugetlbfs rw,mode=1777,pagesize=1024M
+578 44 0:161 / /mnt/hugepages-2M rw,relatime shared:2598 - hugetlbfs hugetlbfs rw,mode=1777,pagesize=2M

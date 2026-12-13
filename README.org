@@ -33,6 +33,7 @@ just run testsuites/write-1g.yaml    # ~13 min
 ct show results/latency
 ct show results/write-1g --best-by msg_size --where pages=4k
 just notebook                        # marimo: charts over results/
+just pack results/latency results/write-ring   # one self-contained archive in dist/
 #+end_src
 
 For steadier numbers set the governor to =performance= and keep the machine
@@ -174,11 +175,46 @@ these live in =~/nix-config/machines/n1n1/hugepages.nix=.
 | =prefault: mlock= of 1 GiB         | =ulimit -l=                                                 | =security.pam.loginLimits= memlock unlimited; log in again              |
 | syscall tracepoints (=perf: stat=) | =perf_event_paranoid= <= -1, tracefs readable               | sysctl =kernel.perf_event_paranoid = -1=; =/sys/kernel/tracing= readable |
 
+* Machine inventory (hostinv)
+
+Every =ct run= records the machine it ran on, with =hostinv/= (its own README):
+
+- at suite start: the full inventory → =results/<suite>/hosts/<host>.json= (+ =<host>.raw/=):
+  CPU, topology, caches, DIMMs, BIOS, kernel + config, mitigations, governor / boost / EPP, THP,
+  huge pages, sysctls, NICs, time sync, tool versions, the =ct-core= build, and with
+  =host: {self_test: true}= (default) a ~5 s probe: TSC, read bandwidth, DRAM latency.
+  Checks print with their fix; a difference from the inventory already in the folder is shown.
+- around every run: a snapshot (governor, boost, EPP, THP, AC, temperatures, frequency of the
+  test CPU, free huge pages, busiest processes) before and after → =run.json= ="hostinv"=, and
+  drift flags (=boost-changed@end=, =load-rose@prepare=, =temp-high@end=, ...).
+- =runs.csv= gets =drift=, =hw_hash=, =settings_hash=: filter or group by them before comparing runs.
+
+#+begin_src sh
+hostinv show                  # this machine, now
+hostinv diff results/a/hosts/n1n1.json results/b/hosts/n1n1.json   # comparable?
+just dimms                    # once per machine: DIMM details need sudo
+#+end_src
+
+* Packaging results
+
+=ct pack results/<suite> ...= writes one =.tar.xz= that stands on its own:
+
+| In the archive                 | What                                                             |
+|--------------------------------+------------------------------------------------------------------|
+| =results/<suite>/=             | testsuite, host inventory, runs.csv / parquet, every run folder  |
+| =source/=                      | the code as run: the work tree, results excluded (+ =UNCOMMITTED.diff= when dirty) |
+| =PACKAGE.json=                 | commit, suites, run counts, host hashes, what was left out       |
+| =README.org=                   | how to verify, look, reproduce                                   |
+| =MANIFEST.sha256=              | checksums: =sha256sum -c MANIFEST.sha256= or =ct check-pack FILE= |
+
+Per-block time series and =perf.data= stay out unless =--with-blocks= / =--with-perf=.
+
 * Results layout
 
 #+begin_example
 results/<suite>/
   testsuite.yaml  host.json  disasm.json  run.log
+  hosts/<host>.json  hosts/<host>.raw/  [hosts/history/<host>-<hash>.json]   hostinv inventory
   runs.csv  runs.parquet   one row per run: test, params, headline (median across repeats)
   repeats.csv              one row per repeat
   r0007-1a2b3c/
@@ -200,6 +236,8 @@ have is empty. =blocks.csv.gz= (write's per-block time series) and
 | =tests/=                    | C++ tests per kind, =check_disasm.py= (hot loops of every kind)  |
 | =ct/=                       | Python: =cli=, =suite= (schema + expansion), =plan=, =host=, =runner=, =results=, =disasm= |
 | =ct/kinds/=                 | one module per test kind + the registry                          |
+| =ct/inventory.py=, =ct/pack.py= | hostinv per suite / per run; =ct pack=                       |
+| =hostinv/=                  | machine inventory: library, CLI, probe, fixtures, tests (own README) |
 | =tests_py/=                 | pytest                                                           |
 | =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-ring.yaml=, =write-1g.yaml= |
 | =notebooks/ct.py=           | marimo: latency staircase + write panels                         |

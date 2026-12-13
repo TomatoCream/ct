@@ -51,6 +51,7 @@ class HostCfg(_Strict):
     reserve_cpus: list[int] = []
     hugetlbfs_2m: str = "auto"
     hugetlbfs_1g: str = "auto"
+    self_test: bool = True  # hostinv probe at suite start (~5 s): TSC, read bandwidth, DRAM latency
 
 
 class Group(_Strict):

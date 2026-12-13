@@ -13,7 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import disasm, host as hostmod, results
+from . import disasm, host as hostmod, inventory, results
 from .plan import skip_reason, timeout_s
 from .kinds import KINDS
 from .kinds.write import NT_METHODS
@@ -137,6 +137,7 @@ def execute(
     host_cfg: dict[str, Any],
     binary: str,
     disasm_res: dict[str, Any],
+    inv: Any = None,
 ) -> dict[str, Any]:
     rdir = suite_dir / run.id
     if rdir.exists():
@@ -183,8 +184,7 @@ def execute(
     cmd = wrap + args
     rj["cmd"] = cmd
 
-    rj["temps_before"] = hostmod.temps()
-    rj["cpu_mhz_before"] = hostmod.cpu_mhz(cpu)
+    before = inventory.snapshot(cpu)
     t0 = time.monotonic()
     try:
         proc = subprocess.run(
@@ -200,8 +200,8 @@ def execute(
         stderr = e.stderr.decode() if isinstance(e.stderr, bytes) else (e.stderr or "")
         rc = None
     rj["wall_s"] = time.monotonic() - t0
-    rj["temps_after"] = hostmod.temps()
-    rj["cpu_mhz_after"] = hostmod.cpu_mhz(cpu)
+    if inv is not None:
+        rj["hostinv"] = inventory.run_record(inv, before, inventory.snapshot(cpu))
     (rdir / "stderr.log").write_text(stderr)
 
     summary = last_json_line(stdout)
@@ -275,6 +275,7 @@ def run_suite(
     only: set[str] | None,
     force: bool,
     on_result: Callable[[dict[str, Any]], None],
+    on_inventory: Callable[[Any, list[Any]], None] | None = None,
 ) -> Path:
     binary = core_binary()
     suite_dir = results_dir / suite_name
@@ -283,9 +284,17 @@ def run_suite(
     host = hostmod.collect(binary, host_cfg)
     host["tracepoints_ok"] = tracepoints_ok()
     (suite_dir / "host.json").write_text(json.dumps(host, indent=1, default=str))
+    todo = [r for r in runs if not only or r.id in only or r.hash in only]
+    inv, changes = inventory.suite_inventory(suite_dir, binary, todo, bool(host_cfg.get("self_test", True)),
+                                             host["writer"]["cpu"])
+    if on_inventory:
+        on_inventory(inv, changes)
     dis = disasm.check(binary)
     (suite_dir / "disasm.json").write_text(json.dumps(dis, indent=1))
     log = (suite_dir / "run.log").open("a")
+    log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} inventory {inv.host} {inv.hashes['all']} "
+              f"checks: {', '.join(c.id for c in inv.checks if c.level != 'info') or 'ok'}"
+              f"{'; changed since last run: ' + ', '.join(c.path for c in changes) if changes else ''}\n")
     for run in runs:
         if only and run.id not in only and run.hash not in only:
             continue
@@ -298,7 +307,7 @@ def run_suite(
             continue
         if old_dir and old_dir.name != run.id:
             shutil.rmtree(old_dir)
-        rj = execute(run, suite_dir, host, host_cfg, binary, dis)
+        rj = execute(run, suite_dir, host, host_cfg, binary, dis, inv)
         line = summary_line(rj)
         log.write(
             f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {run.id} {line['status']} {line['test']} {line['what']} {line['size']} "

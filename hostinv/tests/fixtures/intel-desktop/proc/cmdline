@@ -1,0 +1,1 @@
+BOOT_IMAGE=/vmlinuz root=/dev/sda1 isolcpus=2-3 nohz_full=2-3 mitigations=auto

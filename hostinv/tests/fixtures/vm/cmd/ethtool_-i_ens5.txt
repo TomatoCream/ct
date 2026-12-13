@@ -1,0 +1,4 @@
+driver: ena
+version: 6.12.0
+firmware-version: 
+bus-info: 0000:00:05.0

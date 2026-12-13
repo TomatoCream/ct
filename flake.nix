@@ -116,13 +116,20 @@
               perf
               strace
               binutils
+              ruff
+              # hostinv collectors (lscpu, ethtool, ip, dmidecode)
+              util-linux
+              ethtool
+              iproute2
+              pciutils
+              dmidecode
             ] ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux) mold;
 
             # The Nix cc-wrapper drops -march=native unless this is set.
             NIX_ENFORCE_NO_NATIVE = 0;
 
             shellHook = ''
-              export PYTHONPATH="$PWD''${PYTHONPATH:+:$PYTHONPATH}"
+              export PYTHONPATH="$PWD:$PWD/hostinv''${PYTHONPATH:+:$PYTHONPATH}"
               export PATH="$PWD/bin:$PWD/build:$PATH"
               echo "--- C++ Development Environment ---"
               # Export flags for tools that don't pick up the stdenv automatically

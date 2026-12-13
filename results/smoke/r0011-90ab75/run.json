@@ -12,7 +12,7 @@
   "buffer_size": 8388608
  },
  "cpu": 1,
- "host_hash": "99339264ed26",
+ "host_hash": "bb374c80c796",
  "perf_mode": "counters",
  "headline_valid": true,
  "test": "latency",
@@ -47,19 +47,116 @@
   "--events",
   "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
  ],
- "temps_before": {
-  "k10temp.Tccd1": 65.25,
-  "k10temp.Tccd2": 50.375,
-  "k10temp.Tctl": 87.5
+ "wall_s": 0.11945719800132792,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "8ad761cb2c17f4f1",
+   "settings": "cd6fa16fd22418b6",
+   "all": "48b663cd766686e4"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-13T21:12:28+0800",
+    "loadavg": [
+     2.38,
+     2.11,
+     1.76
+    ],
+    "uptime_s": 24669.41,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5189779,
+     "min": 4538308,
+     "max": 5169681
+    },
+    "temps_c": {
+     "k10temp.Tctl": 85.5,
+     "k10temp.Tccd1": 85.125,
+     "k10temp.Tccd2": 63.75
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.04,
+      "cpu_pct": 185.9
+     },
+     {
+      "pid": 161282,
+      "comm": "claude",
+      "cpu_s": 0.01,
+      "cpu_pct": 46.5
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-13T21:12:29+0800",
+    "loadavg": [
+     2.38,
+     2.11,
+     1.76
+    ],
+    "uptime_s": 24669.55,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5264368,
+     "min": 3382088,
+     "max": 5264368
+    },
+    "temps_c": {
+     "k10temp.Tctl": 85.5,
+     "k10temp.Tccd1": 74.875,
+     "k10temp.Tccd2": 61.875
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.17,
+      "cpu_pct": 122.4
+     }
+    ]
+   }
+  },
+  "drift": []
  },
- "cpu_mhz_before": 5440.016,
- "wall_s": 0.11796896899977583,
- "temps_after": {
-  "k10temp.Tccd1": 59.25,
-  "k10temp.Tccd2": 50.25,
-  "k10temp.Tctl": 87.25
- },
- "cpu_mhz_after": 5388.788,
  "status": "ok",
  "reason": null,
  "core": {
@@ -76,12 +173,12 @@
    "perf": "counters"
   },
   "cpu": 1,
-  "tsc_hz": 2495311366,
+  "tsc_hz": 2495305988,
   "lines": 131072,
   "mapped_bytes": 8388608,
   "huge_bytes": 8388608,
-  "build_ns": 2911790,
-  "warmup_ns": 2333726,
+  "build_ns": 3648370,
+  "warmup_ns": 2165636,
   "counters": [
    {
     "slot": "cycles",
@@ -146,7 +243,7 @@
    "compiler_version": "21.1.8",
    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
    "build_type": "Release",
-   "git_commit": "ac598d7f457b",
+   "git_commit": "353d477adefd",
    "git_dirty": true,
    "avx2": true,
    "avx512": true,
@@ -157,13 +254,13 @@
    {
     "repeat": 0,
     "hops": 1048576,
-    "tsc_cycles": 23394025,
-    "ns": 9375192,
-    "cycles": 50380237,
-    "instructions": 1081976,
-    "ref_cycles": 23284950,
-    "llc_miss": 104,
-    "dtlb_miss": 32,
+    "tsc_cycles": 24175375,
+    "ns": 9688340,
+    "cycles": 50567748,
+    "instructions": 1081947,
+    "ref_cycles": 24069175,
+    "llc_miss": 361,
+    "dtlb_miss": 81,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,

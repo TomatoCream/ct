@@ -2,6 +2,9 @@
 name: smoke
 description: write (64 MiB region, 3 methods, 3 sizes) + latency (4 buffer sizes), one pass each.
 
+host:
+  self_test: false      # skip the ~5 s hostinv probe: smoke stays < 10 s
+
 defaults:
   region_size: 64m
   passes: 1

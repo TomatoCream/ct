@@ -1,0 +1,5 @@
+Features for ens5:
+rx-checksumming: on
+tx-checksumming: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]

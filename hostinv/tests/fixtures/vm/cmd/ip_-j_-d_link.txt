@@ -1,0 +1,1 @@
+[{"ifname": "lo", "mtu": 65536, "operstate": "UNKNOWN"}, {"ifname": "ens5", "mtu": 9001, "operstate": "UP", "address": "02:11:22:33:44:55"}, {"ifname": "docker0", "mtu": 1500, "operstate": "DOWN", "linkinfo": {"info_kind": "bridge"}}]

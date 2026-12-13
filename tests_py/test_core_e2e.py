@@ -43,6 +43,18 @@ def test_smoke_end_to_end(tmp_path):
         if rj["status"] == "ok" and rj["test"] == "write":
             assert (p / "blocks.csv.gz").exists()
     assert {l["test"] for l in lines} == {"write", "latency"}
+    # machine inventory + a snapshot around every run
+    hosts = list((d / "hosts").glob("*.json"))
+    assert len(hosts) == 1
+    inv = json.loads(hosts[0].read_text())
+    assert inv["schema"] == 1 and set(inv["hashes"]) >= {"hardware", "settings", "all"}
+    assert "ct-core" in inv["sections"]  # ct registers its build as a software collector
+    for p in d.glob("r0*"):
+        rj = json.loads((p / "run.json").read_text())
+        if rj["status"] == "ok":
+            hi = rj["hostinv"]
+            assert hi["hashes"] == inv["hashes"] and isinstance(hi["drift"], list)
+            assert set(hi["snapshots"]) == {"prepare", "end"}
 
 
 @needs_core

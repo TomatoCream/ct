@@ -1,0 +1,119 @@
+#+title: hostinv
+#+subtitle: Machine inventory for benchmarks: what is this machine, did it change, are two results comparable
+
+A benchmark number means nothing without the machine and settings that produced it.
+=hostinv= records them every time, and answers three questions:
+
+1. *What is this machine?* Hardware, firmware, OS, software, settings: once per testsuite (=collect=).
+2. *Did anything change while the benchmark ran?* A cheap snapshot with every run (=snapshot=, =drift=).
+3. *Are these two results comparable?* A diff of two inventories, graded by how much each difference matters (=diff=).
+
+It also warns *before* a run when a setting is known to spoil results (=check=).
+Library first, CLI second. Spec: =../plans/003_inventory.org=.
+
+* Install
+Part of the ct repository (=hostinv/=), self-contained: it imports nothing from ct.
+#+begin_src sh
+nix develop ..          # the ct dev shell: python + lscpu, ethtool, ip, dmidecode, perf; hostinv on PATH
+just probe              # optional native self-test probe (build/hostinv-probe)
+just test               # pytest against fixture trees; never touches the real machine
+pip install -e .        # elsewhere: Python 3.12+, typer rich pydantic pyyaml
+#+end_src
+
+* CLI
+| Command                                              | Does                                                                     |
+|------------------------------------------------------+--------------------------------------------------------------------------|
+| =hostinv show [--section S] [--json]=                | collect and print (rich tree); nothing written                           |
+| =hostinv collect --out DIR [--self-test] [--cpu N] [--sysfs-tar]= | save =<host>.json= + =<host>.raw/=                            |
+| =hostinv check [FILE] [--needs needs.yaml]=          | readiness checks, live or on a file; exit 1 on any =error=               |
+| =hostinv diff A B [--all] [--json]=                  | differences by severity; exit 0 same / 1 minor / 2 major / 3 breaking    |
+| =hostinv snapshot [--cpus 3,4]=                      | the per-run state snapshot                                               |
+| =hostinv topology=                                   | L3 groups, physical cores per group, SMT pairs, NUMA                     |
+| =hostinv dimms=                                      | save DIMM details once with sudo (see below)                             |
+
+=needs.yaml= (what a benchmark requires; turns some checks into errors):
+#+begin_src yaml
+hugepages_2m: 520
+hugepages_1g: 1
+thp_shmem: advise
+memlock_bytes: 2147483648
+governor: performance
+#+end_src
+
+* Library
+#+begin_src python
+import hostinv
+
+topo = hostinv.topology()                       # cached per process; pick CPUs from topo["physical_cores_by_l3"]
+inv  = hostinv.collect(self_test=False, needs={"hugepages_2m": 520})
+hostinv.save(inv, "results/suite/hosts")        # <host>.json + <host>.raw/
+snap = hostinv.snapshot(cpus=[1])               # every run, at prepare and at end (~20 ms)
+hostinv.drift(inv.state, snap)                  # ["boost-changed", "on_ac-changed", "load-rose", ...]
+hostinv.diff(inv, hostinv.load(other))          # [DiffEntry(path, a, b, severity)]
+hostinv.compatible(inv, other)                  # same hardware + platform + settings (software may differ)
+hostinv.register("my-bench", lambda: {"version": "1.2", "git": "abc"})   # extra facts (software hash)
+hostinv.register_check(lambda inv, needs: None)                          # extra checks
+#+end_src
+The intended flow (ct does this, see =../ct/inventory.py=):
+1. at suite start: =collect()= → =results/<suite>/hosts/=; print checks; diff with the inventory already there;
+2. every run: =snapshot()= before and after → the run's metadata, with the inventory's =hashes=;
+3. =drift()= → flags on the run; a notebook groups runs by =hashes.hardware= + =hashes.settings=.
+
+* Output
+- =<host>.json=: =schema=, =host=, =collected_at=, =hashes=, =sections= (one per collector), =state=
+  (a snapshot at collection), =self_test=, =checks=, =rules= (how each section splits into hash groups,
+  so =diff= works on saved files). 2-space indent, sorted keys: diffs well in git. ~40 KB.
+- =<host>.raw/=: every command's stdout (=lscpu -J=, =ethtool -k eth0=, ...), redacted.
+- Every fact is a value or ={"unavailable": "<reason>"}=; never =null=.
+
+** Hash groups
+One hash per category, so a git commit doesn't look like a new machine.
+| Category   | Changes when                     | Sections                                                                 |
+|------------+----------------------------------+--------------------------------------------------------------------------|
+| =hardware= | you swap a part                  | identity (minus BIOS), cpu, topology, caches, DIMMs, memory size, NIC driver / PCIe, frequency limits |
+| =platform= | firmware / OS / kernel update    | BIOS, microcode, OS release, kernel + config, glibc, mitigations          |
+| =software= | you rebuild or update tools      | tool versions, repository commit, registered consumer collectors         |
+| =settings= | someone tunes the machine        | governor, boost, EPP, SMT, THP, huge pages, sysctls, boot params, power, NIC rings / offloads / IRQs, time sync |
+Never hashed (volatile): hostname, uptime, addresses, link state, current speeds, free huge pages,
+temperatures, chrony offsets, self-test numbers. =all= = hash of the four.
+
+** Diff severity
+=breaking= hardware; =major= settings, microcode, kernel, mitigations, self-test drift > 10 %;
+=minor= other platform / software; =info= volatile (only with =--all=).
+
+* Privacy (inventories get committed)
+- MAC addresses → vendor OUI + =xx:xx:xx= (also in =wlx…= / =enx…= interface names).
+- IP addresses: dropped from JSON (count + family / prefix length kept); scrubbed from raw network output.
+- DMI serials, UUIDs, DIMM serials / asset tags: never read, and scrubbed from raw text.
+- Wi-Fi SSIDs and environment variables: never read (except =GLIBC_TUNABLES=).
+- =--no-redact= for local debugging only: warns, and refuses to write inside a git work tree without =--force=.
+
+* DIMMs
+=dmidecode= needs root. =collect= tries =sudo -n= (never prompts; =HOSTINV_SUDO=0= turns it off), then a
+file saved once, then EDAC. Save the file once per machine:
+#+begin_src sh
+hostinv dimms     # sudo dmidecode -t memory → ~/.local/share/hostinv/<host>.dmidecode.txt (0600, serials scrubbed)
+#+end_src
+Until then every inventory carries the =dimms-unknown= check with this fix.
+
+* Self-test
+=collect --self-test= runs =build/hostinv-probe= pinned to the second physical core of the first L3
+group (~5 s): =tsc_hz=, =read_bw_gbps= (sum over 1 GiB), =dram_latency_ns= (random chase over 256 MiB).
+Two inventories of the same hardware hash whose self-test differs by > 10 % point at thermals, DIMM speed or power.
+
+* Tests
+Fixture trees in =tests/fixtures/=: =amd-laptop= (captured from a real Zen 4 2-CCD machine with
+=hostinv capture-fixture=, redacted; AC + battery added), =intel-desktop=, =vm=, =arm-min= (built by
+=tests/make_fixtures.py=). =HOSTINV_ROOT=<fixture>= points the CLI at one. Per-collector expected
+output in =tests/expected/= (=UPDATE_EXPECTED=1= after an intended change). =-m live= runs on this machine.
+
+* Layout
+| Path                     | Contents                                                       |
+|--------------------------+----------------------------------------------------------------|
+| =hostinv/__init__.py=    | the public API                                                 |
+| =hostinv/sources.py=     | every read (files, globs, commands, process facts); fixture roots |
+| =hostinv/collectors/=    | one module per section: =collect(src)=, category, rules        |
+| =hostinv/core.py=        | =collect=, =save=, =load=, =topology=, =capture_fixture=        |
+| =hostinv/snapshot.py=    | =snapshot=, =drift=                                            |
+| =hostinv/diff.py=, =checks.py=, =hashing.py=, =redact.py=, =model.py=, =cli.py= | as named      |
+| =probe/hostinv-probe.c=  | the self-test probe                                            |

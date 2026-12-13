@@ -1,0 +1,625 @@
+{
+  "caches": {
+    "hardware": {
+      "levels": [
+        {
+          "coherency_line_size": 64,
+          "level": 1,
+          "number_of_sets": 64,
+          "size_bytes": 49152,
+          "type": "Data",
+          "ways_of_associativity": 12
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 1,
+          "number_of_sets": 64,
+          "size_bytes": 32768,
+          "type": "Instruction",
+          "ways_of_associativity": 8
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 2,
+          "number_of_sets": 2048,
+          "size_bytes": 1310720,
+          "type": "Unified",
+          "ways_of_associativity": 10
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 3,
+          "number_of_sets": 40960,
+          "size_bytes": 31457280,
+          "type": "Unified",
+          "ways_of_associativity": 12
+        }
+      ]
+    }
+  },
+  "cpu": {
+    "hardware": {
+      "avx2": true,
+      "avx512f": false,
+      "constant_tsc": true,
+      "erms": true,
+      "family": 6,
+      "flags": [
+        "avx2",
+        "constant_tsc",
+        "erms",
+        "fpu",
+        "fsrm",
+        "nonstop_tsc",
+        "rdtscp",
+        "tsc"
+      ],
+      "fsrm": true,
+      "hypervisor": false,
+      "invariant_tsc": true,
+      "lscpu": {
+        "unavailable": "lscpu not installed"
+      },
+      "model": 151,
+      "model_name": "Intel(R) Core(TM) i7-12700K",
+      "nonstop_tsc": true,
+      "offline": "",
+      "online": "0-15",
+      "possible": "0-15",
+      "present": "0-15",
+      "rdtscp": true,
+      "stepping": 1,
+      "vendor": "GenuineIntel"
+    },
+    "platform": {
+      "microcode": "0x2c"
+    }
+  },
+  "dimms": {
+    "hardware": {
+      "channels_populated": 2,
+      "dimms": [
+        {
+          "bank_locator": "BANK 0",
+          "configured_speed_mt_s": 4800,
+          "data_width": "64 bits",
+          "locator": "DIMM_A1",
+          "manufacturer": "Kingston",
+          "part_number": "KF548C38-16",
+          "rank": "1",
+          "size_bytes": 17179869184,
+          "speed_mt_s": 4800,
+          "type": "DDR5"
+        },
+        {
+          "bank_locator": "BANK 1",
+          "configured_speed_mt_s": 4400,
+          "data_width": "64 bits",
+          "locator": "DIMM_B1",
+          "manufacturer": "Kingston",
+          "part_number": "KF548C38-16",
+          "rank": "1",
+          "size_bytes": 17179869184,
+          "speed_mt_s": 4800,
+          "type": "DDR5"
+        }
+      ],
+      "mixed": false,
+      "speed_mt_s": 4400,
+      "total_bytes": 34359738368
+    }
+  },
+  "frequency": {
+    "hardware": {
+      "base_khz": 3600000,
+      "cpuinfo_max_khz": 5000000,
+      "cpuinfo_min_khz": 800000
+    },
+    "platform": {
+      "cpuidle": {
+        "states": {
+          "unavailable": "no cpu0/cpuidle states"
+        }
+      }
+    },
+    "settings": {
+      "boost": false,
+      "cpuidle": {
+        "driver": {
+          "unavailable": "missing: /sys/devices/system/cpu/cpuidle/current_driver"
+        },
+        "governor": {
+          "unavailable": "missing: /sys/devices/system/cpu/cpuidle/current_governor"
+        }
+      },
+      "driver": "intel_pstate",
+      "epp": "balance_performance",
+      "governor": "powersave",
+      "intel_pstate": {
+        "status": "active"
+      },
+      "scaling_max_khz": 5000000,
+      "scaling_min_khz": 800000
+    }
+  },
+  "identity": {
+    "hardware": {
+      "board_name": {
+        "unavailable": "missing: /sys/class/dmi/id/board_name"
+      },
+      "board_vendor": {
+        "unavailable": "missing: /sys/class/dmi/id/board_vendor"
+      },
+      "chassis_type": {
+        "unavailable": "missing: /sys/class/dmi/id/chassis_type"
+      },
+      "product_name": "PRIME Z690",
+      "product_version": {
+        "unavailable": "missing: /sys/class/dmi/id/product_version"
+      },
+      "sys_vendor": "ASUS",
+      "virtualization": "none"
+    },
+    "platform": {
+      "bios_date": {
+        "unavailable": "missing: /sys/class/dmi/id/bios_date"
+      },
+      "bios_vendor": {
+        "unavailable": "missing: /sys/class/dmi/id/bios_vendor"
+      },
+      "bios_version": "2004"
+    }
+  },
+  "kernel": {
+    "platform": {
+      "clocksource": {
+        "available": "tsc hpet acpi_pm"
+      }
+    },
+    "settings": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "affinity_is_all_online": true,
+      "boot_params": {
+        "isolcpus": "2-3",
+        "mitigations": "auto",
+        "nohz_full": "2-3"
+      },
+      "cgroup": {
+        "cpu.max": "max 100000",
+        "cpuset.cpus.effective": {
+          "unavailable": "missing: /sys/fs/cgroup/user.slice/cpuset.cpus.effective"
+        },
+        "memory.max": "max",
+        "path": "/user.slice"
+      },
+      "clocksource": {
+        "current": "tsc"
+      },
+      "irqbalance_running": true,
+      "rdpmc": {
+        "unavailable": "missing: /sys/bus/event_source/devices/cpu/rdpmc"
+      },
+      "sysctls": {
+        "kernel.kptr_restrict": {
+          "unavailable": "missing: /proc/sys/kernel/kptr_restrict"
+        },
+        "kernel.nmi_watchdog": {
+          "unavailable": "missing: /proc/sys/kernel/nmi_watchdog"
+        },
+        "kernel.perf_event_paranoid": 2,
+        "kernel.sched_autogroup_enabled": {
+          "unavailable": "missing: /proc/sys/kernel/sched_autogroup_enabled"
+        },
+        "kernel.sched_rt_runtime_us": {
+          "unavailable": "missing: /proc/sys/kernel/sched_rt_runtime_us"
+        },
+        "kernel.timer_migration": {
+          "unavailable": "missing: /proc/sys/kernel/timer_migration"
+        }
+      }
+    }
+  },
+  "memory": {
+    "hardware": {
+      "mem_total_bytes": 34359738368
+    },
+    "settings": {
+      "default_hugepage_bytes": 2097152,
+      "gids": [
+        1000
+      ],
+      "hugepages": {
+        "2048kB": {
+          "nr": 0
+        }
+      },
+      "ksm_run": {
+        "unavailable": "missing: /sys/kernel/mm/ksm/run"
+      },
+      "mounts": [],
+      "rlimits": {
+        "memlock_bytes": 8388608,
+        "nofile": 1024
+      },
+      "swap_total_bytes": 0,
+      "sysctls": {
+        "kernel.numa_balancing": {
+          "unavailable": "missing: /proc/sys/kernel/numa_balancing"
+        },
+        "vm.compaction_proactiveness": {
+          "unavailable": "missing: /proc/sys/vm/compaction_proactiveness"
+        },
+        "vm.hugetlb_shm_group": {
+          "unavailable": "missing: /proc/sys/vm/hugetlb_shm_group"
+        },
+        "vm.max_map_count": {
+          "unavailable": "missing: /proc/sys/vm/max_map_count"
+        },
+        "vm.nr_hugepages": {
+          "unavailable": "missing: /proc/sys/vm/nr_hugepages"
+        },
+        "vm.overcommit_memory": {
+          "unavailable": "missing: /proc/sys/vm/overcommit_memory"
+        },
+        "vm.swappiness": 60,
+        "vm.zone_reclaim_mode": {
+          "unavailable": "missing: /proc/sys/vm/zone_reclaim_mode"
+        }
+      },
+      "thp": {
+        "defrag": "madvise",
+        "enabled": "madvise",
+        "shmem_enabled": "advise"
+      }
+    }
+  },
+  "network": {
+    "settings": {
+      "value": {
+        "unavailable": "ip not installed"
+      }
+    }
+  },
+  "os": {
+    "platform": {
+      "glibc": {
+        "tunables": {
+          "unavailable": "dynamic loader not found (ldd)"
+        },
+        "version": "glibc 2.41"
+      },
+      "kernel_build": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.0-1",
+      "kernel_config": {
+        "unavailable": "no /proc/config.gz or /boot/config-<release>"
+      },
+      "kernel_release": "6.12.0-1-amd64",
+      "machine": "x86_64",
+      "release": {
+        "ID": "debian",
+        "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+        "VERSION_ID": "13"
+      }
+    },
+    "settings": {
+      "cmdline": "BOOT_IMAGE=/vmlinuz root=/dev/sda1 isolcpus=2-3 nohz_full=2-3 mitigations=auto",
+      "cmdline_params": {
+        "BOOT_IMAGE": "/vmlinuz",
+        "isolcpus": "2-3",
+        "mitigations": "auto",
+        "nohz_full": "2-3",
+        "root": "/dev/sda1"
+      },
+      "glibc": {
+        "GLIBC_TUNABLES": ""
+      }
+    }
+  },
+  "power": {
+    "settings": {
+      "on_ac": {
+        "unavailable": "no Mains power supply (desktop?)"
+      },
+      "platform_profile": {
+        "unavailable": "missing: /sys/firmware/acpi/platform_profile"
+      },
+      "platform_profile_choices": {
+        "unavailable": "missing: /sys/firmware/acpi/platform_profile_choices"
+      },
+      "power_profiles_daemon": {
+        "unavailable": "powerprofilesctl not installed"
+      },
+      "tuned": {
+        "unavailable": "tuned-adm not installed"
+      }
+    }
+  },
+  "security": {
+    "platform": {
+      "vulnerabilities": {
+        "spectre_v2": "Mitigation: Enhanced IBRS"
+      }
+    }
+  },
+  "software": {
+    "software": {
+      "repository": {
+        "unavailable": "git not installed"
+      },
+      "tools": {
+        "clang": {
+          "unavailable": "clang not installed"
+        },
+        "cmake": {
+          "unavailable": "cmake not installed"
+        },
+        "gcc": {
+          "unavailable": "gcc not installed"
+        },
+        "perf": {
+          "unavailable": "perf not installed"
+        },
+        "python": "3.13.1",
+        "strace": {
+          "unavailable": "strace not installed"
+        }
+      }
+    }
+  },
+  "time": {
+    "settings": {
+      "chrony": {
+        "reference": "169.254.169.123",
+        "stratum": 3
+      },
+      "ptp": {},
+      "sync": "chrony"
+    }
+  },
+  "topology": {
+    "hardware": {
+      "cores": {
+        "0": {
+          "core_id": 0,
+          "die_id": 0
+        },
+        "1": {
+          "core_id": 1,
+          "die_id": 0
+        },
+        "10": {
+          "core_id": 2,
+          "die_id": 0
+        },
+        "11": {
+          "core_id": 3,
+          "die_id": 0
+        },
+        "12": {
+          "core_id": 4,
+          "die_id": 0
+        },
+        "13": {
+          "core_id": 5,
+          "die_id": 0
+        },
+        "14": {
+          "core_id": 6,
+          "die_id": 0
+        },
+        "15": {
+          "core_id": 7,
+          "die_id": 0
+        },
+        "2": {
+          "core_id": 2,
+          "die_id": 0
+        },
+        "3": {
+          "core_id": 3,
+          "die_id": 0
+        },
+        "4": {
+          "core_id": 4,
+          "die_id": 0
+        },
+        "5": {
+          "core_id": 5,
+          "die_id": 0
+        },
+        "6": {
+          "core_id": 6,
+          "die_id": 0
+        },
+        "7": {
+          "core_id": 7,
+          "die_id": 0
+        },
+        "8": {
+          "core_id": 0,
+          "die_id": 0
+        },
+        "9": {
+          "core_id": 1,
+          "die_id": 0
+        }
+      },
+      "l3_groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "numa_nodes": {
+        "node0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "packages": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "physical_cores_by_l3": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "smt_siblings": {
+        "0": [
+          0,
+          8
+        ],
+        "1": [
+          1,
+          9
+        ],
+        "10": [
+          2,
+          10
+        ],
+        "11": [
+          3,
+          11
+        ],
+        "12": [
+          4,
+          12
+        ],
+        "13": [
+          5,
+          13
+        ],
+        "14": [
+          6,
+          14
+        ],
+        "15": [
+          7,
+          15
+        ],
+        "2": [
+          2,
+          10
+        ],
+        "3": [
+          3,
+          11
+        ],
+        "4": [
+          4,
+          12
+        ],
+        "5": [
+          5,
+          13
+        ],
+        "6": [
+          6,
+          14
+        ],
+        "7": [
+          7,
+          15
+        ],
+        "8": [
+          0,
+          8
+        ],
+        "9": [
+          1,
+          9
+        ]
+      }
+    },
+    "settings": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "smt_active": "1",
+      "smt_control": "on"
+    }
+  }
+}

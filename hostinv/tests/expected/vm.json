@@ -1,0 +1,514 @@
+{
+  "caches": {
+    "hardware": {
+      "levels": [
+        {
+          "coherency_line_size": 64,
+          "level": 1,
+          "number_of_sets": 64,
+          "size_bytes": 49152,
+          "type": "Data",
+          "ways_of_associativity": 12
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 1,
+          "number_of_sets": 64,
+          "size_bytes": 32768,
+          "type": "Instruction",
+          "ways_of_associativity": 8
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 2,
+          "number_of_sets": 2048,
+          "size_bytes": 1310720,
+          "type": "Unified",
+          "ways_of_associativity": 10
+        },
+        {
+          "coherency_line_size": 64,
+          "level": 3,
+          "number_of_sets": 40960,
+          "size_bytes": 31457280,
+          "type": "Unified",
+          "ways_of_associativity": 12
+        }
+      ]
+    }
+  },
+  "cpu": {
+    "hardware": {
+      "avx2": true,
+      "avx512f": false,
+      "constant_tsc": true,
+      "erms": true,
+      "family": 25,
+      "flags": [
+        "avx2",
+        "constant_tsc",
+        "erms",
+        "fpu",
+        "hypervisor",
+        "rdtscp",
+        "tsc"
+      ],
+      "fsrm": false,
+      "hypervisor": true,
+      "invariant_tsc": false,
+      "lscpu": {
+        "unavailable": "lscpu not installed"
+      },
+      "model": 17,
+      "model_name": "AMD EPYC 9R14",
+      "nonstop_tsc": false,
+      "offline": "",
+      "online": "0-3",
+      "possible": "0-3",
+      "present": "0-3",
+      "rdtscp": true,
+      "stepping": 1,
+      "vendor": "AuthenticAMD"
+    },
+    "platform": {
+      "microcode": "0xffffffff"
+    }
+  },
+  "dimms": {
+    "hardware": {
+      "value": {
+        "unavailable": "dmidecode needs root; run `hostinv dimms` once"
+      }
+    }
+  },
+  "frequency": {
+    "platform": {
+      "cpuidle": {
+        "states": {
+          "unavailable": "no cpu0/cpuidle states"
+        }
+      }
+    },
+    "settings": {
+      "boost": {
+        "unavailable": "no cpufreq/boost, intel_pstate/no_turbo or policy*/boost"
+      },
+      "cpufreq": {
+        "unavailable": "no cpufreq policies (VM or cpufreq disabled)"
+      },
+      "cpuidle": {
+        "driver": {
+          "unavailable": "missing: /sys/devices/system/cpu/cpuidle/current_driver"
+        },
+        "governor": {
+          "unavailable": "missing: /sys/devices/system/cpu/cpuidle/current_governor"
+        }
+      }
+    }
+  },
+  "identity": {
+    "hardware": {
+      "board_name": {
+        "unavailable": "missing: /sys/class/dmi/id/board_name"
+      },
+      "board_vendor": {
+        "unavailable": "missing: /sys/class/dmi/id/board_vendor"
+      },
+      "chassis_type": {
+        "unavailable": "missing: /sys/class/dmi/id/chassis_type"
+      },
+      "product_name": {
+        "unavailable": "missing: /sys/class/dmi/id/product_name"
+      },
+      "product_version": {
+        "unavailable": "missing: /sys/class/dmi/id/product_version"
+      },
+      "sys_vendor": {
+        "unavailable": "missing: /sys/class/dmi/id/sys_vendor"
+      },
+      "virtualization": "kvm"
+    },
+    "platform": {
+      "bios_date": {
+        "unavailable": "missing: /sys/class/dmi/id/bios_date"
+      },
+      "bios_vendor": {
+        "unavailable": "missing: /sys/class/dmi/id/bios_vendor"
+      },
+      "bios_version": {
+        "unavailable": "missing: /sys/class/dmi/id/bios_version"
+      }
+    }
+  },
+  "kernel": {
+    "platform": {
+      "clocksource": {
+        "available": "kvm-clock tsc acpi_pm"
+      }
+    },
+    "settings": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affinity_is_all_online": true,
+      "boot_params": {},
+      "cgroup": {
+        "cpu.max": "200000 100000",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "max",
+        "path": "/user.slice"
+      },
+      "clocksource": {
+        "current": "kvm-clock"
+      },
+      "irqbalance_running": false,
+      "rdpmc": {
+        "unavailable": "missing: /sys/bus/event_source/devices/cpu/rdpmc"
+      },
+      "sysctls": {
+        "kernel.kptr_restrict": {
+          "unavailable": "missing: /proc/sys/kernel/kptr_restrict"
+        },
+        "kernel.nmi_watchdog": {
+          "unavailable": "missing: /proc/sys/kernel/nmi_watchdog"
+        },
+        "kernel.perf_event_paranoid": 2,
+        "kernel.sched_autogroup_enabled": {
+          "unavailable": "missing: /proc/sys/kernel/sched_autogroup_enabled"
+        },
+        "kernel.sched_rt_runtime_us": {
+          "unavailable": "missing: /proc/sys/kernel/sched_rt_runtime_us"
+        },
+        "kernel.timer_migration": {
+          "unavailable": "missing: /proc/sys/kernel/timer_migration"
+        }
+      }
+    }
+  },
+  "memory": {
+    "hardware": {
+      "mem_total_bytes": 8589934592
+    },
+    "settings": {
+      "default_hugepage_bytes": 2097152,
+      "gids": [
+        1000
+      ],
+      "hugepages": {
+        "unavailable": "no /sys/kernel/mm/hugepages"
+      },
+      "ksm_run": {
+        "unavailable": "missing: /sys/kernel/mm/ksm/run"
+      },
+      "mounts": [
+        {
+          "mode": {
+            "unavailable": "no mode= option"
+          },
+          "mount": "/dev/hugepages",
+          "options": "rw,relatime,rw,pagesize=2M",
+          "pagesize": "2M",
+          "size_bytes": {
+            "unavailable": "fixture has no fact 'statvfs:/dev/hugepages'"
+          },
+          "type": "hugetlbfs",
+          "writable": false
+        }
+      ],
+      "rlimits": {
+        "memlock_bytes": 8388608,
+        "nofile": 1024
+      },
+      "swap_total_bytes": 0,
+      "sysctls": {
+        "kernel.numa_balancing": {
+          "unavailable": "missing: /proc/sys/kernel/numa_balancing"
+        },
+        "vm.compaction_proactiveness": {
+          "unavailable": "missing: /proc/sys/vm/compaction_proactiveness"
+        },
+        "vm.hugetlb_shm_group": {
+          "unavailable": "missing: /proc/sys/vm/hugetlb_shm_group"
+        },
+        "vm.max_map_count": {
+          "unavailable": "missing: /proc/sys/vm/max_map_count"
+        },
+        "vm.nr_hugepages": {
+          "unavailable": "missing: /proc/sys/vm/nr_hugepages"
+        },
+        "vm.overcommit_memory": {
+          "unavailable": "missing: /proc/sys/vm/overcommit_memory"
+        },
+        "vm.swappiness": 60,
+        "vm.zone_reclaim_mode": {
+          "unavailable": "missing: /proc/sys/vm/zone_reclaim_mode"
+        }
+      },
+      "thp": {
+        "defrag": "madvise",
+        "enabled": "madvise",
+        "shmem_enabled": "advise"
+      }
+    }
+  },
+  "network": {
+    "hardware": {
+      "interfaces": {
+        "ens5": {
+          "driver": {
+            "bus-info": "0000:00:05.0",
+            "driver": "ena",
+            "firmware-version": "",
+            "version": "6.12.0"
+          },
+          "pci": {
+            "address": "0000:00:05.0",
+            "current_link_speed": "Unknown"
+          }
+        }
+      }
+    },
+    "settings": {
+      "interfaces": {
+        "ens5": {
+          "channels": {
+            "unavailable": "ethtool not installed"
+          },
+          "coalesce": {
+            "unavailable": "ethtool exit 1: netlink error: Operation not supported"
+          },
+          "irqs": {
+            "24 ens5-Tx-Rx-0": "0-3"
+          },
+          "kind": "physical-or-plain",
+          "mtu": 9001,
+          "offloads": {
+            "generic-receive-offload": "on",
+            "large-receive-offload": "off",
+            "rx-checksumming": "on",
+            "tx-checksumming": "on"
+          },
+          "physical": true,
+          "queues": {
+            "rx": 1,
+            "tx": 1
+          },
+          "rings": {
+            "max_rx": 16384,
+            "max_tx": 1024,
+            "rx": 1024,
+            "tx": 1024
+          }
+        },
+        "lo": {
+          "mtu": 65536
+        }
+      },
+      "sysctls": {
+        "net.core.busy_poll": {
+          "unavailable": "missing: /proc/sys/net/core/busy_poll"
+        },
+        "net.core.busy_read": {
+          "unavailable": "missing: /proc/sys/net/core/busy_read"
+        },
+        "net.core.netdev_max_backlog": {
+          "unavailable": "missing: /proc/sys/net/core/netdev_max_backlog"
+        },
+        "net.core.rmem_default": {
+          "unavailable": "missing: /proc/sys/net/core/rmem_default"
+        },
+        "net.core.rmem_max": {
+          "unavailable": "missing: /proc/sys/net/core/rmem_max"
+        },
+        "net.core.wmem_default": {
+          "unavailable": "missing: /proc/sys/net/core/wmem_default"
+        },
+        "net.core.wmem_max": {
+          "unavailable": "missing: /proc/sys/net/core/wmem_max"
+        },
+        "net.ipv4.tcp_rmem": {
+          "unavailable": "missing: /proc/sys/net/ipv4/tcp_rmem"
+        },
+        "net.ipv4.tcp_wmem": {
+          "unavailable": "missing: /proc/sys/net/ipv4/tcp_wmem"
+        },
+        "net.ipv4.udp_mem": {
+          "unavailable": "missing: /proc/sys/net/ipv4/udp_mem"
+        }
+      }
+    }
+  },
+  "os": {
+    "platform": {
+      "glibc": {
+        "tunables": {
+          "unavailable": "dynamic loader not found (ldd)"
+        },
+        "version": "glibc 2.41"
+      },
+      "kernel_build": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.0-1",
+      "kernel_config": {
+        "unavailable": "no /proc/config.gz or /boot/config-<release>"
+      },
+      "kernel_release": "6.12.0-1-amd64",
+      "machine": "x86_64",
+      "release": {
+        "ID": "debian",
+        "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+        "VERSION_ID": "13"
+      }
+    },
+    "settings": {
+      "cmdline": "console=ttyS0 root=/dev/vda1",
+      "cmdline_params": {
+        "console": "ttyS0",
+        "root": "/dev/vda1"
+      },
+      "glibc": {
+        "GLIBC_TUNABLES": ""
+      }
+    }
+  },
+  "power": {
+    "settings": {
+      "on_ac": {
+        "unavailable": "no Mains power supply (desktop?)"
+      },
+      "platform_profile": {
+        "unavailable": "missing: /sys/firmware/acpi/platform_profile"
+      },
+      "platform_profile_choices": {
+        "unavailable": "missing: /sys/firmware/acpi/platform_profile_choices"
+      },
+      "power_profiles_daemon": {
+        "unavailable": "powerprofilesctl not installed"
+      },
+      "tuned": {
+        "unavailable": "tuned-adm not installed"
+      }
+    }
+  },
+  "security": {
+    "platform": {
+      "vulnerabilities": {
+        "unavailable": "no /sys/devices/system/cpu/vulnerabilities"
+      }
+    }
+  },
+  "software": {
+    "software": {
+      "repository": {
+        "unavailable": "git not installed"
+      },
+      "tools": {
+        "clang": {
+          "unavailable": "clang not installed"
+        },
+        "cmake": {
+          "unavailable": "cmake not installed"
+        },
+        "gcc": {
+          "unavailable": "gcc not installed"
+        },
+        "perf": {
+          "unavailable": "perf not installed"
+        },
+        "python": "3.13.1",
+        "strace": {
+          "unavailable": "strace not installed"
+        }
+      }
+    }
+  },
+  "time": {
+    "settings": {
+      "chrony": {
+        "unavailable": "chronyc not installed"
+      },
+      "ntp": "yes",
+      "ptp": {},
+      "sync": "timedatectl"
+    }
+  },
+  "topology": {
+    "hardware": {
+      "cores": {
+        "0": {
+          "core_id": 0,
+          "die_id": 0
+        },
+        "1": {
+          "core_id": 1,
+          "die_id": 0
+        },
+        "2": {
+          "core_id": 2,
+          "die_id": 0
+        },
+        "3": {
+          "core_id": 3,
+          "die_id": 0
+        }
+      },
+      "l3_groups": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "numa_nodes": {
+        "node0": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "packages": {
+        "0": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "physical_cores_by_l3": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "smt_siblings": {
+        "0": [
+          0
+        ],
+        "1": [
+          1
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ]
+      }
+    },
+    "settings": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "smt_active": "0",
+      "smt_control": "notsupported"
+    }
+  }
+}

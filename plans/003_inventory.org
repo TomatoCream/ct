@@ -1,5 +1,12 @@
 #+title: hostinv — machine inventory for benchmarks (spec for an implementing LLM)
 #+startup: content
+#+todo: TODO | DONE
+
+* DONE hostinv: implement deliverables 1-5; wire into ct (inventory per suite, snapshot per run, ct pack)
+CLOSED: [2026-12-13 Sun]
+- Where: =hostinv/= in the ct repository (self-contained subproject), not a new repository.
+- Deviations: =HOSTINV_SUDO=0= skips =sudo -n=; =rules= stored in the inventory for =diff=;
+  =amd-laptop= fixture is a real capture plus a synthetic battery. See =DECISIONS.org=.
 
 This file is the whole spec. It is enough to build =hostinv= in a brand-new repository.
 It assumes nothing else: no other repo, no other spec, no particular machine.

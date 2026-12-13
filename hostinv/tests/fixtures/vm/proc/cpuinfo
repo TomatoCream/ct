@@ -1,0 +1,8 @@
+processor	: 0
+vendor_id	: AuthenticAMD
+cpu family	: 25
+model		: 17
+model name	: AMD EPYC 9R14
+stepping	: 1
+microcode	: 0xffffffff
+flags		: fpu tsc rdtscp constant_tsc hypervisor avx2 erms

@@ -1,0 +1,35 @@
+# hostinv: MemTotal_bytes=34359738368
+# dmidecode 3.6
+
+Handle 0x0040, DMI type 17, 92 bytes
+Memory Device
+	Total Width: 64 bits
+	Data Width: 64 bits
+	Size: 16 GB
+	Locator: DIMM_A1
+	Bank Locator: BANK 0
+	Type: DDR5
+	Speed: 4800 MT/s
+	Manufacturer: Kingston
+	Serial Number: <redacted>
+	Part Number: KF548C38-16
+	Rank: 1
+	Configured Memory Speed: 4800 MT/s
+
+Handle 0x0041, DMI type 17, 92 bytes
+Memory Device
+	Size: No Module Installed
+	Locator: DIMM_A2
+
+Handle 0x0042, DMI type 17, 92 bytes
+Memory Device
+	Data Width: 64 bits
+	Size: 16 GB
+	Locator: DIMM_B1
+	Bank Locator: BANK 1
+	Type: DDR5
+	Speed: 4800 MT/s
+	Manufacturer: Kingston
+	Part Number: KF548C38-16
+	Rank: 1
+	Configured Memory Speed: 4400 MT/s

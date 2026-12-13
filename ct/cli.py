@@ -1,4 +1,4 @@
-"""ct CLI: validate, plan, run, show, host, tests."""
+"""ct CLI: validate, plan, run, show, host, tests, pack, check-pack."""
 
 from __future__ import annotations
 
@@ -177,10 +177,26 @@ def run(
             color = "green" if line["status"].startswith("ok") else "yellow" if line["status"] == "skipped" else "red"
             table.add_row(*vals[:-1], f"[{color}]{st}[/]")
 
+    def on_inventory(inv, changes) -> None:
+        warn = [c for c in inv.checks if c.level != "info"]
+        msg = f"inventory {inv.host} {inv.hashes['all']}: results/{suite.name}/hosts/{inv.host}.json"
+        if classic:
+            print(msg + "".join(f"\n  {c.level}: {c.id}: {c.message} -> {c.fix}" for c in warn), flush=True)
+            for e in changes:
+                print(f"  changed since last run ({e.severity}): {e.path}: {e.a} -> {e.b}", flush=True)
+        else:
+            console.print(f"[dim]{msg}[/]")
+            for c in warn:
+                console.print(f"[yellow]{c.level}[/] {c.id}: {c.message} [dim]-> {c.fix}[/]", highlight=False)
+            for e in changes:
+                console.print(f"[red]changed since last run[/] ({e.severity}) {e.path}: {e.a} -> {e.b}", highlight=False)
+
+    on_inventory_cb = on_inventory
     if live:
         live.start()
     try:
-        suite_dir = run_suite(suite_file, text, suite.name, runs, suite.host.model_dump(), results, only_set, force, on_result)
+        suite_dir = run_suite(suite_file, text, suite.name, runs, suite.host.model_dump(), results, only_set, force,
+                              on_result, on_inventory_cb)
     finally:
         if live:
             live.stop()
@@ -283,6 +299,58 @@ def host(
     console.print(t)
     for w in hostmod.warnings(facts):
         console.print(f"[yellow]warn:[/] {w}", highlight=False)
+    import hostinv
+
+    inv = hostinv.collect(sudo=False)
+    for c in inv.checks:
+        console.print(f"[cyan]hostinv {c.level}:[/] {c.id}: {c.message} [dim]-> {c.fix}[/]", highlight=False)
+    console.print(f"[dim]hostinv hashes {inv.hashes}; full inventory: hostinv show[/]")
+
+
+@app.command()
+def pack(
+    suite_dirs: Annotated[list[Path], typer.Argument(help="Result folders, e.g. results/latency results/write-ring.")],
+    out: Annotated[Path, typer.Option(help="Where to write the archive.")] = Path("dist"),
+    with_blocks: Annotated[bool, typer.Option("--with-blocks", help="Include per-block time series (large).")] = False,
+    with_perf: Annotated[bool, typer.Option("--with-perf", help="Include perf.data.")] = False,
+    no_source: Annotated[bool, typer.Option("--no-source", help="Leave out the source tree.")] = False,
+    name: Annotated[Optional[str], typer.Option(help="Archive name (default: ct-<suites>-<host>-<date>-<commit>).")] = None,
+) -> None:
+    """Package results into one self-contained .tar.xz: results, host inventory, source, checksums.
+
+    Example: ct pack results/latency results/write-ring --out dist
+    """
+    from .pack import check_pack, pack as do_pack
+
+    for d in suite_dirs:
+        if not (d / "testsuite.yaml").exists():
+            raise typer.BadParameter(f"{d} is not a ct result folder (no testsuite.yaml)")
+        if not (d / "hosts").is_dir():
+            console.print(f"[yellow]{d}: no hosts/ inventory (results from before hostinv); packed without[/]")
+    path, meta = do_pack(suite_dirs, out, with_blocks, with_perf, not no_source, name)
+    n, problems = check_pack(path)
+    console.print(f"wrote {path}: {meta['files']} files, {meta['bytes'] / 1e6:.1f} MB; manifest ok ({n} files)"
+                  if not problems else f"[red]{path}: {problems[:5]}[/]")
+    if meta["left_out"]:
+        console.print(f"[dim]left out: {meta['left_out']} (--with-blocks / --with-perf to include)[/]")
+    if problems:
+        raise typer.Exit(1)
+
+
+@app.command("check-pack")
+def check_pack_cmd(archive: Path) -> None:
+    """Verify a packed archive against its MANIFEST.sha256.
+
+    Example: ct check-pack dist/ct-latency-n1n1-20261213-1200-abc1234.tar.xz
+    """
+    from .pack import check_pack
+
+    n, problems = check_pack(archive)
+    for p in problems:
+        console.print(f"[red]{p}[/]")
+    console.print(f"{archive}: {n} files, {'ok' if not problems else f'{len(problems)} problems'}")
+    if problems:
+        raise typer.Exit(1)
 
 
 def main() -> None:

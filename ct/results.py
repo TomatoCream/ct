@@ -34,6 +34,10 @@ def run_rows(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     base.update({k: v for k, v in params.items() if k != "test"})
     for k in ("status", "reason", "headline_valid", "cpu", "host_hash", "syscalls_per_msg_trace"):
         base[k] = rj.get(k)
+    hi = rj.get("hostinv") or {}
+    base["drift"] = " ".join(hi.get("drift", [])) if hi else None
+    base["hw_hash"] = (hi.get("hashes") or {}).get("hardware")
+    base["settings_hash"] = (hi.get("hashes") or {}).get("settings")
     core = rj.get("core") or {}
     base["tsc_hz"] = core.get("tsc_hz")
     base.update(kind.run_cols(core))

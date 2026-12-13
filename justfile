@@ -17,14 +17,20 @@ setup:
 configure:
     cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-# Build ct-core and the C++ tests
+# Build ct-core, the C++ tests and the hostinv self-test probe
 build: configure
     cmake --build build
+    @just -f hostinv/justfile -d hostinv probe >/dev/null
 
-# C++ tests (CTest, incl. disassembly check) + pytest (incl. smoke end to end)
+# C++ tests (CTest, incl. disassembly check) + pytest (ct incl. smoke end to end, hostinv)
 test: build
     ctest --test-dir build --output-on-failure
     python3 -m pytest -q tests_py
+    cd hostinv && python3 -m pytest -q tests -m "not live"
+
+# ruff over ct and hostinv
+lint:
+    ruff check hostinv/hostinv hostinv/tests ct/inventory.py ct/pack.py
 
 # Every test kind end to end, < 10 s
 smoke: build
@@ -49,6 +55,18 @@ notebook:
 # Host facts + warnings with fixes
 host: build
     ct host
+
+# This machine's full inventory (hostinv), with the self-test probe: just inventory /tmp/inv
+inventory DIR="inventory": build
+    hostinv collect --out {{DIR}} --self-test
+
+# Save this machine's DIMM details once (asks for sudo); every inventory includes them after
+dimms:
+    hostinv dimms
+
+# Package results into one self-contained archive: just pack results/latency results/write-ring
+pack +DIRS:
+    ct pack {{DIRS}} --out dist
 
 # Disassembly of a hot loop: just disasm avx512_nt | just disasm chase
 disasm NAME: build

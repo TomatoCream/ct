@@ -11,3 +11,18 @@
 2026-12-13T20:24:04 r0010-1da191 ok latency chase 524288 thp 2.64 ns/hop 
 2026-12-13T20:24:04 r0011-90ab75 ok latency chase 8388608 thp 8.94 ns/hop 
 2026-12-13T20:24:05 r0012-a5cb5b ok latency chase 134217728 thp 89.50 ns/hop 
+2026-12-13T21:12:13 inventory n1n1 48b663cd766686e4 checks: busy-host
+2026-12-13T21:12:26 inventory n1n1 48b663cd766686e4 checks: busy-host
+2026-12-13T21:12:27 r0000-ee4169 ok write memset 64 shm_open/4k 18.46 GB/s 3.5 ns/msg 
+2026-12-13T21:12:27 r0001-333025 ok write memset 4096 shm_open/4k 16.09 GB/s 254.6 ns/msg 
+2026-12-13T21:12:27 r0002-8a221d ok write memset 65536 shm_open/4k 24.93 GB/s 2628.6 ns/msg 
+2026-12-13T21:12:27 r0003-d56377 ok write avx512 64 shm_open/4k 21.22 GB/s 3.0 ns/msg 
+2026-12-13T21:12:27 r0004-c6e048 ok write avx512 4096 shm_open/4k 23.66 GB/s 173.1 ns/msg 
+2026-12-13T21:12:28 r0005-224f97 ok write avx512 65536 shm_open/4k 23.66 GB/s 2770.2 ns/msg 
+2026-12-13T21:12:28 r0006-2a2b06 ok write avx512_nt 64 shm_open/4k 26.72 GB/s 2.4 ns/msg 
+2026-12-13T21:12:28 r0007-e577e5 ok write avx512_nt 4096 shm_open/4k 27.38 GB/s 149.6 ns/msg 
+2026-12-13T21:12:28 r0008-cba6a9 ok write avx512_nt 65536 shm_open/4k 26.92 GB/s 2434.7 ns/msg 
+2026-12-13T21:12:28 r0009-4a37cf ok latency chase 16384 thp 0.77 ns/hop 
+2026-12-13T21:12:28 r0010-1da191 ok latency chase 524288 thp 2.72 ns/hop 
+2026-12-13T21:12:29 r0011-90ab75 ok latency chase 8388608 thp 9.24 ns/hop 
+2026-12-13T21:12:29 r0012-a5cb5b ok latency chase 134217728 thp 106.43 ns/hop 

@@ -96,3 +96,24 @@ Open choices from =plans/000=, =001=, =002= and how each was settled.
   Everything else in =results/= is committed (~15 MB). =perf.data= is not committed either.
 - Run ids: =r<NNNN>-<sha256(canonical params)[:6]>=; re-running matches on the hash and keeps
   runs whose status is =ok= (=--force= re-runs).
+
+* hostinv: machine inventory (plan 003)
+- Lives in =hostinv/= inside ct, self-contained (own pyproject, justfile, tests, README; imports nothing
+  from ct), so it can move to its own repository unchanged. The spec asked for a new repository; ct is
+  its first consumer and both change together for now.
+- ct's =host.json= stays (ct-specific: perf event codes, writer CPU, glibc of =ct-core=); topology now
+  comes from =hostinv.topology()= (one cached implementation).
+- =sudo -n dmidecode= is tried by default; =HOSTINV_SUDO=0= turns it off (agents on n1n1 may not run sudo;
+  tests and agent runs set it). =hostinv dimms= saves the details once, interactively.
+- The inventory stores =rules= (section → hash category rules) so =diff= of two saved files needs no code.
+- Drift per run: =@prepare= = since the suite's inventory, =@end= = during the run.
+- Inventories of a machine that changed are kept as =hosts/history/<host>-<hash>.json=: kept runs point at them.
+- The self-test runs on ct's test CPU; =smoke.yaml= turns it off (stays < 10 s).
+- Fixtures: =amd-laptop= captured from n1n1 (a 7945HX on a mini-PC board: no battery, so AC + BAT0 are
+  added by =make_fixtures.py=); the other three are synthetic.
+
+* ct pack
+- One =.tar.xz=, top folder = package name =ct-<suites>-<host>-<date>-<commit>[-dirty]=.
+- =source/= is the work tree as run (tracked + untracked, not ignored, results excluded), not =git archive=:
+  a dirty tree's new files would otherwise be missing. =UNCOMMITTED.diff= is kept for reference.
+- =MANIFEST.sha256= is =sha256sum -c= compatible; =ct pack= re-verifies the archive after writing.

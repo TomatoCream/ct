@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hostinv"
+version = "0.1.0"
+description = "Machine inventory for benchmarks: what is this machine, did it change, are two results comparable"
+requires-python = ">=3.12"
+dependencies = ["typer", "rich", "pydantic>=2", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+hostinv = "hostinv.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hostinv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: runs on the real machine (deselect with -m 'not live')"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,7 @@
+Ring parameters for ens5:
+Pre-set maximums:
+RX:		16384
+TX:		1024
+Current hardware settings:
+RX:		1024
+TX:		1024

@@ -76,24 +76,10 @@ def cpu_info() -> dict[str, Any]:
 
 
 def topology() -> dict[str, Any]:
-    cpus = sorted(int(p.name[3:]) for p in SYS_CPU.glob("cpu[0-9]*"))
-    l3_groups: dict[str, list[int]] = {}
-    siblings: dict[int, list[int]] = {}
-    for c in cpus:
-        sib = _read(SYS_CPU / f"cpu{c}/topology/thread_siblings_list")
-        if isinstance(sib, str):
-            siblings[c] = parse_cpulist(sib)
-        for idx in glob.glob(str(SYS_CPU / f"cpu{c}/cache/index*")):
-            if _read(f"{idx}/level") == "3":
-                sh = _read(f"{idx}/shared_cpu_list")
-                if isinstance(sh, str):
-                    l3_groups.setdefault(sh, parse_cpulist(sh))
-    numa = {}
-    for n in sorted(glob.glob("/sys/devices/system/node/node[0-9]*")):
-        cl = _read(f"{n}/cpulist")
-        numa[Path(n).name] = cl
-    groups = sorted(l3_groups.values(), key=lambda g: g[0])
-    return {"cpus": cpus, "l3_groups": groups, "smt_siblings": {str(k): v for k, v in siblings.items()}, "numa": numa}
+    """From hostinv (cached per process): cpus, l3_groups, smt_siblings, physical_cores_by_l3, numa_nodes."""
+    import hostinv
+
+    return hostinv.topology()
 
 
 def caches() -> list[dict[str, Any]]:
@@ -251,11 +237,6 @@ def temps() -> dict[str, float]:
             except (OSError, ValueError):
                 pass
     return out
-
-
-def cpu_mhz(cpu: int) -> float | None:
-    v = _read(SYS_CPU / f"cpu{cpu}/cpufreq/scaling_cur_freq")
-    return int(v) / 1000 if isinstance(v, str) and v.isdigit() else None
 
 
 # ---------------------------------------------------------------- perf events

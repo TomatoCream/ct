@@ -1,0 +1,1 @@
+initrd=\EFI\nixos\fv0rpsgmk5f310z225bd4s2c90zzba5i-initrd-linux-cachyos-latest-lto-zen4-7.3.6-initrd.efi init=/nix/store/maj9pan348f6kbikkrjllg9625mb9w0y-nixos-system-amd-laptop-26.11.20261001.c59305b/init amdgpu.gpu_recovery=1 amdgpu.deep_color=1 amdgpu.dc=1 amdgpu.dpm=1 drm.debug=0x06 amdgpu.debug_mask=0x200 root=fstab loglevel=4 lsm=landlock,yama,bpf

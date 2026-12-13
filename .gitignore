@@ -82,3 +82,7 @@ notebooks/__marimo__/
 results/**/blocks.csv
 results/**/blocks.csv.gz
 results/**/perf/perf.data*
+
+# ct pack output
+dist/
+hostinv/build/

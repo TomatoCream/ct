@@ -1,0 +1,1 @@
+[{"ifname": "ens5", "addr_info": [{"family": "inet", "local": "10.1.2.3", "prefixlen": 24}, {"family": "inet6", "local": "2a05:d018:1:2:3:4:5:6", "prefixlen": 128}]}]

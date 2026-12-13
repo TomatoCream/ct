@@ -1,0 +1,29 @@
+# hostinv: machine inventory for benchmarks. Run inside `nix develop ..` (the ct dev shell).
+
+default: test
+
+# pytest (fixtures only; the live test runs with -m live)
+test:
+    python3 -m pytest -q tests -m "not live"
+
+# ruff lint
+lint:
+    ruff check hostinv tests
+
+# ruff format + clang-format of the probe
+fmt:
+    ruff format hostinv tests
+    clang-format -i probe/hostinv-probe.c
+
+# Build the self-test probe
+probe:
+    mkdir -p build
+    cc -O2 -Wall -Wextra -o build/hostinv-probe probe/hostinv-probe.c
+
+# Collect this machine into DIR
+collect DIR="inventory": probe
+    bin/hostinv collect --out {{DIR}} --self-test
+
+# Save DIMM details once (sudo)
+dimms:
+    bin/hostinv dimms
