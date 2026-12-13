@@ -78,7 +78,8 @@ class Suite(_Strict):
     description: str | None = None
     host: HostCfg = HostCfg()
     defaults: Params = Params()  # type: ignore[valid-type]
-    sizes: Any = None  # anchor holders only
+    sizes: Any = None  # anchor holder (YAML &anchor), not used directly
+    vars: dict[str, Any] = {}  # more anchor holders: vars: {methods: &methods [...]}
     groups: list[Group]
 
 

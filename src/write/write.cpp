@@ -35,7 +35,7 @@ struct Params {
   size_t align = 64;
   std::string create = "shm_open";
   std::string pages = "4k";
-  std::string prefault = "populate";
+  std::string prefault = "madvise";
   std::string pattern = "fill";
   std::string fence = "per_block";
   int warmup_passes = 1;

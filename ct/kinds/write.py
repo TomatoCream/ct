@@ -229,7 +229,7 @@ class Write(Kind):
         "region_size": 1 << 30,
         "align": 64,
         "create": "shm_open",
-        "prefault": "populate",
+        "prefault": "madvise",
         "pattern": "fill",
         "fence": "per_block",
         "warmup_passes": 1,

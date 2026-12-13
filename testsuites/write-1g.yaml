@@ -14,7 +14,7 @@ defaults:
   align: 64
   create: shm_open
   pages: 4k
-  prefault: populate
+  prefault: madvise      # MADV_POPULATE_WRITE: pages mapped writable + dirty (MAP_POPULATE is not: see DECISIONS.org)
   pattern: fill
   fence: per_block
   warmup_passes: 1
@@ -49,7 +49,7 @@ groups:
       method: [memset, avx512, avx512_nt]
       create: [shm_open, memfd, sysv, anon_shared, hugetlbfs]
       pages: [4k, thp, 2m, 1g]
-      prefault: [none, populate]
+      prefault: [none, populate, madvise]
       msg_size: [64, 4k, 64k]
 
   - name: syscalls              # separate, untimed: verify the syscall counts

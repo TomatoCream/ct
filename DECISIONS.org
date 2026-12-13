@@ -62,6 +62,11 @@ Open choices from =plans/000=, =001=, =002= and how each was settled.
 - Names are removed right after mapping (=shm_unlink=, =unlink=, =IPC_RMID= after =shmat=): the
   mapping stays valid and a crash leaves nothing behind. After destroy the core still scans
   =/dev/shm=, the hugetlbfs mounts and =/proc/sysvipc/shm=; anything left fails the run.
+- Default =prefault= is =madvise= (=MADV_POPULATE_WRITE=), not =populate= (2026-12-13). Measured:
+  with =MAP_POPULATE= on a shared 4 KiB mapping the first write to each page costs ~113 ns more
+  (2 dTLB misses per page instead of 1, no page fault counted; likely the PTEs are populated
+  clean by read faults and the CPU walks again to set the dirty bit). =MADV_POPULATE_WRITE= or a
+  write per page makes the first pass as fast as steady. Earlier results: =results/archive/=.
 - =prefault: populate= = =MAP_POPULATE=, except for =thp= (=MADV_HUGEPAGE= must come first) and
   =sysv= (no =mmap=): those use =MADV_POPULATE_WRITE=. =populate_via= records which.
   With =MAP_POPULATE= the =mmap= call time is reported as =prefault_ns=, the rest as =create_ns=.
