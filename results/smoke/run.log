@@ -1,0 +1,13 @@
+2026-12-13T20:24:03 r0000-ee4169 ok write memset 64 shm_open/4k 22.14 GB/s 2.9 ns/msg 
+2026-12-13T20:24:03 r0001-333025 ok write memset 4096 shm_open/4k 29.89 GB/s 137.0 ns/msg 
+2026-12-13T20:24:03 r0002-8a221d ok write memset 65536 shm_open/4k 30.35 GB/s 2159.6 ns/msg 
+2026-12-13T20:24:03 r0003-d56377 ok write avx512 64 shm_open/4k 22.72 GB/s 2.8 ns/msg 
+2026-12-13T20:24:03 r0004-c6e048 ok write avx512 4096 shm_open/4k 28.80 GB/s 142.2 ns/msg 
+2026-12-13T20:24:03 r0005-224f97 ok write avx512 65536 shm_open/4k 27.68 GB/s 2367.7 ns/msg 
+2026-12-13T20:24:04 r0006-2a2b06 ok write avx512_nt 64 shm_open/4k 27.32 GB/s 2.3 ns/msg 
+2026-12-13T20:24:04 r0007-e577e5 ok write avx512_nt 4096 shm_open/4k 27.43 GB/s 149.3 ns/msg 
+2026-12-13T20:24:04 r0008-cba6a9 ok write avx512_nt 65536 shm_open/4k 26.04 GB/s 2516.7 ns/msg 
+2026-12-13T20:24:04 r0009-4a37cf ok latency chase 16384 thp 0.74 ns/hop 
+2026-12-13T20:24:04 r0010-1da191 ok latency chase 524288 thp 2.64 ns/hop 
+2026-12-13T20:24:04 r0011-90ab75 ok latency chase 8388608 thp 8.94 ns/hop 
+2026-12-13T20:24:05 r0012-a5cb5b ok latency chase 134217728 thp 89.50 ns/hop 

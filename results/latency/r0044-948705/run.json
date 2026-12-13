@@ -1,0 +1,207 @@
+{
+ "run_id": "r0044-948705",
+ "groups": [
+  "pages"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "2m",
+  "hops": 8388608,
+  "test": "latency",
+  "buffer_size": 1048576
+ },
+ "cpu": 1,
+ "host_hash": "99339264ed26",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "latency",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "glibc": null,
+ "cmd": [
+  "/home/df/projects/ct/build/ct-core",
+  "--run_id",
+  "r0044-948705",
+  "--out",
+  "results/latency/r0044-948705",
+  "--cpu",
+  "1",
+  "--repeats",
+  "3",
+  "--perf",
+  "counters",
+  "--pages",
+  "2m",
+  "--hops",
+  "8388608",
+  "--test",
+  "latency",
+  "--buffer_size",
+  "1048576",
+  "--events",
+  "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
+ ],
+ "temps_before": {
+  "k10temp.Tccd1": 58.75,
+  "k10temp.Tccd2": 49.0,
+  "k10temp.Tctl": 66.875
+ },
+ "cpu_mhz_before": 5439.949,
+ "wall_s": 0.17053881299943896,
+ "temps_after": {
+  "k10temp.Tccd1": 61.25,
+  "k10temp.Tccd2": 49.375,
+  "k10temp.Tctl": 67.5
+ },
+ "cpu_mhz_after": 5439.883,
+ "status": "ok",
+ "reason": null,
+ "core": {
+  "status": "ok",
+  "reason": null,
+  "test": "latency",
+  "run_id": "r0044-948705",
+  "params": {
+   "test": "latency",
+   "buffer_size": 1048576,
+   "hops": 8388608,
+   "repeats": 3,
+   "pages": "2m",
+   "perf": "counters"
+  },
+  "cpu": 1,
+  "tsc_hz": 2495306065,
+  "lines": 16384,
+  "mapped_bytes": 2097152,
+  "huge_bytes": 2097152,
+  "build_ns": 339066,
+  "warmup_ns": 86241,
+  "counters": [
+   {
+    "slot": "cycles",
+    "name": "cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "instructions",
+    "name": "instructions",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "ref_cycles",
+    "name": "ref-cycles",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "page_faults",
+    "name": "page-faults",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "context_switches",
+    "name": "context-switches",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "cpu_migrations",
+    "name": "cpu-migrations",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "llc_miss",
+    "name": "ls_any_fills_from_sys.dram_io_all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   },
+   {
+    "slot": "dtlb_miss",
+    "name": "ls_l1_d_tlb_miss.all",
+    "ok": true,
+    "error": null,
+    "multiplexed": false
+   }
+  ],
+  "build": {
+   "name": "ct-core",
+   "compiler": "Clang",
+   "compiler_version": "21.1.8",
+   "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+   "build_type": "Release",
+   "git_commit": "ac598d7f457b",
+   "git_dirty": true,
+   "avx2": true,
+   "avx512": true,
+   "glibc": "2.42",
+   "glibc_tunables_env": null
+  },
+  "repeats": [
+   {
+    "repeat": 0,
+    "hops": 8388608,
+    "tsc_cycles": 56474750,
+    "ns": 22632393,
+    "cycles": 122619769,
+    "instructions": 8651381,
+    "ref_cycles": 56248050,
+    "llc_miss": 27,
+    "dtlb_miss": 24,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   },
+   {
+    "repeat": 1,
+    "hops": 8388608,
+    "tsc_cycles": 56040025,
+    "ns": 22458176,
+    "cycles": 121690721,
+    "instructions": 8651381,
+    "ref_cycles": 55821325,
+    "llc_miss": 1,
+    "dtlb_miss": 22,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   },
+   {
+    "repeat": 2,
+    "hops": 8388608,
+    "tsc_cycles": 56093175,
+    "ns": 22479476,
+    "cycles": 121833158,
+    "instructions": 8651381,
+    "ref_cycles": 55887525,
+    "llc_miss": 1,
+    "dtlb_miss": 23,
+    "page_faults": 0,
+    "context_switches": 0,
+    "cpu_migrations": 0,
+    "minflt": 0,
+    "nivcsw": 0
+   }
+  ]
+ }
+}

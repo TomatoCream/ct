@@ -1,0 +1,49 @@
+# testsuites/write-ring.yaml
+name: write-ring
+description: >
+  Ring-sized regions that stay in cache (256 KiB .. 32 MiB: L2 is 1 MiB per core,
+  L3 32 MiB per CCD here). Which store wins when the region is cache-resident,
+  and what NT stores + sfence cost there.
+
+host:
+  cpu: auto
+
+defaults:
+  test: write
+  align: 64
+  create: shm_open
+  pages: 4k
+  prefault: madvise
+  repeats: 3
+  max_pass_s: 5
+  perf: counters
+
+# Roughly the same bytes per run at every region size: more passes for small regions.
+vars:                           # YAML anchors used below
+  sizes: &sizes [64, 256, 4k, 64k]
+  methods: &methods [memset, avx512, avx512_nt, rep_stosb, memcpy, avx512_copy, avx512_nt_copy]
+
+groups:
+  - name: l2                    # fits in L2 (1 MiB)
+    defaults: { warmup_passes: 50, passes: 1000 }
+    matrix:
+      region_size: [256k, 1m]
+      method: *methods
+      fence: [per_message, per_block]   # NT methods only; dropped for the others
+      msg_size: *sizes
+
+  - name: l3                    # past L2, inside one CCD's L3
+    defaults: { warmup_passes: 5, passes: 100 }
+    matrix:
+      region_size: [4m, 16m]
+      method: *methods
+      fence: [per_message, per_block]
+      msg_size: *sizes
+
+  - name: l3-edge               # L3 size: partly DRAM
+    defaults: { warmup_passes: 3, passes: 40 }
+    matrix:
+      region_size: [32m]
+      method: *methods
+      fence: [per_message, per_block]
+      msg_size: *sizes

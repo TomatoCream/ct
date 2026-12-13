@@ -28,7 +28,8 @@ just host                            # host facts + warnings with the fix for ea
 ct tests                             # list test kinds and their keys
 ct plan testsuites/latency.yaml      # what runs, what is skipped and why, estimated time
 just run testsuites/latency.yaml     # ~1 min
-just run testsuites/write-1g.yaml    # ~30 min
+just run testsuites/write-ring.yaml  # ~3 min
+just run testsuites/write-1g.yaml    # ~13 min
 ct show results/latency
 ct show results/write-1g --best-by msg_size --where pages=4k
 just notebook                        # marimo: charts over results/
@@ -65,7 +66,8 @@ groups:
 - A combination the host can't make (no huge pages, no AVX-512, ...) is =skipped= with the
   reason; =ct plan= shows these before anything runs.
 
-Shipped: =smoke.yaml= (every kind, < 10 s), =latency.yaml=, =write-1g.yaml=.
+Shipped: =smoke.yaml= (every kind, < 10 s), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
+=write-1g.yaml= (~13 min). Anchors (=&name=) can be kept under =vars:=.
 
 * Test kind: latency
 
@@ -119,19 +121,42 @@ Timed per 1 MiB block with =rdtsc=; counters read per block with =rdpmc=
 (no syscall); first touch reported apart from steady passes. Full design
 and every choice: =plans/001_write.org=, =DECISIONS.org=.
 
-** Results (=results/write-1g=, 1 GiB region, one core)
+** Results: DRAM-bound (=results/write-1g=, 1 GiB region, one core)
 
 | Question                                 | Answer                                                              |
 |------------------------------------------+---------------------------------------------------------------------|
-| fastest method                           | NT AVX-512 stores: ~27.5 GB/s at every size; best cached ~24 GB/s   |
-| =sfence= per NT message (ring publish)    | ~95 ns per message: 0.66 GB/s at 64 B; cheap only above ~16 KiB    |
-| best cached at small sizes               | AVX-512 store: 64 B in 2.7 ns; glibc =memset= half that speed at 64 B |
-| does =create= matter                     | not in steady state (26.4–27.3 GB/s for all); only first touch      |
-| first touch                              | 4 KiB pages: 262,144 faults, ~1.5 µs each, 2.4 GB/s; 2 MiB: 15.8 GB/s |
-| =pwrite=                                 | 1 syscall / message (verified): 0.22 GB/s at 64 B, 9.8 at 64 KiB    |
+| fastest method                           | NT stores (=avx2_nt=, =avx512_nt=): 27.5 GB/s at every size; cached stores ~24 GB/s |
+| =sfence= per NT message (ring publish)    | ~95 ns per message: 0.7 GB/s at 64 B, 17.9 at 4 KiB, 26.7 at 64 KiB |
+| copy (stage buffer -> region)            | 12–23 GB/s; =memcpy= / =rep movsb= fall to ~15 GB/s from 16 KiB     |
+| does =create= matter                     | no: 23.6–25.7 GB/s steady for every create x pages                  |
+| prefault                                 | =none=, 4 KiB: 262,144 faults, 2.0 GB/s first pass; 2 MiB / THP: 11–13 GB/s |
+|                                          | =populate= (=MAP_POPULATE=), 4 KiB shared: first pass only 14.5 GB/s, no faults |
+|                                          | =madvise= (=MADV_POPULATE_WRITE=, default): first pass = steady (~24 GB/s) |
+| prefault cost                            | ~420 ms for 1 GiB of 4 KiB pages, ~70–90 ms with 2 MiB / THP        |
+| =pwrite=                                 | 1 syscall / message: 0.2 GB/s at 64 B, 8.4 at 64 KiB                |
 
-*NT stores land in DRAM, not cache*: the fastest write can be the slowest
-hand-off to a reader. 1 GiB is far past L3, so these are DRAM-bound numbers.
+*Prefault with =MADV_POPULATE_WRITE= (or a write per page), not =MAP_POPULATE=*: on a
+shared 4 KiB mapping =MAP_POPULATE= leaves every page's first write ~113 ns slower
+(an extra dTLB miss per page). Results from before this was the default:
+=results/archive/2026-12-13-map-populate/=.
+
+** Results: cache-resident rings (=results/write-ring=, 256 KiB .. 32 MiB)
+
+GB/s, steady, one core:
+
+| Method                 | 64 B, 256K..16M | 4 KiB, 256K..16M | 4 KiB, 32 MiB | 64 KiB, 256K..16M |
+|------------------------+-----------------+------------------+---------------+-------------------|
+| =avx512= (cached)      | 71–78           | 132–151          | 56            | 133–147           |
+| =memset=               | 27–30           | 131–150          | 58            | 132–148           |
+| =rep_stosb=            | 27–28           | 120–139          | 49            | 131–150           |
+| =memcpy= / =avx512_copy= | 12–13         | 75–80            | 44–48         | 46–54             |
+| =avx512_nt=, fence per block | 27–29     | 28–30            | 27.5          | 28–36             |
+| =avx512_nt=, fence per message | 0.7     | 18               | 18            | 27–33             |
+
+- In cache, cached stores are *5x* faster than NT stores; NT stores go to DRAM at any region size.
+- At 64 B an inlined AVX-512 store is 3x =memset= (0.84 vs 2.3 ns per message: call overhead).
+- The step at 32 MiB is the CCD's L3 filling up.
+- For a ring a reader polls, keep it in L3 and use cached stores; NT stores make the reader pay DRAM latency (~110 ns, see latency).
 
 * Host setup (one time, outside ct)
 
@@ -176,7 +201,7 @@ have is empty. =blocks.csv.gz= (write's per-block time series) and
 | =ct/=                       | Python: =cli=, =suite= (schema + expansion), =plan=, =host=, =runner=, =results=, =disasm= |
 | =ct/kinds/=                 | one module per test kind + the registry                          |
 | =tests_py/=                 | pytest                                                           |
-| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-1g.yaml=                    |
+| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-ring.yaml=, =write-1g.yaml= |
 | =notebooks/ct.py=           | marimo: latency staircase + write panels                         |
 | =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace |
 
