@@ -273,7 +273,7 @@ class Agent:
         cpu = int(spec["cpu"])
         args = [self.binary, *[str(a) for a in spec["args"]], "--out", str(st.work), "--cpu", str(cpu),
                 "--run_id", st.run_id]
-        wrap = [str(a) for a in spec.get("wrap", [])]
+        wrap = [str(a).replace("{work}", str(st.work)) for a in spec.get("wrap", [])]
         err = (st.work / f"{spec['name']}.stderr.log").open("w")
         env = dict(os.environ, **{k: str(v) for k, v in (spec.get("env") or {}).items()})
         proc = subprocess.Popen(wrap + args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True,

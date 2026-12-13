@@ -29,6 +29,52 @@ from .suite import Run
 
 TS_PREFIX = "run_id,host,cpu,l3,medium,"
 
+# perf: stat: where each line a worker pulls comes from (plan 004 §12)
+FILL_EVENTS = {
+    "AuthenticAMD": [
+        "ls_any_fills_from_sys.local_l2",      # own L2
+        "ls_any_fills_from_sys.local_ccx",     # L3 / another L2 in the same CCX (CCD)
+        "ls_any_fills_from_sys.near_cache",    # another CCX's cache, same node
+        "ls_any_fills_from_sys.far_cache",     # another node's cache
+        "ls_any_fills_from_sys.dram_io_near",  # DRAM / IO, same node
+        "ls_any_fills_from_sys.dram_io_far",
+    ],
+    "GenuineIntel": [
+        "mem_load_retired.l1_hit", "mem_load_retired.l2_hit", "mem_load_retired.l3_hit",
+        "mem_load_l3_hit_retired.xsnp_fwd", "mem_load_l3_hit_retired.xsnp_no_fwd",
+        "mem_load_l3_miss_retired.local_dram", "mem_load_l3_miss_retired.remote_fwd",
+    ],
+}
+_PERF_LIST: set[str] | None = None
+
+
+def perf_events_available() -> set[str]:
+    global _PERF_LIST
+    if _PERF_LIST is None:
+        import subprocess
+
+        try:
+            out = subprocess.run(["perf", "list", "--raw-dump"], capture_output=True, text=True, timeout=60, check=False).stdout
+            _PERF_LIST = set(out.split())
+        except (OSError, subprocess.TimeoutExpired):
+            _PERF_LIST = set()
+    return _PERF_LIST
+
+
+def stat_events(host: dict[str, Any]) -> list[str]:
+    ev = ["cycles", "instructions", "page-faults", "context-switches"]
+    avail = perf_events_available()
+    ev += [e for e in FILL_EVENTS.get(host.get("cpu", {}).get("vendor") or "", []) if e in avail]
+    return ev
+
+
+def perf_wrap(p: dict[str, Any], name: str, host: dict[str, Any]) -> list[str]:
+    if p.get("perf") == "stat":
+        return ["perf", "stat", "-x", ",", "-o", f"{{work}}/{name}.perf_stat.csv", "-e", ",".join(stat_events(host)), "--"]
+    if p.get("perf") == "record":
+        return ["perf", "record", "-g", "--user-callchains", "-q", "-o", f"{{work}}/{name}.perf.data", "--"]
+    return []
+
 
 def shm_dir(p: dict[str, Any], host: dict[str, Any], host_cfg: dict[str, Any]) -> str:
     pages = p.get("pages", "4k")
@@ -67,7 +113,8 @@ def worker_specs(run: Run, pl: dict[str, Any], ring_dir: str, host: dict[str, An
         args = common + ["--role", "writer", "--id", str(i), "--readers", str(len(readers_of[i]))]
         if p["medium"] == "shm":
             args += ["--ring_path", f"{ring_dir}/ct-{run.id}-w{i}"]
-        specs.append({"name": f"w{i}", "role": "writer", "cpu": cpu, "args": args, "env": env})
+        specs.append({"name": f"w{i}", "role": "writer", "cpu": cpu, "args": args, "env": env,
+                      "wrap": perf_wrap(p, f"w{i}", host)})
         writers.append(f"w{i}")
     for j, cpu in enumerate(pl["readers"]):
         ws = subs[j]
@@ -75,7 +122,8 @@ def worker_specs(run: Run, pl: dict[str, Any], ring_dir: str, host: dict[str, An
         if p["medium"] == "shm":
             args += ["--ring_paths", ",".join(f"{ring_dir}/ct-{run.id}-w{w}" for w in ws),
                      "--cursors", ",".join(str(readers_of[w].index(j)) for w in ws)]
-        specs.append({"name": f"r{j}", "role": "reader", "cpu": cpu, "args": args, "env": env})
+        specs.append({"name": f"r{j}", "role": "reader", "cpu": cpu, "args": args, "env": env,
+                      "wrap": perf_wrap(p, f"r{j}", host)})
         readers.append(f"r{j}")
     # shm / Aeron: writers create, readers attach. uws: writers are servers, readers connect.
     return specs, [writers, readers]
@@ -225,9 +273,50 @@ def merge_results(run: Run, rdir: Path, raw: Path, host: dict[str, Any], pl: dic
     for k, h in hs.items():
         hist.write(h, rdir / f"hist_{k}.csv")
     (rdir / "workers.json").write_text(json.dumps(done, indent=1))
-    rj["core"] = {"repeats": [headline(p, hs, done, pl, rj)], "run": run_columns(p, pl, rj, done)}
+    row = headline(p, hs, done, pl, rj)
+    if p.get("perf") == "stat":
+        row.update(perf_stat_columns(raw, done, rj))
+    elif p.get("perf") == "record":
+        perf_reports(raw)
+    rj["core"] = {"repeats": [row], "run": run_columns(p, pl, rj, done)}
     rj["tsc_hz"] = next((d.get("tsc_hz") for d in done.values() if d), None)
     rj["core"]["tsc_hz"] = rj["tsc_hz"]
+
+
+def perf_stat_columns(raw: Path, done: dict[str, Any], rj: dict[str, Any]) -> dict[str, Any]:
+    """Per message, per role, over the whole worker process (warmup included: perf stat
+    can't see phases, and the 1 s TSC calibration is in it): <role>_stat_<event>_per_msg."""
+    from .runner import parse_perf_stat
+
+    out: dict[str, Any] = {}
+    per_worker: dict[str, dict[str, float | None]] = {}
+    totals: dict[str, dict[str, float]] = {"writer": {}, "reader": {}}
+    msgs = {"writer": 0, "reader": 0}
+    for name, d in done.items():
+        st = parse_perf_stat(raw / f"{name}.perf_stat.csv")
+        per_worker[name] = st
+        role = "writer" if name.startswith("w") else "reader"
+        if role == "writer":
+            msgs[role] += (d or {}).get("tx_msgs", 0) + (d or {}).get("warmup_msgs", 0)
+        else:
+            msgs[role] += (d or {}).get("rx_msgs", 0) + sum(s.get("warmup_msgs", 0) for s in (d or {}).get("streams", []))
+        for ev, v in st.items():
+            if v is not None:
+                totals[role][ev] = totals[role].get(ev, 0.0) + v
+    rj["perf_stat"] = per_worker
+    for role, evs in totals.items():
+        for ev, v in evs.items():
+            short = ev.split(".")[-1].replace("-", "_")
+            out[f"{role}_stat_{short}_per_msg"] = v / msgs[role] if msgs[role] else None
+    return out
+
+
+def perf_reports(raw: Path) -> None:
+    import subprocess
+
+    for data in sorted(raw.glob("*.perf.data")):
+        rep = subprocess.run(["perf", "report", "--stdio", "-i", str(data)], capture_output=True, text=True, timeout=600, check=False)
+        data.with_suffix(".report.txt").write_text(rep.stdout)
 
 
 def _exact_max(done: dict[str, Any], role: str, key: str) -> float | None:
