@@ -146,6 +146,7 @@ def run(
     only: Annotated[Optional[str], typer.Option(help="Comma-separated run ids (or their 6-hex hashes).")] = None,
     force: Annotated[bool, typer.Option(help="Re-run runs already ok.")] = False,
     results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
+    no_spawn: Annotated[bool, typer.Option("--no-spawn", help="Never start a local ct agent (ring runs need one).")] = False,
     output: OutputOpt = "rich",
 ) -> None:
     """Run a testsuite; live table of results.
@@ -196,7 +197,7 @@ def run(
         live.start()
     try:
         suite_dir = run_suite(suite_file, text, suite.name, runs, suite.host.model_dump(), results, only_set, force,
-                              on_result, on_inventory_cb)
+                              on_result, on_inventory_cb, no_spawn=no_spawn)
     finally:
         if live:
             live.stop()
@@ -351,6 +352,121 @@ def check_pack_cmd(archive: Path) -> None:
     console.print(f"{archive}: {n} files, {'ok' if not problems else f'{len(problems)} problems'}")
     if problems:
         raise typer.Exit(1)
+
+
+
+
+@app.command()
+def agent(
+    port: Annotated[int, typer.Option(help="Control port.")] = 7000,
+    cpu: Annotated[Optional[str], typer.Option(help="CPU to pin the agent to (auto = last physical core of the last L3 group).")] = "auto",
+    bind: Annotated[str, typer.Option(help="Address to listen on.")] = "127.0.0.1",
+    work_dir: Annotated[Optional[Path], typer.Option(help="Where workers write (default /tmp/ct-agent-<uid>).")] = None,
+) -> None:
+    """Run a node agent: spawns, pins and collects ring workers (JSON lines over TCP).
+
+    Example: ct agent --port 7000 --cpu auto
+    """
+    from . import placement as plc
+    from .agent import Agent
+
+    c = plc.agent_cpu(hostmod.topology(), cpu) if cpu is not None else None
+    print(f"ct agent on {bind}:{port}, cpu {c}", flush=True)
+    Agent(port=port, cpu=c, bind=bind, work_dir=work_dir).serve()
+
+
+@app.command()
+def topology(
+    suite_file: Annotated[Optional[Path], typer.Argument(help="Optional testsuite: show its host settings' placements.")] = None,
+    writers: int = 1,
+    readers: int = 1,
+) -> None:
+    """L3 groups, SMT pairs, NUMA, and the CPUs each placement would use.
+
+    Example: ct topology --writers 2 --readers 4
+    """
+    from . import placement as plc
+
+    topo = hostmod.topology()
+    cfg = load_suite(suite_file)[0].host.model_dump() if suite_file else {}
+    t = Table(title="L3 groups")
+    for c in ("group", "physical cores (first thread)", "all CPUs"):
+        t.add_column(c)
+    for i, (g, cores) in enumerate(zip(topo["l3_groups"], topo["physical_cores_by_l3"], strict=False)):
+        t.add_row(str(i), ",".join(map(str, cores)), ",".join(map(str, g)))
+    console.print(t)
+    pairs = sorted({tuple(v) for v in topo["smt_siblings"].values() if len(v) > 1})
+    console.print(f"SMT pairs: {len(pairs)}, e.g. {pairs[:4]}   NUMA: {topo.get('numa_nodes')}")
+    console.print(f"agent cpu: {plc.agent_cpu(topo, cfg.get('agent_cpu', 'auto'))}")
+    t = Table(title=f"ring placements, {writers} writer(s) x {readers} reader(s)")
+    for c in ("placement", "writers", "readers", "L3 (w / r)", "note"):
+        t.add_column(c)
+    for name in ("same_l3", "cross_l3", "spread", "smt_sibling"):
+        try:
+            pl = plc.place_ring({"placement": name, "writers": writers, "readers": readers}, topo, cfg)
+            t.add_row(name, ",".join(map(str, pl["writers"])), ",".join(map(str, pl["readers"])),
+                      f"{pl['writer_l3']} / {pl['reader_l3']}", "")
+        except plc.NoFit as e:
+            t.add_row(name, "-", "-", "-", f"[yellow]skipped: {e}[/]")
+    console.print(t)
+    t = Table(title="c2c pairs")
+    for c in ("placement", "cpu_a", "cpu_b"):
+        t.add_column(c)
+    for name in ("same_l3", "cross_l3", "smt_sibling"):
+        try:
+            pl = plc.place_c2c({"placement": name}, topo, cfg)
+            t.add_row(name, str(pl["cpu_a"]), str(pl["cpu_b"]))
+        except plc.NoFit as e:
+            t.add_row(name, "-", f"[yellow]{e}[/]")
+    console.print(t)
+
+
+@app.command("run-info")
+def run_info(run_dir: Path) -> None:
+    """One run: params, CPUs, metrics, the e2e = lag + wait + transit check, flags.
+
+    Example: ct run-info results/smoke/r0012-1a2b3c
+    """
+    rj = json.loads((run_dir / "run.json").read_text())
+    console.print(f"[bold]{rj['run_id']}[/] {rj.get('test')} [{'green' if rj.get('status') == 'ok' else 'red'}]"
+                  f"{rj.get('status')}[/] {rj.get('reason') or ''}")
+    console.print("groups: " + ", ".join(rj.get("groups", [])))
+    t = Table(title="params")
+    t.add_column("key")
+    t.add_column("value")
+    for k, v in sorted(rj.get("params", {}).items()):
+        t.add_row(k, fmt_size(v) if k in ("bytes", "warmup_bytes", "ring_bytes", "window", "term_length") else str(v))
+    console.print(t)
+    pl = rj.get("placement")
+    if pl:
+        console.print(f"writers {pl['writers']} (L3 {pl['writer_l3']})  readers {pl['readers']} (L3 {pl['reader_l3']})"
+                      f"  driver {pl['driver']}  agent {pl.get('agent')}")
+    if rj.get("geometry"):
+        console.print("sizes: " + ", ".join(f"{k}={v}" for k, v in rj["geometry"].items()))
+    core = rj.get("core") or {}
+    rows = core.get("repeats") or []
+    if rows:
+        row = rows[0]
+        t = Table(title="latency (ns)")
+        for c in ("metric", "p50", "p90", "p99", "p999", "max", "mean"):
+            t.add_column(c, justify="right")
+        for m in ("e2e", "transit", "wait", "lag"):
+            t.add_row(m, *[f"{row[f'{m}_{q}']:.0f}" if isinstance(row.get(f"{m}_{q}"), (int, float)) else ""
+                           for q in ("p50", "p90", "p99", "p999", "max", "mean")])
+        console.print(t)
+        console.print(f"tx {row.get('tx_msgs_per_s', 0) / 1e6:.2f} M msg/s ({row.get('tx_gb_per_s', 0):.2f} GB/s)  "
+                      f"rx {row.get('rx_msgs_per_s', 0) / 1e6:.2f} M msg/s ({row.get('rx_gb_per_s', 0):.2f} GB/s)  "
+                      f"backpressure {row.get('backpressure')}  lost {row.get('lost')}  corrupt {row.get('corrupt')}")
+        if "identity_err_ns" in row:
+            ok = row.get("identity_ok")
+            console.print(f"e2e = lag + wait + transit (means): {row['e2e_mean']:.1f} vs "
+                          f"{row['lag_mean']:.1f} + {row['wait_mean']:.1f} + {row['transit_mean']:.1f} "
+                          f"-> err {row['identity_err_ns']:.1f} ns [{'green' if ok else 'red'}]{'ok' if ok else 'FAIL'}[/]")
+        if row.get("rate_note"):
+            console.print(f"[dim]{row['rate_note']}[/]")
+        console.print(f"flags: {row.get('flags') or 'none'}")
+    elif rj.get("core"):
+        console.print_json(json.dumps(rj["core"].get("repeats")))
 
 
 def main() -> None:

@@ -241,6 +241,11 @@ inline std::string open_segment(const std::string& path, Segment& s) {
   if (m == MAP_FAILED) return std::string("mmap: ") + std::strerror(errno);
   s.base = static_cast<uint8_t*>(m);
   s.bytes = size_t(st.st_size);
+  // map every page now, so the reader takes no page faults while measuring (writes nothing)
+  if (madvise(m, s.bytes, MADV_POPULATE_WRITE) != 0) {
+    volatile uint8_t sink = 0;
+    for (size_t off = 0; off < s.bytes; off += 4096) sink = sink + s.base[off];
+  }
   const ControlLine* L = reinterpret_cast<const ControlLine*>(s.base);
   if (std::memcmp(L->magic, kMagic, 8) != 0 || L->version != kVersion) return "not a CTRING01 segment: " + path;
   const ReadyLine* rl = reinterpret_cast<const ReadyLine*>(s.base + 64 * L->pad_lines * 2);

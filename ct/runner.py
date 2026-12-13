@@ -13,7 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import disasm, host as hostmod, inventory, results
+from . import agent as agentmod, disasm, host as hostmod, inventory, placement as plc, results, ring_run
 from .plan import skip_reason, timeout_s
 from .kinds import KINDS
 from .kinds.write import NT_METHODS
@@ -47,6 +47,7 @@ def core_args(run: Run, rdir: Path, cpu: int, host: dict[str, Any], host_cfg: di
     if p["test"] == "write":
         for k in ("hugetlbfs_2m", "hugetlbfs_1g"):
             args += [f"--{k}", str(host_cfg.get(k, "auto"))]
+    args += KINDS[p["test"]].core_extra_args(p, host, host_cfg)
     if p["perf"] == "counters":
         ev = hostmod.events_arg(host.get("perf_events", {}))
         if ev:
@@ -138,6 +139,7 @@ def execute(
     binary: str,
     disasm_res: dict[str, Any],
     inv: Any = None,
+    client: agentmod.AgentClient | None = None,
 ) -> dict[str, Any]:
     rdir = suite_dir / run.id
     if rdir.exists():
@@ -145,6 +147,7 @@ def execute(
     rdir.mkdir(parents=True)
     cpu = host["writer"]["cpu"]
     p = run.params
+    kind = KINDS[p["test"]]
     rj: dict[str, Any] = {
         "run_id": run.id,
         "groups": run.groups,
@@ -154,7 +157,7 @@ def execute(
         "perf_mode": p["perf"],
         "headline_valid": p["perf"] in ("off", "counters"),
         "test": p["test"],
-        "disasm": disasm_res.get(p["method"] if p["test"] == "write" else p["test"]),
+        "disasm": disasm_res.get(p["method"] if p["test"] == "write" else p["test"]) if p["test"] in ("write", "latency") else None,
         "glibc": {k: host.get("glibc", {}).get(k) for k in ("version", "x86_non_temporal_threshold", "x86_rep_stosb_threshold", "x86_rep_movsb_threshold", "GLIBC_TUNABLES")}
         if p.get("method") in ("memset", "memcpy")
         else None,
@@ -169,6 +172,10 @@ def execute(
         write_status(rdir, "skipped", reason)
         return rj
 
+    if kind.execution == "agent":
+        return execute_agent(run, rdir, host, host_cfg, rj, inv, client)
+    cpus = kind.cpus(p, host, host_cfg)
+    rj["cpus"] = cpus
     args = core_args(run, rdir, cpu, host, host_cfg, binary)
     perf_dir = rdir / "perf"
     wrap: list[str] = []
@@ -184,7 +191,7 @@ def execute(
     cmd = wrap + args
     rj["cmd"] = cmd
 
-    before = inventory.snapshot(cpu)
+    before = inventory.snapshot(cpus)
     t0 = time.monotonic()
     try:
         proc = subprocess.run(
@@ -192,7 +199,7 @@ def execute(
             capture_output=True,
             text=True,
             timeout=timeout_s(run),
-            preexec_fn=lambda: os.sched_setaffinity(0, {cpu}),
+            preexec_fn=lambda: os.sched_setaffinity(0, set(cpus)),
         )
         stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
     except subprocess.TimeoutExpired as e:
@@ -201,7 +208,7 @@ def execute(
         rc = None
     rj["wall_s"] = time.monotonic() - t0
     if inv is not None:
-        rj["hostinv"] = inventory.run_record(inv, before, inventory.snapshot(cpu))
+        rj["hostinv"] = inventory.run_record(inv, before, inventory.snapshot(cpus))
     (rdir / "stderr.log").write_text(stderr)
 
     summary = last_json_line(stdout)
@@ -252,6 +259,26 @@ def execute(
     return rj
 
 
+def execute_agent(run: Run, rdir: Path, host: dict[str, Any], host_cfg: dict[str, Any], rj: dict[str, Any], inv: Any,
+                  client: agentmod.AgentClient | None) -> dict[str, Any]:
+    """A run whose workers the node agent spawns (kind ring)."""
+    t0 = time.monotonic()
+    if client is None:
+        status, reason = "failed", "no node agent (ct agent) reachable"
+    else:
+        try:
+            status, reason = ring_run.execute(run, rdir, host, host_cfg, client, timeout_s(run), rj, inv)
+        except plc.NoFit as e:
+            status, reason = "skipped", str(e)
+        except (agentmod.AgentError, OSError) as e:
+            status, reason = "failed", f"{type(e).__name__}: {e}"
+    rj["wall_s"] = time.monotonic() - t0
+    rj["status"], rj["reason"] = status, reason
+    (rdir / "run.json").write_text(json.dumps(rj, indent=1, default=str))
+    write_status(rdir, status, reason)
+    return rj
+
+
 def summary_line(rj: dict[str, Any]) -> dict[str, Any]:
     """Fields for the live table / run.log."""
     p = dict(rj["params"])
@@ -276,6 +303,7 @@ def run_suite(
     force: bool,
     on_result: Callable[[dict[str, Any]], None],
     on_inventory: Callable[[Any, list[Any]], None] | None = None,
+    no_spawn: bool = False,
 ) -> Path:
     binary = core_binary()
     suite_dir = results_dir / suite_name
@@ -292,6 +320,9 @@ def run_suite(
     dis = disasm.check(binary)
     (suite_dir / "disasm.json").write_text(json.dumps(dis, indent=1))
     log = (suite_dir / "run.log").open("a")
+    client, spawned = None, None
+    if any(KINDS[r.test].execution == "agent" for r in todo):
+        client, spawned = connect_agent(host, host_cfg, suite_dir, no_spawn, log)
     log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} inventory {inv.host} {inv.hashes['all']} "
               f"checks: {', '.join(c.id for c in inv.checks if c.level != 'info') or 'ok'}"
               f"{'; changed since last run: ' + ', '.join(c.path for c in changes) if changes else ''}\n")
@@ -307,7 +338,7 @@ def run_suite(
             continue
         if old_dir and old_dir.name != run.id:
             shutil.rmtree(old_dir)
-        rj = execute(run, suite_dir, host, host_cfg, binary, dis, inv)
+        rj = execute(run, suite_dir, host, host_cfg, binary, dis, inv, client)
         line = summary_line(rj)
         log.write(
             f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {run.id} {line['status']} {line['test']} {line['what']} {line['size']} "
@@ -322,6 +353,35 @@ def run_suite(
             if d.is_dir() and d.name.rsplit("-", 1)[-1] not in keep:
                 log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {d.name} removed: no longer in the suite\n")
                 shutil.rmtree(d)
+    if client is not None:
+        if spawned is not None:
+            try:
+                client.request("shutdown", timeout_s=30)
+            except (agentmod.AgentError, OSError):
+                pass
+            try:
+                spawned.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                spawned.kill()
+        client.close()
     log.close()
     results.write_tables(suite_dir)
     return suite_dir
+
+
+def connect_agent(host: dict[str, Any], host_cfg: dict[str, Any], suite_dir: Path, no_spawn: bool, log: Any
+                  ) -> tuple[agentmod.AgentClient | None, subprocess.Popen | None]:
+    """Connects to the host's node agent; starts a local one when none listens (unless no_spawn)."""
+    addr, port = host_cfg.get("addr", "127.0.0.1"), int(host_cfg.get("control_port", 7000))
+    spawned = None
+    if not agentmod.reachable(addr, port):
+        if no_spawn or addr not in ("127.0.0.1", "localhost"):
+            log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} no agent on {addr}:{port}\n")
+            return None, None
+        acpu = plc.agent_cpu(host.get("topology") or {}, host_cfg.get("agent_cpu", "auto"))
+        spawned = agentmod.spawn_local(port, acpu, suite_dir / "agent.log")
+    client = agentmod.AgentClient(addr, port)
+    hello = client.request("hello", timeout_s=10)
+    log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} agent {hello.get('host')} pid {hello.get('pid')} cpu {hello.get('cpu')}"
+              f"{' (spawned)' if spawned else ''}\n")
+    return client, spawned

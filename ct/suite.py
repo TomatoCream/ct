@@ -49,6 +49,11 @@ PARAM_KEYS = list(Params.model_fields)
 class HostCfg(_Strict):
     cpu: Literal["auto"] | int = "auto"
     reserve_cpus: list[int] = []
+    # ring kind: node agent + placement (plan 004)
+    addr: str = "127.0.0.1"
+    control_port: int = 7000
+    agent_cpu: Literal["auto"] | int = "auto"
+    skip_first_core: bool = True
     hugetlbfs_2m: str = "auto"
     hugetlbfs_1g: str = "auto"
     self_test: bool = True  # hostinv probe at suite start (~5 s): TSC, read bandwidth, DRAM latency
@@ -59,6 +64,19 @@ class Group(_Strict):
     description: str | None = None
     defaults: Params = Params()  # type: ignore[valid-type]
     matrix: dict[str, list[Any]]
+    # sub-matrices applied only to runs with that value: when: {medium: {uws: {ws_batch: [1, 64]}}}
+    when: dict[str, dict[str, dict[str, list[Any]]]] = {}
+
+    @field_validator("when")
+    @classmethod
+    def _when_keys(cls, w: dict[str, dict[str, dict[str, list[Any]]]]) -> dict[str, dict[str, dict[str, list[Any]]]]:
+        for key, by_value in w.items():
+            if key not in PARAM_KEYS:
+                near = difflib.get_close_matches(key, PARAM_KEYS, n=1)
+                raise ValueError(f"unknown when key {key!r}" + (f"; did you mean {near[0]!r}?" if near else ""))
+            for sub in by_value.values():
+                Group._matrix_keys(sub)
+        return w
 
     @field_validator("matrix")
     @classmethod
@@ -119,7 +137,7 @@ def _line_map(text: str) -> dict[tuple, int]:
 def _model_at(loc: tuple) -> type[BaseModel]:
     """Which model owns the last key of a pydantic error location."""
     if len(loc) >= 2 and loc[0] == "groups":
-        if len(loc) >= 3 and loc[2] == "defaults":
+        if len(loc) >= 3 and loc[2] in ("defaults", "when"):
             return Params
         return Group
     if loc and loc[0] == "defaults":
@@ -207,21 +225,54 @@ def resolve(user: dict[str, Any], where: str = "") -> dict[str, Any]:
     return p
 
 
+def _product(m: dict[str, list[Any]]) -> list[dict[str, Any]]:
+    keys = list(m)
+    return [dict(zip(keys, combo)) for combo in itertools.product(*(m[k] for k in keys))]
+
+
+def _same(a: Any, b: Any) -> bool:
+    return a == b or str(a) == str(b)
+
+
+def _with_when(g: Group, p: dict[str, Any], where: str) -> list[dict[str, Any]]:
+    """Expands one matrix combination by every `when:` sub-matrix whose value it has
+    (compared with the resolved value, so a kind's default matches too)."""
+    out = [p]
+    if not g.when:
+        return out
+    full = resolve(dict(p), where)
+    for key, by_value in g.when.items():
+        for value, sub in by_value.items():
+            if key in full and _same(full[key], Params.model_validate({key: value}).model_dump()[key]):
+                subs = [Params.model_validate(s).model_dump(exclude_none=True) for s in _product(sub)]
+                out = [_merge(q, s) for q in out for s in subs]
+    return out
+
+
 def expand(suite: Suite) -> list[Run]:
-    """Built-in defaults < file defaults < group defaults < group matrix."""
+    """Built-in defaults < file defaults < group defaults < group matrix < group `when:` sub-matrices."""
     runs: dict[str, Run] = {}
     for g in suite.groups:
         base = _merge(suite.defaults.model_dump(), g.defaults.model_dump())
-        keys = list(g.matrix)
-        for combo in itertools.product(*(g.matrix[k] for k in keys)):
-            vals = Params.model_validate(dict(zip(keys, combo))).model_dump()
-            p = resolve(_merge(base, vals), f"group {g.name!r}: ")
-            h = params_hash(p)
-            if h in runs:
-                if g.name not in runs[h].groups:
-                    runs[h].groups.append(g.name)
-                continue
-            runs[h] = Run(id="", hash=h, params=p, groups=[g.name])
+        for combo in _product(g.matrix):
+            vals = Params.model_validate(combo).model_dump()
+            merged = _merge(base, vals)
+            test = merged.get("test")
+            kind = KINDS.get(test) if test else None
+            reps = [None]
+            if kind is not None and kind.repeat_as_runs:
+                k = merged.get("repeats") or kind.defaults.get("repeats", 1)
+                reps = list(range(int(k)))
+            for user in _with_when(g, merged, f"group {g.name!r}: "):
+                for r in reps:
+                    u = dict(user, repeat=r) if r else dict(user)
+                    p = resolve(u, f"group {g.name!r}: ")
+                    h = params_hash(KINDS[p["test"]].hash_params(p))
+                    if h in runs:
+                        if g.name not in runs[h].groups:
+                            runs[h].groups.append(g.name)
+                        continue
+                    runs[h] = Run(id="", hash=h, params=p, groups=[g.name])
     out = list(runs.values())
     for i, r in enumerate(out):
         r.id = f"r{i:04d}-{r.hash}"

@@ -97,6 +97,17 @@ inline J version_json() {
 #endif
            )
       .set("glibc", gnu_get_libc_version());
+  J media = J::arr();
+  media.push("shm");
+#ifdef CT_HAVE_AERON
+  media.push("aeron_ipc").push("aeron_udp");
+  j.set("aeron_version", CT_AERON_VERSION).set("aeron_path", CT_AERON_PATH);
+#endif
+#ifdef CT_HAVE_UWS
+  media.push("uws");
+  j.set("uws_path", CT_UWS_PATH);
+#endif
+  j.set("media", media);
   const char* tun = std::getenv("GLIBC_TUNABLES");
   j.set("glibc_tunables_env", tun ? J(tun) : J());
   return j;

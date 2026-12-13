@@ -1,9 +1,11 @@
-# testsuites/smoke.yaml: end-to-end check of every test kind, < 10 s.
+# testsuites/smoke.yaml: end-to-end check of every test kind, ~25 s.
 name: smoke
-description: write (64 MiB region, 3 methods, 3 sizes) + latency (4 buffer sizes), one pass each.
+description: >
+  write (64 MiB region, 3 methods, 3 sizes) + latency (4 buffer sizes), one pass each;
+  ring 1x1 on every medium (small ring, 64 MiB) + 2x2 shm; c2c pairs and a short matrix.
 
 host:
-  self_test: false      # skip the ~5 s hostinv probe: smoke stays < 10 s
+  self_test: false      # skip the ~5 s hostinv probe
 
 defaults:
   region_size: 64m
@@ -24,3 +26,25 @@ groups:
     defaults: { test: latency }
     matrix:
       buffer_size: [16k, 512k, 8m, 128m]
+
+  - name: ring
+    defaults: { test: ring, ring_bytes: 16m, bytes: 64m, warmup_bytes: 16m, max_s: 2 }
+    matrix:
+      medium: [shm, aeron_ipc, aeron_udp, uws]
+      msg_size: [64, 4k]
+
+  - name: ring-2x2
+    defaults: { test: ring, ring_bytes: 16m, bytes: 64m, warmup_bytes: 16m, max_s: 2, writers: 2, readers: 2 }
+    matrix:
+      placement: [same_l3, cross_l3]
+
+  - name: c2c
+    defaults: { test: c2c, round_trips: 50000 }
+    matrix:
+      placement: [same_l3, cross_l3, smt_sibling]
+      lines: [1, 64]
+
+  - name: c2c-matrix
+    defaults: { test: c2c, placement: matrix, matrix_round_trips: 2000 }
+    matrix:
+      lines: [1]

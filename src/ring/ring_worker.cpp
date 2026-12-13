@@ -78,6 +78,7 @@ struct Params {
   std::vector<std::string> ring_paths;
   std::vector<int> streams;
   uint32_t cursor = 0, cursor_every = 1;
+  std::vector<uint32_t> cursors; // per stream; default: `cursor` for every stream
   MediaParams mp; // aeron / uws
 };
 
@@ -121,6 +122,9 @@ Params parse(const ArgMap& kv) {
       else if (k == "streams") {
         for (const auto& s : split(v)) p.streams.push_back(std::stoi(s));
       } else if (k == "cursor") p.cursor = uint32_t(std::stoul(v));
+      else if (k == "cursors") {
+        for (const auto& s : split(v)) p.cursors.push_back(uint32_t(std::stoul(s)));
+      }
       else if (media_param(p.mp, k, v)) {
       } else if (kIgnored.count(k)) {
       } else fail("ring: unknown argument --" + k);
@@ -175,7 +179,13 @@ struct CtrDelta {
 };
 
 struct Series {
-  std::vector<std::string> rows;
+  // rows go into one pre-touched buffer: no allocation, no page fault while measuring
+  std::vector<char> buf;
+  size_t used = 0;
+  Series() {
+    buf.resize(size_t{8} << 20);
+    std::memset(buf.data(), 0, buf.size());
+  }
   Counters* ctr = nullptr;
   Sample prev;
 
@@ -197,7 +207,23 @@ struct Series {
     return d;
   }
 
-  static void q(std::string& s, const Hist* h, std::initializer_list<double> qs) {
+  // fixed-capacity line (no heap)
+  struct Line {
+    char d[1024];
+    size_t n = 0;
+    Line& operator+=(const char* x) {
+      while (*x && n < sizeof d) d[n++] = *x++;
+      return *this;
+    }
+    Line& operator+=(char c) {
+      if (n < sizeof d) d[n++] = c;
+      return *this;
+    }
+    size_t size() const { return n; }
+    const char* data() const { return d; }
+  };
+
+  static void q(Line& s, const Hist* h, std::initializer_list<double> qs) {
     char b[48];
     for (double x : qs) {
       if (h && h->count()) {
@@ -215,7 +241,8 @@ struct Series {
     char b[160];
     snprintf(b, sizeof b, "%llu,%s,%s,%d,%d,%llu,%llu", (unsigned long long)t_ns, warm ? "warmup" : "measure",
              role == 'w' ? "writer" : "reader", id, stream, (unsigned long long)msgs, (unsigned long long)bytes);
-    std::string s = b;
+    Line s;
+    s += b;
     q(s, e2e, {0.5, 0.9, 0.99, 0.999, 1.0});
     q(s, transit, {0.5, 0.99, 1.0});
     q(s, wait, {0.5, 0.99, 1.0});
@@ -232,14 +259,16 @@ struct Series {
       }
     }
     s += '\n';
-    rows.push_back(std::move(s));
+    if (used + s.size() > buf.size()) buf.resize(buf.size() * 2); // rare: very long runs
+    std::memcpy(buf.data() + used, s.data(), s.size());
+    used += s.size();
   }
 
   bool write(const std::string& path) const {
     FILE* f = std::fopen(path.c_str(), "w");
     if (!f) return false;
     std::fputs(kTsHeader, f);
-    for (const auto& r : rows) std::fputs(r.c_str(), f);
+    std::fwrite(buf.data(), 1, used, f);
     std::fclose(f);
     return true;
   }
@@ -695,7 +724,8 @@ int run_ring(const ArgMap& args) {
         if (auto e = open_segment(P.ring_paths[i], subs[i].seg); !e.empty()) fail(e);
         if (subs[i].seg.ctl->msg_size != P.msg_size) fail("ring msg_size differs from --msg_size");
         subs[i].r.cursor_every = P.cursor_every;
-        if (auto e = subs[i].r.join(subs[i].seg, P.cursor); !e.empty()) fail(e);
+        const uint32_t cur = i < P.cursors.size() ? P.cursors[i] : P.cursor;
+        if (auto e = subs[i].r.join(subs[i].seg, cur); !e.empty()) fail(e);
       }
       ready.set("cpu", sched_getcpu());
       std::cout << "READY " << ready.dump() << std::endl;

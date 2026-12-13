@@ -78,10 +78,24 @@ class Kind:
     metric_label: str = ""
     higher_is_better: bool = True
     table_cols: tuple[str, ...] = ()  # extra runs.csv columns shown by `ct show`
+    execution: str = "single"  # "single": one pinned ct-core per run; "agent": workers via the node agent
+    repeat_as_runs: bool = False  # True: `repeats: K` expands into K runs (repeat = 0..K-1)
 
     @property
     def keys(self) -> set[str]:
         return set(CommonParams.model_fields) | set(self.params.model_fields)
+
+    def hash_params(self, p: dict[str, Any]) -> dict[str, Any]:
+        """What the run id hashes (default: every resolved parameter)."""
+        return p
+
+    def cpus(self, p: dict[str, Any], host: dict[str, Any], host_cfg: dict[str, Any]) -> list[int]:
+        """CPUs the run uses (process affinity, state snapshots)."""
+        return [host["writer"]["cpu"]]
+
+    def core_extra_args(self, p: dict[str, Any], host: dict[str, Any], host_cfg: dict[str, Any]) -> list[str]:
+        """Extra ct-core arguments decided on this host (e.g. CPUs from the topology)."""
+        return []
 
     def normalize(self, p: dict[str, Any]) -> dict[str, Any]:
         """Drop keys that don't apply, fill implied ones (so equal runs hash equal)."""

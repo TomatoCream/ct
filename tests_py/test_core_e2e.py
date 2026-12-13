@@ -1,6 +1,7 @@
 """Needs the built binary (just build); skipped otherwise."""
 
 import json
+import os
 import subprocess
 
 import pytest
@@ -42,7 +43,25 @@ def test_smoke_end_to_end(tmp_path):
         rj = json.loads((p / "run.json").read_text())
         if rj["status"] == "ok" and rj["test"] == "write":
             assert (p / "blocks.csv.gz").exists()
-    assert {l["test"] for l in lines} == {"write", "latency"}
+    assert {l["test"] for l in lines} == {"write", "latency", "ring", "c2c"}
+    # ring (plan 004): every shm run ok, its files there, no page faults while measuring, identity holds
+    ring_ok = 0
+    for p in d.glob("r0*"):
+        rj = json.loads((p / "run.json").read_text())
+        if rj["test"] == "ring" and rj["params"]["medium"] == "shm":
+            assert rj["status"] == "ok", (p.name, rj.get("reason"))
+            for f in ("timeseries.csv", "hist_e2e.csv", "hist_transit.csv", "hist_wait.csv", "hist_lag.csv", "workers.json"):
+                assert (p / f).exists(), f
+            row = rj["core"]["repeats"][0]
+            assert row["writer_minflt"] == 0 and row["reader_minflt"] == 0, (p.name, row["writer_minflt"], row["reader_minflt"])
+            assert row["identity_ok"], (p.name, row["identity_err_ns"])
+            assert row["lost"] == 0 and row["corrupt"] == 0
+            assert rj["cleanup"]["left"] == []
+            ring_ok += 1
+        if rj["test"] == "c2c":
+            assert rj["status"] == "ok", (p.name, rj.get("reason"))
+    assert ring_ok >= 4
+    assert not [f for f in os.listdir("/dev/shm") if f.startswith("ct-r0")]
     # machine inventory + a snapshot around every run
     hosts = list((d / "hosts").glob("*.json"))
     assert len(hosts) == 1

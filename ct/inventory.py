@@ -19,7 +19,7 @@ from .suite import Run
 
 def needs_for(runs: list[Run]) -> dict[str, Any]:
     """What the suite's runs ask of the host (for hostinv checks)."""
-    pages = {r.params.get("pages") for r in runs}
+    pages = {r.params.get("pages") for r in runs if r.params.get("test") != "ring" or r.params.get("medium") == "shm"}
     prefault = {r.params.get("prefault") for r in runs}
     needs: dict[str, Any] = {"governor": "performance"}
     if "2m" in pages:
@@ -62,8 +62,8 @@ def suite_inventory(suite_dir: Path, binary: str, runs: list[Run], self_test: bo
     return inv, changes
 
 
-def snapshot(cpu: int) -> dict[str, Any]:
-    return hostinv.snapshot(cpus=[cpu])
+def snapshot(cpus: int | list[int]) -> dict[str, Any]:
+    return hostinv.snapshot(cpus=[cpus] if isinstance(cpus, int) else list(cpus))
 
 
 def run_record(inv: hostinv.Inventory, before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
