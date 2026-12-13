@@ -12,7 +12,7 @@
   "buffer_size": 1048576
  },
  "cpu": 1,
- "host_hash": "99339264ed26",
+ "host_hash": "bb374c80c796",
  "perf_mode": "counters",
  "headline_valid": true,
  "test": "latency",
@@ -47,19 +47,152 @@
   "--events",
   "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
  ],
- "temps_before": {
-  "k10temp.Tccd1": 57.75,
-  "k10temp.Tccd2": 49.0,
-  "k10temp.Tctl": 66.5
+ "wall_s": 0.2514537469978677,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "0d52628a6e52cfda",
+   "settings": "cd6fa16fd22418b6",
+   "all": "ac076274f99e5662"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-13T21:16:26+0800",
+    "loadavg": [
+     2.54,
+     2.33,
+     1.93
+    ],
+    "uptime_s": 24906.88,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5171915,
+     "min": 3287223,
+     "max": 5240637
+    },
+    "temps_c": {
+     "k10temp.Tctl": 78.125,
+     "k10temp.Tccd1": 84.5,
+     "k10temp.Tccd2": 62.75
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 277231,
+      "comm": "kworker/u128:2-gfx_0.1.0",
+      "cpu_s": 0.01,
+      "cpu_pct": 47.4
+     },
+     {
+      "pid": 2706,
+      "comm": "transmission-da",
+      "cpu_s": 0.01,
+      "cpu_pct": 47.4
+     },
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.01,
+      "cpu_pct": 47.4
+     },
+     {
+      "pid": 263695,
+      "comm": "steamwebhelper",
+      "cpu_s": 0.01,
+      "cpu_pct": 47.4
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-13T21:16:26+0800",
+    "loadavg": [
+     2.54,
+     2.33,
+     1.93
+    ],
+    "uptime_s": 24907.15,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5341807,
+     "min": 1480856,
+     "max": 5389381
+    },
+    "temps_c": {
+     "k10temp.Tctl": 78.875,
+     "k10temp.Tccd1": 78.0,
+     "k10temp.Tccd2": 63.25
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.21,
+      "cpu_pct": 77.2
+     },
+     {
+      "pid": 18724,
+      "comm": "Xwayland",
+      "cpu_s": 0.02,
+      "cpu_pct": 7.4
+     },
+     {
+      "pid": 264471,
+      "comm": "winedevice.exe",
+      "cpu_s": 0.01,
+      "cpu_pct": 3.7
+     },
+     {
+      "pid": 264436,
+      "comm": "wineserver",
+      "cpu_s": 0.01,
+      "cpu_pct": 3.7
+     },
+     {
+      "pid": 21,
+      "comm": "migration/0",
+      "cpu_s": 0.01,
+      "cpu_pct": 3.7
+     }
+    ]
+   }
+  },
+  "drift": []
  },
- "cpu_mhz_before": 5440.025,
- "wall_s": 0.2430592050004634,
- "temps_after": {
-  "k10temp.Tccd1": 59.75,
-  "k10temp.Tccd2": 49.875,
-  "k10temp.Tctl": 66.875
- },
- "cpu_mhz_after": 5439.619,
  "status": "ok",
  "reason": null,
  "core": {
@@ -76,12 +209,12 @@
    "perf": "counters"
   },
   "cpu": 1,
-  "tsc_hz": 2495311368,
+  "tsc_hz": 2495311366,
   "lines": 16384,
   "mapped_bytes": 2097152,
   "huge_bytes": 0,
-  "build_ns": 585007,
-  "warmup_ns": 124723,
+  "build_ns": 712616,
+  "warmup_ns": 177773,
   "counters": [
    {
     "slot": "cycles",
@@ -146,7 +279,7 @@
    "compiler_version": "21.1.8",
    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
    "build_type": "Release",
-   "git_commit": "ac598d7f457b",
+   "git_commit": "353d477adefd",
    "git_dirty": true,
    "avx2": true,
    "avx512": true,
@@ -157,13 +290,13 @@
    {
     "repeat": 0,
     "hops": 8388608,
-    "tsc_cycles": 116225325,
-    "ns": 46577483,
-    "cycles": 252463939,
-    "instructions": 8651422,
-    "ref_cycles": 115808800,
-    "llc_miss": 394,
-    "dtlb_miss": 6056231,
+    "tsc_cycles": 120713100,
+    "ns": 48375966,
+    "cycles": 256491452,
+    "instructions": 8651419,
+    "ref_cycles": 120182750,
+    "llc_miss": 704,
+    "dtlb_miss": 6062471,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,
@@ -173,29 +306,29 @@
    {
     "repeat": 1,
     "hops": 8388608,
-    "tsc_cycles": 116053300,
-    "ns": 46508544,
-    "cycles": 252010434,
-    "instructions": 8651422,
-    "ref_cycles": 115600875,
-    "llc_miss": 1,
-    "dtlb_miss": 6056552,
+    "tsc_cycles": 121400750,
+    "ns": 48651543,
+    "cycles": 258068829,
+    "instructions": 8651414,
+    "ref_cycles": 120869300,
+    "llc_miss": 28,
+    "dtlb_miss": 6064220,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,
     "minflt": 0,
-    "nivcsw": 1
+    "nivcsw": 0
    },
    {
     "repeat": 2,
     "hops": 8388608,
-    "tsc_cycles": 116337375,
-    "ns": 46622388,
-    "cycles": 252459613,
-    "instructions": 8651423,
-    "ref_cycles": 115806975,
-    "llc_miss": 4,
-    "dtlb_miss": 6056290,
+    "tsc_cycles": 121742050,
+    "ns": 48788320,
+    "cycles": 259226435,
+    "instructions": 8651394,
+    "ref_cycles": 121220900,
+    "llc_miss": 25,
+    "dtlb_miss": 6065049,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,

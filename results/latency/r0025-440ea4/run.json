@@ -12,7 +12,7 @@
   "buffer_size": 25165824
  },
  "cpu": 1,
- "host_hash": "99339264ed26",
+ "host_hash": "bb374c80c796",
  "perf_mode": "counters",
  "headline_valid": true,
  "test": "latency",
@@ -47,19 +47,140 @@
   "--events",
   "llc_miss=4:0x4844:ls_any_fills_from_sys.dram_io_all,dtlb_miss=4:0xff45:ls_l1_d_tlb_miss.all"
  ],
- "temps_before": {
-  "k10temp.Tccd1": 60.75,
-  "k10temp.Tccd2": 49.875,
-  "k10temp.Tctl": 73.25
+ "wall_s": 1.8160074179977528,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "0d52628a6e52cfda",
+   "settings": "cd6fa16fd22418b6",
+   "all": "ac076274f99e5662"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-13T21:15:44+0800",
+    "loadavg": [
+     2.55,
+     2.3,
+     1.9
+    ],
+    "uptime_s": 24864.85,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5229190,
+     "min": 3518905,
+     "max": 5251139
+    },
+    "temps_c": {
+     "k10temp.Tctl": 81.75,
+     "k10temp.Tccd1": 84.0,
+     "k10temp.Tccd2": 61.875
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.01,
+      "cpu_pct": 44.9
+     },
+     {
+      "pid": 161282,
+      "comm": "claude",
+      "cpu_s": 0.01,
+      "cpu_pct": 44.9
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-13T21:15:46+0800",
+    "loadavg": [
+     2.51,
+     2.29,
+     1.9
+    ],
+    "uptime_s": 24866.69,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5334034,
+     "min": 1480856,
+     "max": 5368091
+    },
+    "temps_c": {
+     "k10temp.Tctl": 79.75,
+     "k10temp.Tccd1": 76.0,
+     "k10temp.Tccd2": 62.75
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 264533,
+      "comm": "White Knuckle.e",
+      "cpu_s": 1.57,
+      "cpu_pct": 85.5
+     },
+     {
+      "pid": 2706,
+      "comm": "transmission-da",
+      "cpu_s": 0.05,
+      "cpu_pct": 2.7
+     },
+     {
+      "pid": 32325,
+      "comm": "brave",
+      "cpu_s": 0.03,
+      "cpu_pct": 1.6
+     },
+     {
+      "pid": 161282,
+      "comm": "claude",
+      "cpu_s": 0.03,
+      "cpu_pct": 1.6
+     },
+     {
+      "pid": 18666,
+      "comm": ".Hyprland-wrapp",
+      "cpu_s": 0.02,
+      "cpu_pct": 1.1
+     }
+    ]
+   }
+  },
+  "drift": []
  },
- "cpu_mhz_before": 5441.968,
- "wall_s": 0.3688119660000666,
- "temps_after": {
-  "k10temp.Tccd1": 59.25,
-  "k10temp.Tccd2": 50.25,
-  "k10temp.Tctl": 72.75
- },
- "cpu_mhz_after": 5440.029,
  "status": "ok",
  "reason": null,
  "core": {
@@ -76,12 +197,12 @@
    "perf": "counters"
   },
   "cpu": 1,
-  "tsc_hz": 2495306065,
+  "tsc_hz": 2495310610,
   "lines": 393216,
   "mapped_bytes": 25165824,
   "huge_bytes": 25165824,
-  "build_ns": 7993578,
-  "warmup_ns": 5122768,
+  "build_ns": 9674446,
+  "warmup_ns": 13639684,
   "counters": [
    {
     "slot": "cycles",
@@ -146,7 +267,7 @@
    "compiler_version": "21.1.8",
    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
    "build_type": "Release",
-   "git_commit": "ac598d7f457b",
+   "git_commit": "353d477adefd",
    "git_dirty": true,
    "avx2": true,
    "avx512": true,
@@ -157,13 +278,13 @@
    {
     "repeat": 0,
     "hops": 8388608,
-    "tsc_cycles": 240979525,
-    "ns": 96573133,
-    "cycles": 521790613,
-    "instructions": 8651513,
-    "ref_cycles": 239929800,
-    "llc_miss": 206340,
-    "dtlb_miss": 777,
+    "tsc_cycles": 1475239750,
+    "ns": 591204855,
+    "cycles": 3136958095,
+    "instructions": 8652184,
+    "ref_cycles": 1468730125,
+    "llc_miss": 5012431,
+    "dtlb_miss": 13058,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,
@@ -173,13 +294,13 @@
    {
     "repeat": 1,
     "hops": 8388608,
-    "tsc_cycles": 193998175,
-    "ns": 77745242,
-    "cycles": 421271541,
-    "instructions": 8651491,
-    "ref_cycles": 193244550,
-    "llc_miss": 10857,
-    "dtlb_miss": 117,
+    "tsc_cycles": 1511237250,
+    "ns": 605630915,
+    "cycles": 3214046939,
+    "instructions": 8652206,
+    "ref_cycles": 1504561625,
+    "llc_miss": 5147040,
+    "dtlb_miss": 11550,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,
@@ -189,18 +310,18 @@
    {
     "repeat": 2,
     "hops": 8388608,
-    "tsc_cycles": 195145425,
-    "ns": 78205005,
-    "cycles": 423905049,
-    "instructions": 8651484,
-    "ref_cycles": 194452400,
-    "llc_miss": 18601,
-    "dtlb_miss": 123,
+    "tsc_cycles": 1225421925,
+    "ns": 491089934,
+    "cycles": 2609521839,
+    "instructions": 8652059,
+    "ref_cycles": 1219631350,
+    "llc_miss": 4030759,
+    "dtlb_miss": 4689,
     "page_faults": 0,
     "context_switches": 0,
     "cpu_migrations": 0,
     "minflt": 0,
-    "nivcsw": 0
+    "nivcsw": 7
    }
   ]
  }
