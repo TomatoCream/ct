@@ -17,11 +17,13 @@ sizes: &buffers [4k, 6k, 8k, 12k, 16k, 24k, 32k, 48k, 64k, 96k, 128k, 192k, 256k
                  1m, 1.5m, 2m, 3m, 4m, 6m, 8m, 12m, 16m, 24m, 32m, 48m, 64m, 96m, 128m, 192m, 256m, 384m, 512m, 768m, 1g]
 
 groups:
-  - name: staircase             # L1 -> L2 -> L3 -> DRAM, THP keeps TLB misses out
+  - name: staircase
+    description: L1 -> L2 -> L3 -> DRAM, THP keeps TLB misses out
     matrix:
       buffer_size: *buffers
 
-  - name: pages                 # how much of the DRAM latency is page walks?
+  - name: pages
+    description: how much of the DRAM latency is page walks?
     matrix:
       pages: [4k, thp, 2m]
       buffer_size: [32k, 1m, 16m, 64m, 256m, 1g]

@@ -1,16 +1,20 @@
 # testsuites/008_1xN_fan-out.yaml: one writer, 1..64 readers (runs that don't fit the host are skipped).
 name: fan-out
-description: One shm writer broadcasting 64 B and 1 KiB messages to N readers spread over the L3 groups.
+description: >
+  One shm writer broadcasting 64 B and 1 KiB messages to N readers: all on the writer's CCD (same_l3),
+  all on the other CCD (cross_l3), or dealt round-robin over the CCDs (spread). A 16-core Zen 4 has
+  7 free cores per CCD: same_l3 fits 1x6, cross_l3 1x7, spread 1x13; larger counts are skipped.
 
 defaults:
   test: ring
   writers: 1
-  placement: spread
   bytes: 512m
   perf: counters
 
 groups:
   - name: readers
+    description: 1 .. 64 readers x placement x 64 B / 1 KiB (what doesn't fit is skipped)
     matrix:
       readers: [1, 2, 4, 6, 8, 12, 16, 32, 64]
       msg_size: [64, 1k]
+      placement: [same_l3, cross_l3, spread]

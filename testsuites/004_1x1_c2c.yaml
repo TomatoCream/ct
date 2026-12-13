@@ -9,11 +9,13 @@ defaults:
 
 groups:
   - name: lines
+    description: "one-way hand-off of 1 .. 1024 lines per placement: the floor at each message size"
     matrix:
       placement: [same_l3, cross_l3, smt_sibling]
       lines: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
 
   - name: matrix
+    description: "every pair of physical cores, one line: the CCD structure as a heatmap"
     defaults: { placement: matrix, matrix_round_trips: 20000 }
     matrix:
       lines: [1]

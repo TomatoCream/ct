@@ -108,7 +108,19 @@ def plan(
         rows.append((r, reason, est))
     skipped = sum(by_reason.values())
     writer = host["writer"]
+    # per group: runs, to run, time, and its description
+    per_group: dict[str, list[float]] = {g.name: [0, 0, 0.0] for g in suite.groups}
+    for r, reason, est in rows:
+        for gname in r.groups:
+            c = per_group.setdefault(gname, [0, 0, 0.0])
+            c[0] += 1
+            c[1] += 0 if reason else 1
+            c[2] += est
+    gdesc = {g.name: g.description or "" for g in suite.groups}
     if _classic(output):
+        print(f"{suite.name}: {' '.join((suite.description or '').split())}")
+        for gname, (n, todo, est) in per_group.items():
+            print(f"  {gname}: {n} runs, {int(todo)} to run, {est / 60:.1f} min  {gdesc.get(gname, '')}")
         for r, reason, est in rows:
             if show_all or reason:
                 d = _desc(r)
@@ -118,6 +130,13 @@ def plan(
             print(f"skip x{n}: {reason}")
         print(f"{len(runs)} runs, {len(runs) - skipped} to run, {skipped} skipped, est {total_s / 60:.1f} min, cpu {writer['cpu']}")
         return
+    console.print(f"[bold]{suite.name}[/]: {' '.join((suite.description or '').split())}")
+    t = Table(title="groups")
+    for c, j in (("group", "left"), ("runs", "right"), ("to run", "right"), ("min", "right"), ("description", "left")):
+        t.add_column(c, justify=j)
+    for gname, (n, todo, est) in per_group.items():
+        t.add_row(gname, str(int(n)), str(int(todo)), f"{est / 60:.1f}", gdesc.get(gname, ""))
+    console.print(t)
     if show_all:
         t = Table(title=f"{suite.name}: runs")
         for c in ("id", "test", "group", "what", "size", "where", "status"):

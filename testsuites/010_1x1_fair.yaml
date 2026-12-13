@@ -13,6 +13,7 @@ defaults:
 
 groups:
   - name: media
+    description: every medium x window x message size x placement; uws also with 64-message corking
     matrix:
       medium: [shm, aeron_ipc, aeron_udp, uws]
       window: [64k, 1m, 16m]

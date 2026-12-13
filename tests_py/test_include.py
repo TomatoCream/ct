@@ -71,3 +71,17 @@ def test_suite_files_are_numbered_with_shape_and_name():
         assert int(num) == i, f"{f.name}: number {num}, expected {i:03d} (no gaps)"
         s, _ = load_suite(f)
         assert s.name == name, f"{f.name}: name: {s.name!r} should be {name!r}"
+
+
+def test_every_suite_and_group_has_description_under_name():
+    """Shipped suites: `description:` is the line right after the suite's `name:` and after every
+    group's `- name:`."""
+    for f in sorted((REPO / "testsuites").glob("*.yaml")):
+        lines = [ln for ln in f.read_text().splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        for i, ln in enumerate(lines):
+            if ln.startswith("name:"):
+                assert lines[i + 1].startswith("description:"), f"{f.name}: suite description under name:"
+            elif ln.startswith("  - name:"):
+                assert lines[i + 1].startswith("    description:"), f"{f.name}: {ln.strip()}: description under it"
+        s, _ = load_suite(f)
+        assert s.description and all(g.description for g in s.groups), f.name

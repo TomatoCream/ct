@@ -83,12 +83,14 @@ the results folder (=results/<name>=).
 | =005_1x1_ring-latency.yaml=   | ring        | 64 B .. 64 KiB x placement                    | ~2 min  |
 | =006_1x1_ring-design.yaml=    | ring        | framing, align, commit, fill, cursor, pages   | ~3 min  |
 | =007_1x1_ring-saturation.yaml= | ring       | window sweep                                  | ~1 min  |
-| =008_1xN_fan-out.yaml=        | ring        | one writer, 1 .. 64 readers                    | ~1 min  |
-| =009_NxN_mxn.yaml=            | ring        | 2x2, 4x4, 8x8                                 | < 1 min |
+| =008_1xN_fan-out.yaml=        | ring        | 1 writer, 1 .. 64 readers x same / cross CCD / spread | ~1 min  |
+| =009_NxN_mxn.yaml=            | ring        | 2x2 .. 8x8 x same / cross CCD / spread         | < 1 min |
 | =010_1x1_fair.yaml=           | ring        | every medium at equal window                  | ~3 min  |
-| =011_mix_all.yaml=            | all         | 001 .. 010 in one results folder (=just all=)   | ~21 min |
+| =011_mix_all.yaml=            | all         | 001 .. 010 in one results folder (=just all=)   | ~22 min |
 
-=011_mix_all.yaml= only lists the others under =include:=; their groups come in as =<suite>/<group>=
+Every suite and every group has a =description:= right under its =name:=; =ct plan= prints them with
+runs and time per group. =same_l3= / =cross_l3= = same CCD / other CCD on Zen (one L3 per CCD); =spread=
+deals workers round-robin over the CCDs. =011_mix_all.yaml= only lists the others under =include:=; their groups come in as =<suite>/<group>=
 with that file's defaults, and the including file's =host:= applies. =just ring= runs 004 .. 010.
 A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
 

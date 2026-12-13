@@ -11,6 +11,7 @@ defaults:
 
 groups:
   - name: window
+    description: window 64 KiB .. 128 MiB x placement x message size
     matrix:
       window: [64k, 512k, 4m, 32m, 128m]
       placement: [same_l3, cross_l3]

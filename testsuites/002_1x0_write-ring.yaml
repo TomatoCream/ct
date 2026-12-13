@@ -24,7 +24,8 @@ vars:                           # YAML anchors used below
   methods: &methods [memset, avx512, avx512_nt, rep_stosb, memcpy, avx512_copy, avx512_nt_copy]
 
 groups:
-  - name: l2                    # fits in L2 (1 MiB)
+  - name: l2
+    description: fits in L2 (1 MiB)
     defaults: { warmup_passes: 50, passes: 1000 }
     matrix:
       region_size: [256k, 1m]
@@ -32,7 +33,8 @@ groups:
       fence: [per_message, per_block]   # NT methods only; dropped for the others
       msg_size: *sizes
 
-  - name: l3                    # past L2, inside one CCD's L3
+  - name: l3
+    description: past L2, inside one CCD's L3
     defaults: { warmup_passes: 5, passes: 100 }
     matrix:
       region_size: [4m, 16m]
@@ -40,7 +42,8 @@ groups:
       fence: [per_message, per_block]
       msg_size: *sizes
 
-  - name: l3-edge               # L3 size: partly DRAM
+  - name: l3-edge
+    description: "L3 size: partly DRAM"
     defaults: { warmup_passes: 3, passes: 40 }
     matrix:
       region_size: [32m]

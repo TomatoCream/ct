@@ -15,11 +15,13 @@ defaults:
 
 groups:
   - name: size-placement
+    description: 64 B .. 64 KiB, same CCD / cross CCD / SMT sibling, default window (whole ring)
     matrix:
       msg_size: [64, 128, 256, 512, 1k, 2k, 4k, 8k, 16k, 32k, 64k]
       placement: [same_l3, cross_l3, smt_sibling]
 
-  - name: size-small-window     # a 64 KiB window keeps the ring in cache: the hand-off, not DRAM
+  - name: size-small-window
+    description: "a 64 KiB window keeps the ring in cache: the hand-off, not DRAM"
     defaults: { window: 64k }
     matrix:
       msg_size: [64, 256, 1k, 4k]

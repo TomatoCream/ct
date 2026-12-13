@@ -25,30 +25,35 @@ defaults:
 sizes: &sizes [64, 256, 1k, 4k, 16k, 64k]   # whole message, header included; curves are flat in between
 
 groups:
-  - name: fill-methods          # which store instruction, region fixed
+  - name: fill-methods
+    description: which store instruction, region fixed
     matrix:
       method: [byte_loop, u64_loop, u64_unroll8, autovec, memset, avx2, avx2_nt,
                avx512, avx512_nt, rep_stosb]
       msg_size: *sizes
 
-  - name: pwrite                # syscall path: same code for fill and stage, so run it once
+  - name: pwrite
+    description: "syscall path: same code for fill and stage, so run it once"
     matrix:
       method: [pwrite]
       msg_size: [64, 1k, 4k, 64k]
 
-  - name: copy-methods          # build in L1, then copy in
+  - name: copy-methods
+    description: build in L1, then copy in
     defaults: { pattern: stage }
     matrix:
       method: [memcpy, avx2_copy, avx512_copy, avx512_nt_copy, rep_movsb]
       msg_size: *sizes
 
-  - name: nt-fence              # what publishing every message costs with NT stores
+  - name: nt-fence
+    description: what publishing every message costs with NT stores
     matrix:
       method: [avx512_nt, avx512_nt_copy]
       fence: [per_message, per_block, end]
       msg_size: *sizes
 
-  - name: regions               # does creation / page size / prefault matter? (first touch + steady)
+  - name: regions
+    description: does creation / page size / prefault matter? (first touch + steady)
     matrix:                     # impossible create x pages pairs are skipped at no cost
       method: [memset, avx512_nt]
       create: [shm_open, memfd, sysv, anon_shared, hugetlbfs]
@@ -56,7 +61,8 @@ groups:
       prefault: [none, populate, madvise]
       msg_size: [64, 64k]
 
-  - name: syscalls              # separate, untimed: verify the syscall counts
+  - name: syscalls
+    description: "separate, untimed: verify the syscall counts"
     defaults: { perf: strace, passes: 1, warmup_passes: 0, repeats: 1 }
     matrix:
       method: [memset, avx512_nt, rep_stosb, memcpy, pwrite]

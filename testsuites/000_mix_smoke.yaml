@@ -17,34 +17,40 @@ defaults:
 
 groups:
   - name: write
+    description: "write kind: three methods, three sizes, one pass"
     defaults: { test: write }
     matrix:
       method: [memset, avx512, avx512_nt]
       msg_size: [64, 4k, 64k]
 
   - name: latency
+    description: "latency kind: L1, L2, L3, DRAM, one buffer each"
     defaults: { test: latency }
     matrix:
       buffer_size: [16k, 512k, 8m, 128m]
 
   - name: ring
+    description: "ring kind 1x1: every medium at 64 B and 4 KiB, 64 MiB through a 16 MiB ring"
     defaults: { test: ring, ring_bytes: 16m, bytes: 64m, warmup_bytes: 16m, max_s: 2 }
     matrix:
       medium: [shm, aeron_ipc, aeron_udp, uws]
       msg_size: [64, 4k]
 
   - name: ring-2x2
+    description: ring kind 2x2 on shm, same CCD and cross CCD
     defaults: { test: ring, ring_bytes: 16m, bytes: 64m, warmup_bytes: 16m, max_s: 2, writers: 2, readers: 2 }
     matrix:
       placement: [same_l3, cross_l3]
 
   - name: c2c
+    description: "c2c: one line and 64 lines, same CCD / cross CCD / SMT sibling"
     defaults: { test: c2c, round_trips: 50000 }
     matrix:
       placement: [same_l3, cross_l3, smt_sibling]
       lines: [1, 64]
 
   - name: c2c-matrix
+    description: c2c all-pairs matrix, few round trips
     defaults: { test: c2c, placement: matrix, matrix_round_trips: 2000 }
     matrix:
       lines: [1]

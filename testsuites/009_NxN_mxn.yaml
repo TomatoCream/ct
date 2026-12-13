@@ -1,17 +1,21 @@
 # testsuites/009_NxN_mxn.yaml: M writers x N readers, every reader reads every writer.
 name: mxn
-description: 2x2, 4x4, 8x8 on shm (spread), 64 B and 1 KiB; 8x8 needs 16 free cores.
+description: >
+  2x2, 3x3, 4x4, 8x8 on shm, 64 B and 1 KiB: everyone on one CCD (same_l3), writers on one CCD and
+  readers on the other (cross_l3), or dealt round-robin (spread). With 7 free cores per CCD: same_l3
+  fits up to 3x3, cross_l3 up to 4x4 (or 7x7), spread up to 7x7; the rest are skipped.
 
 defaults:
   test: ring
-  placement: spread
   bytes: 256m
   warmup_bytes: 64m
 
 groups:
   - name: square
+    description: N writers x N readers, every reader reads every writer, x placement
     matrix:
-      writers: [2, 4, 8]
+      writers: [2, 3, 4, 8]
       msg_size: [64, 1k]
+      placement: [same_l3, cross_l3, spread]
     when:
-      writers: { 2: { readers: [2] }, 4: { readers: [4] }, 8: { readers: [8] } }
+      writers: { 2: { readers: [2] }, 3: { readers: [3] }, 4: { readers: [4] }, 8: { readers: [8] } }

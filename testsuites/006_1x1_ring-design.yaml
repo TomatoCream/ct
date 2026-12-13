@@ -13,6 +13,7 @@ defaults:
 
 groups:
   - name: layout-commit
+    description: header inline or in a separate array, slot alignment, commit per slot or per batch
     matrix:
       framing: [inline, separate]
       slot_align: [32, 64, 128]
@@ -21,21 +22,25 @@ groups:
       commit: { batch: { batch: [8, 64] } }
 
   - name: fill
+    description: "how the writer fills the payload: memset, memcpy, loop, rep stosb, NT stores"
     matrix:
       fill: [memset, memcpy, loop, rep_stosb, nt]
       msg_size: [64, 256, 1k, 4k]
 
   - name: cursor
+    description: how often the reader publishes its cursor, and cursor padding
     matrix:
       cursor_every: [1, 16, 64]
       pad_lines: [1, 2]
 
   - name: read
+    description: reader checksums the payload in place or copies it out
     matrix:
       read_mode: [checksum, copy]
       msg_size: [64, 4k]
 
   - name: pages
+    description: ring backed by 4 KiB pages, THP or 2 MiB huge pages
     matrix:
       pages: [4k, thp, 2m]
       msg_size: [64, 4k]
