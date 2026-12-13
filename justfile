@@ -1,4 +1,4 @@
-# Justfile for C++ Nix Project
+# Justfile for the latency benchmark
 
 # Default recipe: build the project
 default: build
@@ -39,26 +39,12 @@ lsp: configure
 
 # Clean build artifacts and generated LSP files
 clean:
-    rm -rf build src/main.o src/main.s
+    rm -rf build build-sanitize
     rm -f compile_commands.json .clangd
 
-# Generate unoptimized, commented assembly for inspection
-asm:
-    clang++ -S -O0 -fno-asynchronous-unwind-tables -fverbose-asm -std=c++20 src/main.cpp -o src/main.s
-    @echo "Assembly generated at src/main.s"
-
-# Compile to a standalone object file
-obj:
-    clang++ -c -O0 -std=c++20 src/main.cpp -o src/main.o
-    @echo "Object file generated at src/main.o"
-
-# Disassemble the object file with demangled C++ names
-disasm: obj
-    objdump -d -C -M intel src/main.o
-
-# List all symbols (functions/variables) in the object file
-symbols: obj
-    nm -C src/main.o
+# Disassemble the optimized chase loop (check it is one dependent load per hop)
+disasm: build
+    objdump -d -C -M intel --no-show-raw-insn build/main | awk '/<latency::chase/,/^$/'
 
 # Build with AddressSanitizer + UBSan and run tests
 sanitize:

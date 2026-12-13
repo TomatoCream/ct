@@ -1,0 +1,120 @@
+#+title: latency
+#+subtitle: How long one load takes from L1, L2, L3 and RAM
+
+* Why
+
+Every memory access costs time, and how much depends on where the data is.
+A load that hits L1 takes under a nanosecond. One that has to go to DRAM takes
+about a hundred times longer. Spec sheets give cache /sizes/, not
+/latencies/, and quoted latencies vary by chip, memory and setup.
+
+This repo measures those latencies directly on the machine it runs on. The
+goal is to know the real cost of each level, so that working-set sizes and
+data layouts in other code can be judged against measured numbers rather than
+rules of thumb.
+
+* Method: pointer chasing
+
+The program allocates a buffer of size S, splits it into 64-byte cache lines,
+and links the lines into *one random cycle*. It then times a loop that
+follows the chain:
+
+#+begin_src cpp
+p = p->next;   // the next address is unknown until this load completes
+#+end_src
+
+- Each load depends on the one before it, so out-of-order execution cannot
+  overlap them. The time per hop is the full round trip.
+- The order is random, so stride and next-line prefetchers cannot guess the
+  next address.
+- Each line holds exactly one node, so no hop is a free hit on a line just
+  loaded.
+- Sweeping S from 4 KiB to 512 MiB gives a staircase: one flat step per cache
+  level, then DRAM.
+
+Steps taken against the usual measurement errors:
+
+| Error                         | Fix                                                        |
+|-------------------------------+------------------------------------------------------------|
+| TLB misses inflate L3/RAM     | Buffer 2 MiB aligned, =madvise(MADV_HUGEPAGE)=             |
+| Two hops on one cache line    | One node per 64-byte line                                  |
+| Compiler deletes the loop     | Final pointer fed into =asm volatile=; =chase= is noinline |
+| Cold caches                   | One full warmup pass before timing                         |
+| Thread migrates between cores | Pinned with =sched_setaffinity=                            |
+| Noise                         | Best of 3 runs of 8M hops, =CLOCK_MONOTONIC_RAW=           |
+
+Not controlled: CPU frequency. Set the governor yourself (see below).
+
+* Usage
+
+#+begin_src sh
+nix develop            # dev shell (direnv enters it automatically)
+just bench             # sweep 4 KiB .. 512 MiB, pinned to cpu 0
+just bench 1024 2      # sweep up to 1 GiB, pinned to cpu 2
+./build/main 512 0     # the built binary, same arguments
+#+end_src
+
+For steadier numbers:
+
+#+begin_src sh
+sudo cpupower frequency-set -g performance
+#+end_src
+
+Other recipes:
+
+| Recipe          | What it does                                               |
+|-----------------+------------------------------------------------------------|
+| =just build=    | Configure and build (Release by default)                   |
+| =just disasm=   | Show the optimized =chase= loop, to check it is unchanged  |
+| =just sanitize= | Debug build with ASan + UBSan, then run the tests          |
+| =just lsp=      | Regenerate =.clangd= and the =compile_commands.json= link  |
+| =just clean=    | Remove build outputs                                       |
+
+Tests check that the chain is a single cycle covering every line:
+
+#+begin_src sh
+ctest --test-dir build --output-on-failure
+#+end_src
+
+* Results: AMD Ryzen 9 7945HX
+
+16 cores / 32 threads, two CCDs. Cache sizes from =lscpu -C=, all with
+64-byte lines:
+
+| Level | Per instance | Shared by       | Total   | Ways | Measured      |
+|-------+--------------+-----------------+---------+------+---------------|
+| L1d   | 32 KiB       | 1 core          | 512 KiB |    8 | 0.74 ns       |
+| L2    | 1 MiB        | 1 core          | 16 MiB  |    8 | 2.6 ns        |
+| L3    | 32 MiB       | 8 cores (1 CCD) | 64 MiB  |   16 | 7–9 ns        |
+| DRAM  | —            | all             | —       |    — | ~86–107 ns    |
+
+One thread can only use its own core's L1 and L2 and its own CCD's 32 MiB of
+L3. That is why the steps fall at 32 KiB, 1 MiB and 32 MiB, not at the totals.
+The 32–48 MiB rows sit between L3 and DRAM because the buffer only partly
+fits in L3. DRAM latency still rises a little past 64 MiB, probably TLB
+misses that huge pages do not fully remove.
+
+Run on cpu 2, default governor:
+
+#+begin_example
+        size    ns/load
+       4 KiB       0.74
+      32 KiB       0.79
+      48 KiB       2.59  ##
+     1.0 MiB       2.67  ##
+     1.5 MiB       6.77  ####
+    24.0 MiB       9.25  ######
+    32.0 MiB      32.64  ####################
+    64.0 MiB      85.60  ###################################################
+   512.0 MiB     106.71  ################################################################
+#+end_example
+
+* Code
+
+| File                  | Contents                                          |
+|-----------------------+---------------------------------------------------|
+| =src/latency.hpp=     | API: =Line=, allocate, build cycle, chase, time   |
+| =src/latency.cpp=     | Implementation                                    |
+| =src/main.cpp=        | Pin the thread, sweep sizes, print the table      |
+| =tests/test_main.cpp= | Single-cycle and =chase= correctness checks       |
+| =flake.nix=           | Dev shell: LLVM 21 + libc++, CMake, Ninja, mold   |

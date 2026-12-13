@@ -19,16 +19,16 @@ add_link_options(-stdlib=libc++)
 # Export compile commands for LSP support by default
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Shared source between the app and its tests
-add_library(app_lib STATIC src/app.cpp)
+# Shared between the benchmark and its tests
+add_library(latency_lib STATIC src/latency.cpp)
 
 add_executable(main src/main.cpp)
-target_link_libraries(main PRIVATE app_lib)
+target_link_libraries(main PRIVATE latency_lib)
 
 # Tests
 enable_testing()
 add_executable(test_main tests/test_main.cpp)
-target_link_libraries(test_main PRIVATE app_lib)
+target_link_libraries(test_main PRIVATE latency_lib)
 add_test(NAME test_main COMMAND test_main)
 
 # Minimal install target

@@ -1,5 +1,5 @@
 {
-  description = "A best-in-class C++ development environment template";
+  description = "Pointer-chasing L1/L2/L3/DRAM latency benchmark";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -63,7 +63,7 @@
 
           # Main package definition
           packages.default = stdenv.mkDerivation {
-            pname = "cpp-project-template";
+            pname = "latency";
             version = "0.1.0";
             src = ./.;
 
