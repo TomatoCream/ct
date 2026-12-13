@@ -1,0 +1,78 @@
+#+title: 000 — Cache and RAM latency benchmark
+#+date: [2026-12-13 Sun]
+#+todo: TODO | DONE
+
+* DONE Cache and RAM latency benchmark
+CLOSED: [2026-12-13 Sun]
+
+Implemented in commits =6f56e45= and =4aa9419=.
+
+** Goal
+
+Measure the load latency of L1d, L2, L3 and DRAM on this machine, in
+nanoseconds per dependent load.
+
+** Approach: random pointer chasing
+
+- Allocate a buffer of size S and split it into 64-byte cache lines.
+- Link the lines into one random cycle that visits every line once
+  (a random Hamiltonian cycle).
+- Time a loop that follows the chain: =p = p->next=.
+- Sweep S from 4 KiB upward. Each cache level shows up as a flat step,
+  then DRAM.
+
+Why it works:
+- Each load address comes from the previous load, so out-of-order
+  execution cannot overlap the loads.
+- The random order defeats stride and next-line prefetchers.
+
+** Requirements
+
+| #  | Requirement                                                  | Done in                                                       |
+|----+--------------------------------------------------------------+---------------------------------------------------------------|
+| R1 | One node per 64-byte cache line (no free same-line hits)     | =struct alignas(64) Line= in =src/latency.hpp=                |
+| R2 | Single random cycle over all lines                           | =build_cycle= (shuffle of all lines, linked in order)         |
+| R3 | Huge pages to keep TLB misses out of L3/DRAM numbers          | =alloc_lines=: 2 MiB aligned + =madvise(MADV_HUGEPAGE)=       |
+| R4 | Compiler must not delete the loop                            | =chase= is noinline; result fed to =asm volatile= sink        |
+| R5 | Warm caches before timing                                    | one full traversal before the timed runs                      |
+| R6 | Pin the thread to one core                                   | =sched_setaffinity= in =main=, cpu given as an argument       |
+| R7 | Monotonic, unadjusted clock                                  | =clock_gettime(CLOCK_MONOTONIC_RAW)=                          |
+| R8 | Size sweep 4 KiB to a chosen maximum                         | powers of 2 and 1.5x steps; =./build/main [max_MiB] [cpu]=    |
+| R9 | Tests that the chain is a single cycle and =chase= is right  | =tests/test_main.cpp= (CTest)                                 |
+
+Each size: one warmup pass, then the best of 3 runs of 8M hops.
+
+** Out of scope
+
+- Locking CPU frequency. The user sets the governor:
+  =sudo cpupower frequency-set -g performance=.
+- Cycle counts (TSC or perf counters); results are in nanoseconds only.
+- Loaded latency, bandwidth, and cross-CCD / NUMA latency.
+
+** Interface
+
+#+begin_src sh
+just bench               # 4 KiB .. 512 MiB on cpu 0
+just bench <max_MiB> <cpu>
+just disasm              # check the optimized chase loop
+ctest --test-dir build --output-on-failure
+#+end_src
+
+** Acceptance
+
+- [X] Tests pass (single cycle for n = 1, 2, 7, 1000, 65536).
+- [X] The sweep shows a distinct step for each level on the AMD Ryzen 9 7945HX:
+
+| Level | Size per core / CCD | Measured   |
+|-------+---------------------+------------|
+| L1d   | 32 KiB              | 0.74 ns    |
+| L2    | 1 MiB               | 2.6 ns     |
+| L3    | 32 MiB (per CCD)    | 7–9 ns     |
+| DRAM  | —                   | ~86–107 ns |
+
+** Files
+
+- =src/latency.hpp=, =src/latency.cpp= — allocate, build cycle, chase, time
+- =src/main.cpp= — pinning, size sweep, output
+- =tests/test_main.cpp= — correctness tests
+- =README.org= — motive, method, usage, results
