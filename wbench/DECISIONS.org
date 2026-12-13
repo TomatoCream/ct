@@ -1,0 +1,77 @@
+#+title: wbench — decisions
+Open choices from =plans/001_write.org= and how each was settled.
+
+* Location and environment
+- Lives in =latency/wbench/= (the user asked for it in this repo), self-contained:
+  own =flake.nix=, CMake, justfile. Not a separate repository.
+- Environment: Nix flake dev shell (=nix develop=), nixpkgs pinned to the same rev as
+  the parent repo's flake. =NIX_ENFORCE_NO_NATIVE=0= is set so =-march=native= survives.
+- Compiler: GCC from nixpkgs (15.x), libstdc++. Python 3 from nixpkgs with the listed packages.
+- =wbench= entry point: =bin/wbench= (runs =python3 -m wbench.cli=), on =PATH= in the dev shell.
+- README is =README.org= (Org is the house format); the spec's =README.md= is not used.
+
+* Messages and methods
+- =msg_size= must be a multiple of 64 and >= 64; =align= a multiple of 64. Every message starts
+  on a line, so vector methods write whole lines and the core never needs tail code.
+- Vector fill methods build line 0 (32 B header + 32 B payload) in a register and store it with
+  the method's own store kind: one ZMM (AVX-512), two YMM (AVX2). Payload stores stay aligned,
+  and an NT method never mixes cached and NT stores in a line.
+- Scalar fill methods write the header with 8 B stores (volatile for =byte_loop=, =u64_loop=,
+  =u64_unroll8= so the compiler can neither vectorise nor turn them into =memset=).
+  =u64_unroll8= writes line 0 as 4 header words + 4 payload words.
+- =autovec= is a plain loop; GCC chose ZMM stores here. The disassembly check records the width
+  and does not assert it.
+- =t_write= in every header = TSC at the start of the message's block (one =rdtsc= per block,
+  not per message: per-message =rdtsc= would cost ~8-20 ns at 64 B).
+- Staging (=pattern: stage=): header + =memset= of the payload into a 64 B aligned buffer, then
+  the method copies it. =stage_fill_ns= is measured once per run (stage only, <= 64 MiB of messages).
+- =pwrite= builds the message in the staging buffer and =pwrite()=s it; same code for both patterns.
+  Allowed only on =shm_open= / =memfd= with =4k= / =thp= (hugetlbfs refuses =write()=).
+- The method implies the pattern: fill-only methods get =pattern: fill=, copy-only methods
+  =pattern: stage=, during expansion. Only =pwrite= takes either. (The shipped suite put
+  =avx512_nt_copy= and =memcpy= in groups without =pattern: stage=.)
+- Fence: =per_message= = =sfence= inside the method after each message; =per_block= = after each
+  block, before the block's timer stops; =end= = once, before the last block's timer stops, so
+  the drain is charged to the last block.
+
+* Timing
+- Headline pass time = TSC from the first block's start to the last block's end, so the small
+  gaps between blocks (counter reads) are included.
+- Truncation: before each block, if the pass has run longer than =max_pass_s=, that block is the
+  last; the pass is marked =truncated=.
+- Verify after each repeat: every 4097th message plus the first and last written, over the
+  largest prefix any pass wrote.
+
+* Regions
+- Every mmap-based region is mapped =MAP_FIXED= inside an over-sized =PROT_NONE= reservation, aligned
+  to 2 MiB (1 GiB for =1g=), so THP / hugetlb can use PMD mappings.
+- Names are removed right after mapping (=shm_unlink=, =unlink=, =IPC_RMID= after =shmat=): the
+  mapping stays valid and a crash leaves nothing behind. After destroy the core still scans
+  =/dev/shm=, the hugetlbfs mounts and =/proc/sysvipc/shm=; anything left fails the run.
+- =prefault: populate= = =MAP_POPULATE=, except for =thp= (=MADV_HUGEPAGE= must come first) and
+  =sysv= (no =mmap=): those use =MADV_POPULATE_WRITE=. =populate_via= records which.
+  With =MAP_POPULATE= the =mmap= call time is reported as =prefault_ns=, the rest as =create_ns=.
+- =huge_bytes= = AnonHugePages + ShmemPmdMapped + FilePmdMapped + Shared/Private_Hugetlb of the
+  region's VMA in =/proc/self/smaps=, read after the first-touch pass.
+
+* Counters
+- Hardware counters are opened one per fd (no group), user space only, and read with =rdpmc=
+  through the mmap'd perf page at every block boundary (no syscall). Software counters
+  (page-faults, context-switches, migrations) are read with =read()= per block only in the
+  first-touch pass, otherwise per pass.
+- Zen 4 lacks the generic =LLC-load-misses= / =dTLB-store-misses=. On AMD the driver resolves
+  =ls_any_fills_from_sys.dram_io_all= (llc_miss: L1 fills from DRAM, incl. store RFOs) and
+  =ls_l1_d_tlb_miss.all= (dtlb_miss, loads + stores) with =perf stat -vv= and passes them as raw
+  events. =counters.json= records the exact event per slot.
+- =perf: stat= / =record= / =strace= runs use =--perf off= in the core; their headline numbers are
+  flagged =headline_valid=false=.
+- =syscalls_per_msg= = hot-path self-count (pwrite calls) / messages, steady passes.
+  =syscalls_per_msg_trace= = all syscalls of the process (tracepoint or strace) / all messages
+  written: it includes setup syscalls, which matter only at large =msg_size= in short runs.
+
+* Results
+- =runs.csv= / =runs.parquet=: one row per run, medians across repeats (min of mins, max of maxes).
+  =repeats.csv=: one row per repeat.
+- =blocks.csv= is stored gzipped (=blocks.csv.gz=). =perf.data= is not committed.
+- Run ids: =r<NNNN>-<sha256(canonical params)[:6]>=; re-running matches on the hash and keeps
+  runs whose status is =ok= (=--force= re-runs).

@@ -39,7 +39,7 @@
         NIX_ENFORCE_NO_NATIVE = 0;
         shellHook = ''
           export PYTHONPATH="$PWD''${PYTHONPATH:+:$PYTHONPATH}"
-          export PATH="$PWD/build:$PATH"
+          export PATH="$PWD/bin:$PWD/build:$PATH"
         '';
       };
       formatter.${system} = pkgs.nixfmt-rfc-style;

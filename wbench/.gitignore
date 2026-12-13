@@ -5,3 +5,4 @@ __pycache__/
 .direnv/
 results/*/r*/perf/perf.data*
 results/*/r*/blocks.csv
+results/*/r*/perf/perf.data.old

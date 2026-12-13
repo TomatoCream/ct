@@ -14,7 +14,7 @@
   - every host fact it needs is read at run time; nothing is hard-coded for one machine.
 
 * TODO wbench: implement deliverables 1-7
-- Location: new repository =~/projects/wbench= (as the brief asks).
+- Location: =wbench/= subdirectory of this =latency= repo (own flake, CMake, justfile), not a new repo.
 - Host config for this machine lives in =~/nix-config= (=machines/n1n1/hugepages.nix=).
 - Amendments from the review of 2026-12-13 override the text below where they conflict.
 ** Amendments (review 2026-12-13)
