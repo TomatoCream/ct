@@ -52,6 +52,26 @@ show DIR: build
 notebook:
     marimo edit notebooks/ct.py
 
+# marimo notebook for the ring + c2c kinds (plan 004 panels 1-8)
+ring-notebook:
+    marimo edit notebooks/ring.py
+
+# Core-to-core floor: just c2c (lines x placement + the all-pairs matrix)
+c2c: build
+    ct run testsuites/c2c.yaml
+
+# All ring suites, floor first
+ring: build
+    for s in c2c ring-latency ring-design ring-saturation fan-out mxn fair; do ct run testsuites/$s.yaml; done
+
+# Node agent in the foreground (ct run spawns one itself when none listens): just agent 7000
+agent PORT="7000": build
+    ct agent --port {{PORT}}
+
+# Placement this host gives each ring / c2c placement name
+topology: build
+    ct topology
+
 # Host facts + warnings with fixes
 host: build
     ct host
