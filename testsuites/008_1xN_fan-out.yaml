@@ -1,4 +1,4 @@
-# testsuites/fan-out.yaml: one writer, 1..64 readers (runs that don't fit the host are skipped).
+# testsuites/008_1xN_fan-out.yaml: one writer, 1..64 readers (runs that don't fit the host are skipped).
 name: fan-out
 description: One shm writer broadcasting 64 B and 1 KiB messages to N readers spread over the L3 groups.
 

@@ -1,4 +1,4 @@
-# testsuites/ring-saturation.yaml: window (bytes in flight) vs latency and throughput, rate max.
+# testsuites/007_1x1_ring-saturation.yaml: window (bytes in flight) vs latency and throughput, rate max.
 name: ring-saturation
 description: >
   At rate max + block, e2e ~ window / throughput. Window from 64 KiB (in L2) to the whole

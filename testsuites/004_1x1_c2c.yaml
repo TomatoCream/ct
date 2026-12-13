@@ -1,4 +1,4 @@
-# testsuites/c2c.yaml: the core-to-core floor the ring is judged against (plan 004 §10.3).
+# testsuites/004_1x1_c2c.yaml: the core-to-core floor the ring is judged against (plan 004 §10.3).
 name: c2c
 description: >
   One-way hand-off between two cores: same L3 (CCD), other L3, SMT sibling, for 1 .. 1024 lines

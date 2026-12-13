@@ -34,9 +34,9 @@ lint:
 
 # Every test kind end to end, < 10 s
 smoke: build
-    ct run testsuites/smoke.yaml
+    ct run testsuites/000_mix_smoke.yaml
 
-# Run a testsuite: just run testsuites/latency.yaml
+# Run a testsuite: just run testsuites/001_0x1_latency.yaml
 run SUITE: build
     ct run {{SUITE}}
 
@@ -58,15 +58,15 @@ ring-notebook:
 
 # Core-to-core floor: just c2c (lines x placement + the all-pairs matrix)
 c2c: build
-    ct run testsuites/c2c.yaml
+    ct run testsuites/004_1x1_c2c.yaml
 
 # Every shipped suite on this machine, one results folder (results/all), ~21 min
 all: build
-    ct run testsuites/all.yaml
+    ct run testsuites/011_mix_all.yaml
 
-# All ring suites, floor first
+# All ring suites (004 .. 010), floor first
 ring: build
-    for s in c2c ring-latency ring-design ring-saturation fan-out mxn fair; do ct run testsuites/$s.yaml; done
+    for s in testsuites/00[4-9]_*.yaml testsuites/010_*.yaml; do ct run $s; done
 
 # Node agent in the foreground (ct run spawns one itself when none listens): just agent 7000
 agent PORT="7000": build

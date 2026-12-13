@@ -1,4 +1,4 @@
-# testsuites/write-ring.yaml
+# testsuites/002_1x0_write-ring.yaml
 name: write-ring
 description: >
   Ring-sized regions that stay in cache (256 KiB .. 32 MiB: L2 is 1 MiB per core,

@@ -1,4 +1,4 @@
-# testsuites/fair.yaml: media compared at an equal window (plan 004 §7), rate max + block.
+# testsuites/010_1x1_fair.yaml: media compared at an equal window (plan 004 §7), rate max + block.
 name: fair
 description: >
   shm vs Aeron IPC / UDP vs WebSocket with the same bytes in flight (window), 1x1,

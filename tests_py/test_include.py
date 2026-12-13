@@ -1,4 +1,4 @@
-"""testsuite include: (all.yaml)."""
+"""testsuite include: (011_mix_all.yaml) and the numbered file names."""
 
 from pathlib import Path
 
@@ -49,10 +49,25 @@ def test_include_cycle_and_missing(tmp_path):
 
 
 def test_all_yaml_is_the_union_of_its_suites():
-    s, _ = load_suite(REPO / "testsuites/all.yaml")
+    s, _ = load_suite(REPO / "testsuites/011_mix_all.yaml")
     union = set()
     import yaml
 
-    for inc in yaml.safe_load((REPO / "testsuites/all.yaml").read_text())["include"]:
+    for inc in yaml.safe_load((REPO / "testsuites/011_mix_all.yaml").read_text())["include"]:
         union |= {r.hash for r in expand(load_suite(REPO / "testsuites" / inc)[0])}
     assert {r.hash for r in expand(s)} == union
+
+
+def test_suite_files_are_numbered_with_shape_and_name():
+    """testsuites/NNN_<writers>x<readers>_<name>.yaml (or mix), numbers 000.. without gaps, the
+    suite's name: last (results go to results/<name>)."""
+    import re
+
+    files = sorted((REPO / "testsuites").glob("*.yaml"))
+    for i, f in enumerate(files):
+        m = re.fullmatch(r"(\d{3})_(\d+|N|M)x(\d+|N)_(.+)|(\d{3})_mix_(.+)", f.stem)
+        assert m, f"{f.name}: want NNN_<W>x<R>_<name>.yaml or NNN_mix_<name>.yaml"
+        num, name = (m[1], m[4]) if m[1] else (m[5], m[6])
+        assert int(num) == i, f"{f.name}: number {num}, expected {i:03d} (no gaps)"
+        s, _ = load_suite(f)
+        assert s.name == name, f"{f.name}: name: {s.name!r} should be {name!r}"

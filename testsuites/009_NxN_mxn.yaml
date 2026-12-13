@@ -1,4 +1,4 @@
-# testsuites/mxn.yaml: M writers x N readers, every reader reads every writer.
+# testsuites/009_NxN_mxn.yaml: M writers x N readers, every reader reads every writer.
 name: mxn
 description: 2x2, 4x4, 8x8 on shm (spread), 64 B and 1 KiB; 8x8 needs 16 free cores.
 

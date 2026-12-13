@@ -33,9 +33,9 @@ def test_core_skip_exit_code(tmp_path):
 
 @needs_core
 def test_smoke_end_to_end(tmp_path):
-    suite, text = load_suite(runner.REPO / "testsuites" / "smoke.yaml")
+    suite, text = load_suite(runner.REPO / "testsuites" / "000_mix_smoke.yaml")
     lines = []
-    d = runner.run_suite(runner.REPO / "testsuites/smoke.yaml", text, suite.name, expand(suite), suite.host.model_dump(),
+    d = runner.run_suite(runner.REPO / "testsuites/000_mix_smoke.yaml", text, suite.name, expand(suite), suite.host.model_dump(),
                          tmp_path, None, False, lines.append)
     assert lines and all(l["status"] in ("ok", "skipped") for l in lines), lines
     assert (d / "runs.csv").exists() and (d / "runs.parquet").exists() and (d / "host.json").exists()

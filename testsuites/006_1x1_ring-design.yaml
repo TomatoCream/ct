@@ -1,4 +1,4 @@
-# testsuites/ring-design.yaml: what each ring design choice costs (plan 004 §6), 64 B cross-L3.
+# testsuites/006_1x1_ring-design.yaml: what each ring design choice costs (plan 004 §6), 64 B cross-L3.
 name: ring-design
 description: >
   64 B messages across CCDs, rate max + block: framing x slot_align x commit (batch 8 / 64),

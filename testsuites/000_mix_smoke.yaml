@@ -1,4 +1,4 @@
-# testsuites/smoke.yaml: end-to-end check of every test kind, ~25 s.
+# testsuites/000_mix_smoke.yaml: end-to-end check of every test kind, ~25 s.
 name: smoke
 description: >
   write (64 MiB region, 3 methods, 3 sizes) + latency (4 buffer sizes), one pass each;

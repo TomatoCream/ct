@@ -1,4 +1,4 @@
-# testsuites/write-128m.yaml
+# testsuites/003_1x0_write-128m.yaml
 name: write-128m
 description: Fastest way to write 64 B .. 64 KiB messages into a 128 MiB shm ring buffer, one core.
 

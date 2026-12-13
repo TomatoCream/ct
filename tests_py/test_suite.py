@@ -138,7 +138,7 @@ def test_stable_ids(tmp_path):
 def test_shipped_suites_validate():
     from tests_py.conftest import ROOT
 
-    for name in ("smoke.yaml", "write-128m.yaml", "latency.yaml"):
+    for name in ("000_mix_smoke.yaml", "003_1x0_write-128m.yaml", "001_0x1_latency.yaml"):
         suite, _ = load_suite(ROOT / "testsuites" / name)
         assert expand(suite)
 

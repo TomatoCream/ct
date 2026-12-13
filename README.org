@@ -28,10 +28,10 @@ just build                           # ct-core
 just test                            # CTest + pytest, incl. every kind end to end
 just host                            # host facts + warnings with the fix for each
 ct tests                             # list test kinds and their keys
-ct plan testsuites/latency.yaml      # what runs, what is skipped and why, estimated time
-just run testsuites/latency.yaml     # ~1 min
-just run testsuites/write-ring.yaml  # ~3 min
-just run testsuites/write-128m.yaml  # ~7 min
+ct plan testsuites/001_0x1_latency.yaml      # what runs, what is skipped and why, estimated time
+just run testsuites/001_0x1_latency.yaml     # ~1 min
+just run testsuites/002_1x0_write-ring.yaml  # ~3 min
+just run testsuites/003_1x0_write-128m.yaml  # ~7 min
 ct show results/latency
 ct show results/write-128m --best-by msg_size --where pages=4k
 just notebook                        # marimo: charts over results/
@@ -62,19 +62,35 @@ groups:
 
 - Precedence: built-in defaults of the kind < file =defaults= < group =defaults= < group =matrix=.
 - Every combination of =matrix= lists is a run. A run keeps only the keys of its own
-  kind, so one file can mix kinds (=testsuites/smoke.yaml= does).
+  kind, so one file can mix kinds (=testsuites/000_mix_smoke.yaml= does).
 - Unknown keys are errors with =file:line= and the nearest valid key.
 - Sizes accept =64=, =4k=, =1.5m=, =1g=.
 - Run id = =r<NNNN>-<6 hex of sha256(params)>=; re-running keeps runs already =ok= (=--force= re-runs).
 - A combination the host can't make (no huge pages, no AVX-512, ...) is =skipped= with the
   reason; =ct plan= shows these before anything runs.
 
-Shipped: =smoke.yaml= (every kind, < 1 min), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
-=write-128m.yaml= (~7 min); for =ring= / =c2c= (=just ring= runs them all): =c2c.yaml=,
-=ring-latency.yaml=, =ring-design.yaml=, =ring-saturation.yaml=, =fan-out.yaml=, =mxn.yaml=, =fair.yaml=.
-=all.yaml= runs every one of them (not =smoke=) into =results/all=, ~21 min (=just all=): it only
-lists them under =include:=, whose groups come in as =<suite>/<group>= with that file's defaults; the
-including file's =host:= applies. A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
+Shipped suites are numbered in run order: =testsuites/NNN_<writers>x<readers>_<name>.yaml= (=mix=
+when a suite has several shapes; =N= when it sweeps the count). =name:= is the last part and names
+the results folder (=results/<name>=).
+
+| File                          | Kind        | What                                         | Time    |
+|-------------------------------+-------------+----------------------------------------------+---------|
+| =000_mix_smoke.yaml=          | every kind  | end-to-end check                             | < 1 min |
+| =001_0x1_latency.yaml=        | latency     | dependent loads, L1 .. DRAM                   | ~1 min  |
+| =002_1x0_write-ring.yaml=     | write       | write methods, cache-resident regions         | ~3 min  |
+| =003_1x0_write-128m.yaml=     | write       | write methods, 128 MiB (DRAM)                 | ~7 min  |
+| =004_1x1_c2c.yaml=            | c2c         | core-to-core floor, all-pairs matrix          | ~1 min  |
+| =005_1x1_ring-latency.yaml=   | ring        | 64 B .. 64 KiB x placement                    | ~2 min  |
+| =006_1x1_ring-design.yaml=    | ring        | framing, align, commit, fill, cursor, pages   | ~3 min  |
+| =007_1x1_ring-saturation.yaml= | ring       | window sweep                                  | ~1 min  |
+| =008_1xN_fan-out.yaml=        | ring        | one writer, 1 .. 64 readers                    | ~1 min  |
+| =009_NxN_mxn.yaml=            | ring        | 2x2, 4x4, 8x8                                 | < 1 min |
+| =010_1x1_fair.yaml=           | ring        | every medium at equal window                  | ~3 min  |
+| =011_mix_all.yaml=            | all         | 001 .. 010 in one results folder (=just all=)   | ~21 min |
+
+=011_mix_all.yaml= only lists the others under =include:=; their groups come in as =<suite>/<group>=
+with that file's defaults, and the including file's =host:= applies. =just ring= runs 004 .. 010.
+A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
 
 * Test kind: latency
 
@@ -332,7 +348,7 @@ have is empty. =blocks.csv.gz= (write's per-block time series) and
 | =ct/agent.py=, =ct/ring_run.py=, =ct/placement.py=, =ct/hist.py= | node agent; one ring run; CPU placement; histogram merge |
 | =hostinv/=                  | machine inventory: library, CLI, probe, fixtures, tests (own README) |
 | =tests_py/=                 | pytest                                                           |
-| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-*.yaml=, =c2c.yaml=, =ring-*.yaml=, =fan-out=, =mxn=, =fair= |
+| =testsuites/=               | =000_mix_smoke.yaml=, =001_0x1_latency.yaml=, =write-*.yaml=, =004_1x1_c2c.yaml=, =ring-*.yaml=, =fan-out=, =mxn=, =fair= |
 | =notebooks/ct.py=           | marimo: latency staircase + write panels                         |
 | =notebooks/ring.py=         | marimo: ring + c2c panels 1-8 (=just ring-notebook=)              |
 | =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace, Aeron, uWebSockets source |
@@ -352,7 +368,7 @@ line on stdout, exit 0 ok / 2 skipped / 1 failed.
    Register it in =ct/kinds/__init__.py=.
 3. Tests: a C++ correctness test in =tests/=, a disassembly rule in =ct/disasm.py=
    if the hot loop matters, pytest for expansion and headline numbers, and a group
-   in =testsuites/smoke.yaml=.
+   in =testsuites/000_mix_smoke.yaml=.
 4. A testsuite =testsuites/<kind>.yaml= and a notebook panel.
 
 =ct tests= and =ct-core --tests= must list the same kinds (a pytest checks it).

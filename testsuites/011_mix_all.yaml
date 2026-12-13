@@ -1,4 +1,4 @@
-# testsuites/all.yaml: every shipped suite on one machine, in one results folder (results/all).
+# testsuites/011_mix_all.yaml: every shipped suite on one machine, in one results folder (results/all).
 # ~22 min on a 16-core Zen 4. Groups are named <suite>/<group>; edit the included files, not this one.
 name: all
 description: >
@@ -6,7 +6,7 @@ description: >
   (cache-resident and DRAM-bound), the core-to-core floor, then the ring: latency by size and
   placement, ring design, saturation, fan-out, M x N, and every medium at equal window.
   Runs that need more cores or features than the host has are skipped with the reason.
-  Not included: smoke.yaml (a quick check of the same kinds).
+  Not included: 000_mix_smoke.yaml (a quick check of the same kinds).
 
 host:
   cpu: auto              # single-process kinds: first usable CPU
@@ -14,13 +14,13 @@ host:
   self_test: true        # hostinv probe once at the start (~5 s)
 
 include:
-  - latency.yaml
-  - write-ring.yaml
-  - write-128m.yaml
-  - c2c.yaml
-  - ring-latency.yaml
-  - ring-design.yaml
-  - ring-saturation.yaml
-  - fan-out.yaml
-  - mxn.yaml
-  - fair.yaml
+  - 001_0x1_latency.yaml
+  - 002_1x0_write-ring.yaml
+  - 003_1x0_write-128m.yaml
+  - 004_1x1_c2c.yaml
+  - 005_1x1_ring-latency.yaml
+  - 006_1x1_ring-design.yaml
+  - 007_1x1_ring-saturation.yaml
+  - 008_1xN_fan-out.yaml
+  - 009_NxN_mxn.yaml
+  - 010_1x1_fair.yaml

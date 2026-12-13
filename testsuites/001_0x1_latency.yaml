@@ -1,4 +1,4 @@
-# testsuites/latency.yaml
+# testsuites/001_0x1_latency.yaml
 name: latency
 description: Load latency (ns per dependent load) from L1 to DRAM, pointer chasing, one core.
 

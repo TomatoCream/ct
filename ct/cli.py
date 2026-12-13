@@ -74,7 +74,7 @@ def tests() -> None:
 def validate(suite_file: Path) -> None:
     """Schema check with file:line errors.
 
-    Example: ct validate testsuites/write-128m.yaml
+    Example: ct validate testsuites/003_1x0_write-128m.yaml
     """
     suite, _, runs = _load(suite_file)
     by_test: dict[str, int] = {}
@@ -91,7 +91,7 @@ def plan(
 ) -> None:
     """Expand: run count, skipped runs + reasons, estimated time.
 
-    Example: ct plan testsuites/write-128m.yaml --all
+    Example: ct plan testsuites/003_1x0_write-128m.yaml --all
     """
     suite, _, runs = _load(suite_file)
     cfg = suite.host.model_dump()
@@ -151,7 +151,7 @@ def run(
 ) -> None:
     """Run a testsuite; live table of results.
 
-    Example: ct run testsuites/smoke.yaml --results results
+    Example: ct run testsuites/000_mix_smoke.yaml --results results
     """
     from rich.live import Live
 

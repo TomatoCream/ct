@@ -406,7 +406,7 @@ This is the section most likely to be got wrong. Implement it exactly.
 - Keys: =placement= (=same_l3=, =cross_l3=, =smt_sibling=, =matrix=), =lines= (1, 2, 4 .. 1024 = 64 B .. 64 KiB).
   - =matrix=: every pair of usable physical cores, fewer round trips per pair; result =matrix.csv= (heatmap).
 - The notebook draws ring =transit_p50= against =c2c= for the same placement and =lines_per_msg=.
-- Shipped: =testsuites/c2c.yaml=.
+- Shipped: =testsuites/004_1x1_c2c.yaml=.
 
 * 11. Comparison media
 All media implement one interface; the worker has no medium-specific logic beyond setup.
@@ -466,7 +466,7 @@ template <class H> int poll(H&& handler, int limit);  // handler(const uint8_t*,
   - =host:= gains =agent_cpu= (=auto=), =control_port= (7000), =skip_first_core= (true).
 - Example:
 #+begin_src yaml
-# testsuites/ring-latency.yaml
+# testsuites/005_1x1_ring-latency.yaml
 name: ring-latency
 description: shm ring, 1x1, rate max + block, 64 B .. 64 KiB, three placements.
 defaults:
@@ -558,7 +558,7 @@ results/<suite>/
 - Python (pytest): schema errors with file:line; expansion (=when:= sub-matrices, medium-only keys, dropped keys, dedup,
   repeats); run-id stability; placement invariants; plan skips; histogram merging; agent protocol (run_id mismatch);
   =e2e = lag + wait + transit= on a real run.
-- End to end: =ct run testsuites/smoke.yaml= completes every run =ok= or =skipped=, zero page faults during MEASURE on =shm=.
+- End to end: =ct run testsuites/000_mix_smoke.yaml= completes every run =ok= or =skipped=, zero page faults during MEASURE on =shm=.
 
 * 18. Known pitfalls
 - At =rate: max= with a big window, =e2e= is milliseconds of queueing. Don't report it as "Aeron is slow" or "the ring is slow".
@@ -595,7 +595,7 @@ Status 2026-12-14: steps 1-10 done (commits 750f07c .. f5f094c); choices made on
 
 1. Flake: Aeron; =--version= with Aeron path.
 2. C++ common: clock (calibration, stamp overhead), histogram, =MsgHeader=, fill / verify; tests.
-3. Kind =c2c= + =testsuites/c2c.yaml= + notebook panel. This gives the floor first.
+3. Kind =c2c= + =testsuites/004_1x1_c2c.yaml= + notebook panel. This gives the floor first.
 4. The shm ring with every option in §6.8; ring tests + TSan.
 5. =ct-core --test ring= worker on =shm=; a 1x1 run by hand.
 6. Python: kind =ring= schema, =when:= expansion, placement, plan; pytest.

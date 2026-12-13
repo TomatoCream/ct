@@ -153,7 +153,7 @@ hostinv diff ../results/{first}/hosts/<a>.json <another inventory>.json
 * Reproduce
 #+begin_src sh
 cd {name}/source && nix develop && just build
-ct run testsuites/{first}.yaml        # then compare: hostinv diff, ct show
+ct run testsuites/*_{first}.yaml      # file NNN_<writers>x<readers>_<suite>.yaml; then hostinv diff, ct show
 #+end_src
 {'- The work tree was dirty: =source/= is the work tree as run; =source/UNCOMMITTED.diff= shows what differs from the commit.' if meta['git']['dirty'] else ''}
 Left out (local only): {', '.join(f'{k} x{v}' for k, v in meta['left_out'].items()) or 'nothing'}.

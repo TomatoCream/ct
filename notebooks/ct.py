@@ -59,7 +59,7 @@ def _(RESULTS, mo):
 
 @app.cell
 def _(RESULTS, json, mo, pl, suite_pick):
-    mo.stop(suite_pick.value == "(none)", mo.md("No results yet: run `just smoke` or `just run testsuites/write-128m.yaml`."))
+    mo.stop(suite_pick.value == "(none)", mo.md("No results yet: run `just smoke` or `just run testsuites/003_1x0_write-128m.yaml`."))
     suite_dir = RESULTS / suite_pick.value
     runs_all = pl.read_csv(suite_dir / "runs.csv", infer_schema_length=None)
     if "test" not in runs_all.columns:
@@ -155,7 +155,7 @@ def _(RESULTS, go, mo, pl, size_label):
             if _d.height:
                 _frames.append(_d.select("buffer_size", "pages", "ns_per_hop_min", "ns_per_hop_max",
                                          "dtlb_miss_per_hop").with_columns(pl.lit(_f.parent.name).alias("suite")))
-    mo.stop(not _frames, mo.md("## L. Latency\n\n(no latency runs yet: `just run testsuites/latency.yaml`)"))
+    mo.stop(not _frames, mo.md("## L. Latency\n\n(no latency runs yet: `just run testsuites/001_0x1_latency.yaml`)"))
     _lat = pl.concat(_frames, how="diagonal_relaxed")
     _fig = go.Figure()
     for (_suite, _pages), _d in sorted(_lat.group_by(["suite", "pages"]), key=lambda kv: kv[0]):
