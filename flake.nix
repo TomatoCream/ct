@@ -6,6 +6,9 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     systems.url = "github:nix-systems/default";
+    # ring kind, medium uws: WebSocket server library, built from source (not in nixpkgs)
+    uwebsockets = { url = "github:uNetworking/uWebSockets/v20.81.0"; flake = false; };
+    usockets = { url = "github:uNetworking/uSockets/v0.8.8"; flake = false; };
   };
 
   outputs =
@@ -87,7 +90,7 @@
             inherit nativeBuildInputs buildInputs;
 
             # Configure CMake to use Ninja (and Mold on Linux)
-            cmakeFlags = [ "-GNinja" ]
+            cmakeFlags = [ "-GNinja" "-DCT_UWS_SRC=${inputs.uwebsockets}" "-DCT_USOCKETS_SRC=${inputs.usockets}" ]
               ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold"
               "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold"
@@ -130,6 +133,9 @@
 
             # The Nix cc-wrapper drops -march=native unless this is set.
             NIX_ENFORCE_NO_NATIVE = 0;
+            # uws medium sources (pinned flake inputs)
+            CT_UWS_SRC = "${inputs.uwebsockets}";
+            CT_USOCKETS_SRC = "${inputs.usockets}";
 
             shellHook = ''
               export PYTHONPATH="$PWD:$PWD/hostinv''${PYTHONPATH:+:$PYTHONPATH}"

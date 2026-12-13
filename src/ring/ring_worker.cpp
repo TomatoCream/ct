@@ -10,6 +10,7 @@
 // (time series, histograms) go to --out.
 #include "ring_worker.hpp"
 
+#include <poll.h>
 #include <sched.h>
 #include <sys/stat.h>
 #include <time.h>
@@ -139,6 +140,7 @@ Params parse(const ArgMap& kv) {
   else if (framing == "separate") p.rc.framing = Framing::Separate;
   else fail("framing must be inline or separate");
   if (p.rc.commit == Commit::Slot) p.rc.batch = 1;
+  p.mp.ws_readers = int(p.rc.readers);
   p.rc.msg_size = p.msg_size;
   p.rc.nt = p.fill == "nt";
   return p;
@@ -297,20 +299,34 @@ J events_json(const Counters& ctr) {
   return events;
 }
 
-void wait_start(Clock& C) {
+// Waits for "START <realtime_ns>" on stdin, calling idle() meanwhile (a uws server must
+// answer handshakes; an Aeron client must keep its conductor alive), then sleeps until
+// 2 ms before the start time and spins to it.
+template <class I> void wait_start(Clock& C, I&& idle) {
+  for (;;) {
+    pollfd p{0, POLLIN, 0};
+    if (::poll(&p, 1, 1) > 0) break;
+    idle();
+  }
   std::string line;
   if (!std::getline(std::cin, line)) fail("stdin closed before START");
   if (line.rfind("START ", 0) != 0) fail("expected START, got: " + line);
   const uint64_t t = std::stoull(line.substr(6));
-  const uint64_t now = realtime_ns();
-  if (t > now + 2000000) {
-    const uint64_t wake = t - 2000000;
-    timespec ts{time_t(wake / 1000000000ull), long(wake % 1000000000ull)};
-    clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &ts, nullptr);
+  for (;;) { // idle until 2 ms before
+    const uint64_t now = realtime_ns();
+    if (now + 2000000 >= t) break;
+    idle();
+    if (t - now > 5000000) {
+      timespec ts{0, 500000};
+      nanosleep(&ts, nullptr);
+    }
   }
   while (realtime_ns() < t) {
   }
   C.anchor();
+}
+void wait_start(Clock& C) {
+  wait_start(C, [] {});
 }
 
 // ------------------------------------------------------------------ writer loop
@@ -648,6 +664,7 @@ struct ShmPub {
   void flush() { w.flush(); }
   void tick(uint64_t now) { w.tick(now); }
   void drain(uint64_t) {}
+  void idle() {}
   std::string error() const { return {}; }
 };
 
@@ -737,7 +754,7 @@ int run_ring(const ArgMap& args) {
     std::string why;
     if (!run_medium(P.medium, P.role, P.mp, ready, sum, why,
                     [&](auto& pub) {
-                      wait_start(C);
+                      wait_start(C, [&] { pub.idle(); });
                       writer_loop(pub, P, C, ctr, sum);
                     },
                     [&](auto& subs) {

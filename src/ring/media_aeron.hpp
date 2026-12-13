@@ -123,6 +123,7 @@ struct AeronPub {
     return PubResult::Error;
   }
   void flush() {}
+  void idle() { c->work(); }
   void tick(uint64_t) { c->work(); }
   // After END: nothing to wait for. A closed IPC publication drains (stays until every
   // subscriber has consumed it); UDP receivers hold the data in their own image.

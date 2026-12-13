@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(ct VERSION 0.2.0 LANGUAGES CXX)
+project(ct VERSION 0.2.0 LANGUAGES C CXX)
 
 # ct: CPU tests. One binary, ct-core, runs one run of one test kind
 # (write, latency, ...); the Python driver (ct/) expands YAML testsuites.
@@ -66,6 +66,23 @@ if(CT_AERON AND AERON_INCLUDE_DIR AND AERON_LIBRARY)
   target_link_libraries(ct-core PRIVATE ${AERON_LIBRARY})
 else()
   message(STATUS "Aeron: not found, aeron media disabled")
+endif()
+
+# uWebSockets + uSockets from source (flake inputs; CT_UWS_SRC / CT_USOCKETS_SRC point at them).
+set(CT_UWS_SRC "$ENV{CT_UWS_SRC}" CACHE PATH "uWebSockets source")
+set(CT_USOCKETS_SRC "$ENV{CT_USOCKETS_SRC}" CACHE PATH "uSockets source")
+if(CT_UWS_SRC AND CT_USOCKETS_SRC AND EXISTS "${CT_UWS_SRC}/src/App.h")
+  file(GLOB USOCKETS_C ${CT_USOCKETS_SRC}/src/*.c ${CT_USOCKETS_SRC}/src/eventing/epoll_kqueue.c)
+  add_library(ct_usockets STATIC ${USOCKETS_C} src/ring/us_pump.c)
+  target_compile_definitions(ct_usockets PUBLIC LIBUS_NO_SSL LIBUS_USE_EPOLL)
+  target_compile_options(ct_usockets PRIVATE -O3 -w)
+  target_include_directories(ct_usockets PUBLIC ${CT_USOCKETS_SRC}/src)
+  message(STATUS "uWebSockets: ${CT_UWS_SRC}")
+  target_compile_definitions(ct-core PRIVATE CT_HAVE_UWS UWS_NO_ZLIB "CT_UWS_PATH=\"${CT_UWS_SRC}\"")
+  target_include_directories(ct-core SYSTEM PRIVATE ${CT_UWS_SRC}/src)
+  target_link_libraries(ct-core PRIVATE ct_usockets)
+else()
+  message(STATUS "uWebSockets: CT_UWS_SRC / CT_USOCKETS_SRC not set, uws medium disabled")
 endif()
 
 enable_testing()

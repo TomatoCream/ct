@@ -21,6 +21,7 @@ struct MediaParams {
   int ws_batch = 1;
   size_t ws_max_backpressure = size_t{4} << 20;
   int ws_port_base = 41100;
+  int ws_readers = 1; // connections a uws writer waits for (= its readers)
   std::string ws_host = "127.0.0.1";
 };
 

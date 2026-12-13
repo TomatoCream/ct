@@ -4,6 +4,7 @@
 
 #include "core.hpp"
 #include "media_aeron.hpp"
+#include "media_uws.hpp"
 
 namespace ct::ring {
 
@@ -77,10 +78,46 @@ bool run_medium(const std::string& medium, const std::string& role, const MediaP
     reader(subs);
     return true;
   }
-#else
+#endif
+#ifdef CT_HAVE_UWS
+  if (medium == "uws") {
+    J u = J::obj();
+    u.set("ws_batch", mp.ws_batch).set("ws_max_backpressure", mp.ws_max_backpressure);
+    if (role == "writer") {
+      UwsPub pub;
+      const int port = mp.ws_port_base + id;
+      if (auto e = pub.open(port, size_t(mp.ws_readers), msg_size, mp); !e.empty()) {
+        why = e;
+        return false;
+      }
+      u.set("port", port);
+      sum.set("uws", u);
+      ready.set("cpu", cpu);
+      std::cout << "READY " << ready.dump() << std::endl;
+      writer(pub);
+      return true;
+    }
+    std::vector<UwsSub> subs(streams.size());
+    J ports = J::arr();
+    for (size_t i = 0; i < streams.size(); ++i) {
+      const int port = mp.ws_port_base + streams[i];
+      if (auto e = subs[i].open(port, msg_size); !e.empty()) {
+        why = e;
+        return false;
+      }
+      ports.push(port);
+    }
+    u.set("ports", ports);
+    sum.set("uws", u);
+    ready.set("cpu", cpu);
+    std::cout << "READY " << ready.dump() << std::endl;
+    reader(subs);
+    for (auto& s : subs) s.leave();
+    return true;
+  }
+#endif
   (void)role, (void)mp, (void)ready, (void)sum, (void)writer, (void)reader, (void)id, (void)streams, (void)msg_size,
       (void)cpu;
-#endif
   why = "skip:medium " + medium + " is not built into this ct-core";
   return false;
 }
