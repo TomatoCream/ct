@@ -226,7 +226,7 @@ class Write(Kind):
     about = "store messages into a shared-memory region (bandwidth, faults, fences)"
     params = WriteParams
     defaults = {
-        "region_size": 1 << 30,
+        "region_size": 128 << 20,  # the ring size in use
         "align": 64,
         "create": "shm_open",
         "prefault": "madvise",

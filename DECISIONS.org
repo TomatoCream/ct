@@ -117,3 +117,13 @@ Open choices from =plans/000=, =001=, =002= and how each was settled.
 - =source/= is the work tree as run (tracked + untracked, not ignored, results excluded), not =git archive=:
   a dirty tree's new files would otherwise be missing. =UNCOMMITTED.diff= is kept for reference.
 - =MANIFEST.sha256= is =sha256sum -c= compatible; =ct pack= re-verifies the archive after writing.
+
+* Region size: 128 MiB (2026-12-13)
+- The write kind's default =region_size= and the DRAM-bound suite use *128 MiB*, the ring-buffer size
+  in use, not 1 GiB: =testsuites/write-128m.yaml= replaces =write-1g.yaml= (results archived in
+  =results/archive/2026-12-13-region-1g/=). 128 MiB is 4x the CCD's L3, so steady writes still go to DRAM;
+  =write-ring.yaml= covers the cache-resident sizes (256 KiB .. 32 MiB).
+- 1 GiB pages cannot back a 128 MiB region: dropped from the suite (the kind still supports them when
+  =region_size= is a multiple of 1 GiB).
+- A 128 MiB pass is ~5 ms, so =passes: 20= / =warmup_passes: 2= (was 5 / 1) for a steady median; the suite
+  takes ~7 min instead of ~13.

@@ -1,0 +1,8 @@
+#+title: Archive: 2026-12-13, write kind with a 1 GiB region
+
+=write-1g= as last run (prefault =madvise=, with host inventory: =write-1g/hosts/=), kept for comparison.
+
+Why superseded: from 2026-12-13 ct writes into *128 MiB* regions (ring-buffer size in use), suite
+=testsuites/write-128m.yaml=. 1 GiB and 128 MiB are both well past the 32 MiB L3, so steady-state
+numbers should match; first-touch costs scale with the region (8x fewer pages).
+Per-block time series (=blocks.csv.gz=) are local only, as before.

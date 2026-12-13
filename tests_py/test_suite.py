@@ -90,7 +90,7 @@ def test_expansion_and_precedence(tmp_path):
     r = runs[0].params
     assert r["passes"] == 3  # group defaults beat file defaults
     assert r["repeats"] == 5  # matrix beats group defaults
-    assert r["region_size"] == 1 << 30  # built-in default
+    assert r["region_size"] == 128 << 20  # built-in default
     assert r["msg_size"] == 64 and runs[1].params["msg_size"] == 4096
 
 
@@ -138,7 +138,7 @@ def test_stable_ids(tmp_path):
 def test_shipped_suites_validate():
     from tests_py.conftest import ROOT
 
-    for name in ("smoke.yaml", "write-1g.yaml", "latency.yaml"):
+    for name in ("smoke.yaml", "write-128m.yaml", "latency.yaml"):
         suite, _ = load_suite(ROOT / "testsuites" / name)
         assert expand(suite)
 

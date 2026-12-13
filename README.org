@@ -29,9 +29,9 @@ ct tests                             # list test kinds and their keys
 ct plan testsuites/latency.yaml      # what runs, what is skipped and why, estimated time
 just run testsuites/latency.yaml     # ~1 min
 just run testsuites/write-ring.yaml  # ~3 min
-just run testsuites/write-1g.yaml    # ~13 min
+just run testsuites/write-128m.yaml  # ~7 min
 ct show results/latency
-ct show results/write-1g --best-by msg_size --where pages=4k
+ct show results/write-128m --best-by msg_size --where pages=4k
 just notebook                        # marimo: charts over results/
 just pack results/latency results/write-ring   # one self-contained archive in dist/
 #+end_src
@@ -68,7 +68,7 @@ groups:
   reason; =ct plan= shows these before anything runs.
 
 Shipped: =smoke.yaml= (every kind, < 10 s), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
-=write-1g.yaml= (~13 min). Anchors (=&name=) can be kept under =vars:=.
+=write-128m.yaml= (~7 min). Anchors (=&name=) can be kept under =vars:=.
 
 * Test kind: latency
 
@@ -110,12 +110,13 @@ more once the buffer outgrows the TLB: 5.8 ns at 1 MiB (vs 2.8), 17.5 ns at
 * Test kind: write
 
 One writer stores messages (32 B header + payload, 64 B .. 64 KiB) into a
-shared-memory region, by every combination of:
+shared-memory region (default *128 MiB*, the ring size in use), by every combination of:
 
 - *method*: =byte_loop=, =u64_loop=, =u64_unroll8=, =autovec=, =memset=, =avx2[_nt]=,
   =avx512[_nt]=, =rep_stosb=, =pwrite=; copy methods =memcpy=, =avx2_copy=,
   =avx512[_nt]_copy=, =rep_movsb=;
-- *create*: =shm_open=, =memfd=, =sysv=, =anon_shared=, =hugetlbfs=; *pages* =4k= / =thp= / =2m= / =1g=;
+- *create*: =shm_open=, =memfd=, =sysv=, =anon_shared=, =hugetlbfs=; *pages* =4k= / =thp= / =2m=
+  (=1g= too, for regions that are a multiple of 1 GiB);
 - *prefault*: =none=, =populate=, =madvise=, =touch=, =mlock=; *fence* for NT stores.
 
 Timed per 1 MiB block with =rdtsc=; counters read per block with =rdpmc=
@@ -243,7 +244,7 @@ have is empty. =blocks.csv.gz= (write's per-block time series) and
 | =ct/inventory.py=, =ct/pack.py= | hostinv per suite / per run; =ct pack=                       |
 | =hostinv/=                  | machine inventory: library, CLI, probe, fixtures, tests (own README) |
 | =tests_py/=                 | pytest                                                           |
-| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-ring.yaml=, =write-1g.yaml= |
+| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-ring.yaml=, =write-128m.yaml= |
 | =notebooks/ct.py=           | marimo: latency staircase + write panels                         |
 | =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace |
 

@@ -36,8 +36,9 @@ def test_create_pages():
 
 
 def test_huge_pages_needed():
-    r = skip_reason(run(create="memfd", pages="1g"), host())
+    r = skip_reason(run(create="memfd", pages="1g", region_size=1 << 30), host())
     assert "1g huge pages" in r
+    assert "not a multiple of 1g" in skip_reason(run(create="memfd", pages="1g"), host())  # 128 MiB default
     assert skip_reason(run(create="memfd", pages="2m"), host()) is None
 
 

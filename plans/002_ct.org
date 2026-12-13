@@ -22,3 +22,4 @@ CLOSED: [2026-12-13 Sun]
 - Suites may keep YAML anchors under =vars:=; a full =ct run= removes run folders no longer in the suite.
 - Machine inventory (=hostinv/=, plan 003) per suite and per run; =ct pack= / =ct check-pack=.
 - Repository renamed to =~/projects/ct=.
+- Write region 128 MiB (ring size in use): =write-128m.yaml= replaces =write-1g.yaml=.

@@ -74,7 +74,7 @@ def tests() -> None:
 def validate(suite_file: Path) -> None:
     """Schema check with file:line errors.
 
-    Example: ct validate testsuites/write-1g.yaml
+    Example: ct validate testsuites/write-128m.yaml
     """
     suite, _, runs = _load(suite_file)
     by_test: dict[str, int] = {}
@@ -91,7 +91,7 @@ def plan(
 ) -> None:
     """Expand: run count, skipped runs + reasons, estimated time.
 
-    Example: ct plan testsuites/write-1g.yaml --all
+    Example: ct plan testsuites/write-128m.yaml --all
     """
     suite, _, runs = _load(suite_file)
     cfg = suite.host.model_dump()
@@ -218,7 +218,7 @@ def show(
 ) -> None:
     """Table from runs.csv, one per test kind; --best-by msg_size prints the winning method per size.
 
-    Example: ct show results/write-1g --best-by msg_size --where pages=4k
+    Example: ct show results/write-128m --best-by msg_size --where pages=4k
     """
     df = pl.read_csv(suite_dir / "runs.csv", infer_schema_length=None)
     if "test" not in df.columns:

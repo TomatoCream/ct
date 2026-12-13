@@ -31,7 +31,7 @@ struct Params {
   std::string run_id = "r0000-manual";
   std::string method = "memset";
   size_t msg_size = 64;
-  size_t region_size = size_t{1} << 30;
+  size_t region_size = size_t{128} << 20;  // the ring size in use
   size_t align = 64;
   std::string create = "shm_open";
   std::string pages = "4k";

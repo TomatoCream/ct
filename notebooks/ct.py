@@ -48,7 +48,7 @@ def _():
 def _(RESULTS, mo):
     _suites = sorted(p.parent.name for p in RESULTS.glob("*/runs.csv"))
     suite_pick = mo.ui.dropdown(
-        options=_suites or ["(none)"], value=(("write-1g" if "write-1g" in _suites else _suites[0]) if _suites else "(none)"), label="testsuite"
+        options=_suites or ["(none)"], value=(("write-128m" if "write-128m" in _suites else _suites[0]) if _suites else "(none)"), label="testsuite"
     )
     mo.md(
         f"# ct: CPU tests\n\nResults in `{RESULTS}`. Test kinds: **latency** (pointer chasing, panel L) and "
@@ -59,7 +59,7 @@ def _(RESULTS, mo):
 
 @app.cell
 def _(RESULTS, json, mo, pl, suite_pick):
-    mo.stop(suite_pick.value == "(none)", mo.md("No results yet: run `just smoke` or `just run testsuites/write-1g.yaml`."))
+    mo.stop(suite_pick.value == "(none)", mo.md("No results yet: run `just smoke` or `just run testsuites/write-128m.yaml`."))
     suite_dir = RESULTS / suite_pick.value
     runs_all = pl.read_csv(suite_dir / "runs.csv", infer_schema_length=None)
     if "test" not in runs_all.columns:

@@ -1,24 +1,23 @@
-# testsuites/write-1g.yaml
-name: write-1g
-description: Fastest way to write 64 B .. 64 KiB messages into a 1 GiB shm region, one core.
+# testsuites/write-128m.yaml
+name: write-128m
+description: Fastest way to write 64 B .. 64 KiB messages into a 128 MiB shm ring buffer, one core.
 
 host:
   cpu: auto              # first free physical core on L3 group 0; or an explicit cpu number
   reserve_cpus: []       # CPUs never used (nor their SMT siblings), e.g. one kept for the OS
   hugetlbfs_2m: auto     # path of a writable hugetlbfs mount, pagesize=2M; auto = find one
-  hugetlbfs_1g: auto
 
 defaults:
   test: write            # test kind (ct tests)
-  region_size: 1g        # configurable; this suite only uses 1 GiB
+  region_size: 128m      # the ring size in use; 4x the 32 MiB L3, so writes go to DRAM
   align: 64
   create: shm_open
   pages: 4k
   prefault: madvise      # MADV_POPULATE_WRITE: pages mapped writable + dirty (MAP_POPULATE is not: see DECISIONS.org)
   pattern: fill
   fence: per_block
-  warmup_passes: 1
-  passes: 5
+  warmup_passes: 2
+  passes: 20             # a 128 MiB pass is ~5 ms: more passes for a steady median
   repeats: 3
   max_pass_s: 5
   perf: counters
@@ -53,7 +52,7 @@ groups:
     matrix:                     # impossible create x pages pairs are skipped at no cost
       method: [memset, avx512_nt]
       create: [shm_open, memfd, sysv, anon_shared, hugetlbfs]
-      pages: [4k, thp, 2m, 1g]
+      pages: [4k, thp, 2m]      # 1 GiB pages cannot back a 128 MiB region
       prefault: [none, populate, madvise]
       msg_size: [64, 64k]
 
