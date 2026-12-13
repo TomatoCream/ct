@@ -118,3 +118,10 @@ Run on cpu 2, default governor:
 | =src/main.cpp=        | Pin the thread, sweep sizes, print the table      |
 | =tests/test_main.cpp= | Single-cycle and =chase= correctness checks       |
 | =flake.nix=           | Dev shell: LLVM 21 + libc++, CMake, Ninja, mold   |
+
+* wbench: store bandwidth into shared memory
+
+=wbench/= is a second, self-contained benchmark in this repo: the fastest way
+for one writer to put 64 B .. 64 KiB messages into a 1 GiB shared-memory region
+(store method x region creation x page size x fence). See =wbench/README.org=
+and the spec =plans/001_write.org=.
