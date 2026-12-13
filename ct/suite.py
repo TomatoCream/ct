@@ -99,7 +99,8 @@ class Suite(_Strict):
     defaults: Params = Params()  # type: ignore[valid-type]
     sizes: Any = None  # anchor holder (YAML &anchor), not used directly
     vars: dict[str, Any] = {}  # more anchor holders: vars: {methods: &methods [...]}
-    groups: list[Group]
+    include: list[str] = []  # other suite files (relative to this one); their groups are appended
+    groups: list[Group] = []
 
 
 # ---------------------------------------------------------------- errors with file:line
@@ -166,7 +167,7 @@ def _format_errors(path: str, text: str, err: ValidationError) -> list[str]:
     return out
 
 
-def load_suite(path: str | Path) -> tuple[Suite, str]:
+def load_suite(path: str | Path, _seen: list[str] | None = None) -> tuple[Suite, str]:
     """Parses and validates a testsuite file. Raises SuiteError."""
     path = str(path)
     text = Path(path).read_text()
@@ -177,10 +178,40 @@ def load_suite(path: str | Path) -> tuple[Suite, str]:
         raise SuiteError([f"{path}:{(mark.line + 1) if mark else 1}: YAML: {e}"]) from None
     if not isinstance(data, dict):
         raise SuiteError([f"{path}:1: top level must be a mapping"])
+    if data.get("include"):
+        data = _with_includes(path, data, (_seen or []) + [str(Path(path).resolve())])
+    if not data.get("groups"):
+        raise SuiteError([f"{path}:1: no groups (and no include:)"])
     try:
         return Suite.model_validate(data), text
     except ValidationError as e:
         raise SuiteError(_format_errors(path, text, e)) from None
+
+
+def _with_includes(path: str, data: dict[str, Any], seen: list[str]) -> dict[str, Any]:
+    """include: [a.yaml, b.yaml] appends each file's groups, named "<suite>/<group>", with that
+    file's defaults folded into each group's (this file's defaults < its defaults < the group's).
+    The included files' host: sections are ignored: this file's applies. Nested includes work."""
+    groups = list(data.get("groups") or [])
+    for inc in data["include"]:
+        ip = (Path(path).parent / inc).resolve()
+        if str(ip) in seen:
+            raise SuiteError([f"{path}:1: include cycle: {' -> '.join([*seen, str(ip)])}"])
+        if not ip.exists():
+            raise SuiteError([f"{path}:1: include {inc!r}: no such file ({ip})"])
+        load_suite(ip, seen)  # its own errors, with its own file:line
+        sub = yaml.safe_load(ip.read_text())
+        if sub.get("include"):
+            sub = _with_includes(str(ip), sub, [*seen, str(ip)])
+        name = sub.get("name") or ip.stem
+        for g in sub.get("groups") or []:
+            g = dict(g)
+            g["name"] = f"{name}/{g['name']}"
+            g["defaults"] = {**(sub.get("defaults") or {}), **(g.get("defaults") or {})}
+            groups.append(g)
+    out = {k: v for k, v in data.items() if k != "include"}
+    out["groups"] = groups
+    return out
 
 
 # ---------------------------------------------------------------- expansion

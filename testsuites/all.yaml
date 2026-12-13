@@ -1,0 +1,26 @@
+# testsuites/all.yaml: every shipped suite on one machine, in one results folder (results/all).
+# ~22 min on a 16-core Zen 4. Groups are named <suite>/<group>; edit the included files, not this one.
+name: all
+description: >
+  Everything ct measures, floor first: dependent-load latency (L1 .. DRAM), the write methods
+  (cache-resident and DRAM-bound), the core-to-core floor, then the ring: latency by size and
+  placement, ring design, saturation, fan-out, M x N, and every medium at equal window.
+  Runs that need more cores or features than the host has are skipped with the reason.
+  Not included: smoke.yaml (a quick check of the same kinds).
+
+host:
+  cpu: auto              # single-process kinds: first usable CPU
+  skip_first_core: true  # ring / c2c: leave CPU 0 (and its sibling) to the OS
+  self_test: true        # hostinv probe once at the start (~5 s)
+
+include:
+  - latency.yaml
+  - write-ring.yaml
+  - write-128m.yaml
+  - c2c.yaml
+  - ring-latency.yaml
+  - ring-design.yaml
+  - ring-saturation.yaml
+  - fan-out.yaml
+  - mxn.yaml
+  - fair.yaml

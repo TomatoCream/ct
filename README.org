@@ -72,7 +72,9 @@ groups:
 Shipped: =smoke.yaml= (every kind, < 1 min), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
 =write-128m.yaml= (~7 min); for =ring= / =c2c= (=just ring= runs them all): =c2c.yaml=,
 =ring-latency.yaml=, =ring-design.yaml=, =ring-saturation.yaml=, =fan-out.yaml=, =mxn.yaml=, =fair.yaml=.
-A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
+=all.yaml= runs every one of them (not =smoke=) into =results/all=, ~21 min (=just all=): it only
+lists them under =include:=, whose groups come in as =<suite>/<group>= with that file's defaults; the
+including file's =host:= applies. A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
 
 * Test kind: latency
 

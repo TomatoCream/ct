@@ -60,6 +60,10 @@ ring-notebook:
 c2c: build
     ct run testsuites/c2c.yaml
 
+# Every shipped suite on this machine, one results folder (results/all), ~21 min
+all: build
+    ct run testsuites/all.yaml
+
 # All ring suites, floor first
 ring: build
     for s in c2c ring-latency ring-design ring-saturation fan-out mxn fair; do ct run testsuites/$s.yaml; done
