@@ -25,6 +25,10 @@ build: configure
 run: build
     ./build/main
 
+# Latency sweep: just bench [max_MiB] [cpu]
+bench max="512" cpu="0": build
+    ./build/main {{max}} {{cpu}}
+
 # Explicitly regenerate LSP files (.clangd and symlink)
 # Note: This is also handled automatically by entering the nix shell
 lsp: configure

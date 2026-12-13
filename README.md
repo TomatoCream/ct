@@ -1,37 +1,21 @@
-# C++ Nix Project Template
+# latency
 
-A best-in-class C++ development environment: LLVM 21 + libc++, CMake + Ninja,
-mold linker (Linux), clangd LSP support, and treefmt formatting.
+Measures L1 / L2 / L3 / DRAM load latency by pointer chasing.
 
-## Quick start
-
-```sh
-nix develop   # enter the shell (direnv does this automatically)
-just run      # configure, build, and run
-```
-
-## Common recipes
-
-| Recipe              | What it does                                            |
-| ------------------- | ------------------------------------------------------- |
-| `just` / `just build` | Configure and build                                   |
-| `just run`          | Build and run `main`                                    |
-| `just setup`        | Install a pre-commit hook that runs `nix fmt`           |
-| `just lsp`          | Regenerate `.clangd` and the `compile_commands.json` link |
-| `just sanitize`     | Debug build with ASan + UBSan, then run tests via CTest |
-| `just clean`        | Remove build artifacts and generated LSP files          |
-
-## Tests
-
-Tests live in `tests/` and are registered with CTest. Run them with:
+Each buffer is split into 64-byte cache lines, which are linked into one random
+cycle, so every load depends on the previous one and lands on a new line.
+Buffers are 2 MiB aligned and advised for transparent huge pages (fewer TLB
+misses). The thread is pinned to one CPU. Each size gets one warmup pass,
+then the best of 3 timed runs of 8M hops (`CLOCK_MONOTONIC_RAW`).
 
 ```sh
+nix develop
+just bench            # 4 KiB .. 512 MiB on cpu 0
+just bench 1024 2     # up to 1 GiB, pinned to cpu 2
 ctest --test-dir build --output-on-failure
 ```
 
-or the sanitizing variant: `just sanitize`.
+For steadier numbers: `sudo cpupower frequency-set -g performance`.
 
-## Notes
-
-- Formatting is pinned by `.clang-format`; run `nix fmt` to format everything.
-- The dev shell auto-generates `.clangd` so LSPs find Nix store include paths.
+Code: `src/latency.hpp` (API), `src/app.cpp` (allocate, build cycle, chase,
+time), `src/main.cpp` (sweep and output).
