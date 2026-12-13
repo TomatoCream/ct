@@ -13,7 +13,10 @@
   - it depends on nothing outside this file and the tools listed in [[*Toolchain and build][Toolchain and build]];
   - every host fact it needs is read at run time; nothing is hard-coded for one machine.
 
-* TODO wbench: implement deliverables 1-7
+* DONE wbench: implement deliverables 1-7
+CLOSED: [2026-12-13 Sun]
+- Implemented in =wbench/=; full =write-1g= run in =wbench/results/write-1g= (412 ok, 180 skipped, 0 failed).
+- Open: =1g= pages are skipped until the reboot that reserves the 1 GiB page (nix-config has it).
 - Location: =wbench/= subdirectory of this =latency= repo (own flake, CMake, justfile), not a new repo.
 - Host config for this machine lives in =~/nix-config= (=machines/n1n1/hugepages.nix=).
 - Amendments from the review of 2026-12-13 override the text below where they conflict.

@@ -72,6 +72,8 @@ Open choices from =plans/001_write.org= and how each was settled.
 * Results
 - =runs.csv= / =runs.parquet=: one row per run, medians across repeats (min of mins, max of maxes).
   =repeats.csv=: one row per repeat.
-- =blocks.csv= is stored gzipped (=blocks.csv.gz=). =perf.data= is not committed.
+- =blocks.csv= is stored gzipped (=blocks.csv.gz=) but *not committed*: the full write-1g suite
+  makes ~200 MB of them (~80 MB even as zstd parquet; per-block ns timings barely compress).
+  Everything else in =results/= is committed (~15 MB). =perf.data= is not committed either.
 - Run ids: =r<NNNN>-<sha256(canonical params)[:6]>=; re-running matches on the hash and keeps
   runs whose status is =ok= (=--force= re-runs).

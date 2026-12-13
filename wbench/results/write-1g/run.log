@@ -1,0 +1,592 @@
+2026-12-13T19:11:57 r0000-bb2e0c ok byte_loop 64 shm_open 4k 9.27 GB/s 
+2026-12-13T19:12:02 r0001-906174 ok byte_loop 128 shm_open 4k 5.38 GB/s 
+2026-12-13T19:12:08 r0002-96ecce ok byte_loop 256 shm_open 4k 5.37 GB/s 
+2026-12-13T19:12:14 r0003-4ef580 ok byte_loop 512 shm_open 4k 5.36 GB/s 
+2026-12-13T19:12:20 r0004-4f824b ok byte_loop 1024 shm_open 4k 5.35 GB/s 
+2026-12-13T19:12:26 r0005-344070 ok byte_loop 2048 shm_open 4k 5.34 GB/s 
+2026-12-13T19:12:32 r0006-46811c ok byte_loop 4096 shm_open 4k 5.34 GB/s 
+2026-12-13T19:12:38 r0007-faca13 ok byte_loop 8192 shm_open 4k 5.36 GB/s 
+2026-12-13T19:12:44 r0008-b43d77 ok byte_loop 16384 shm_open 4k 5.36 GB/s 
+2026-12-13T19:12:50 r0009-19fa74 ok byte_loop 32768 shm_open 4k 5.35 GB/s 
+2026-12-13T19:12:56 r0010-3b8451 ok byte_loop 65536 shm_open 4k 5.35 GB/s 
+2026-12-13T19:12:59 r0011-4372d8 ok u64_loop 64 shm_open 4k 23.42 GB/s 
+2026-12-13T19:13:01 r0012-f1c78d ok u64_loop 128 shm_open 4k 23.41 GB/s 
+2026-12-13T19:13:04 r0013-7ad3d4 ok u64_loop 256 shm_open 4k 23.45 GB/s 
+2026-12-13T19:13:07 r0014-0fb5b5 ok u64_loop 512 shm_open 4k 23.48 GB/s 
+2026-12-13T19:13:09 r0015-90b176 ok u64_loop 1024 shm_open 4k 23.41 GB/s 
+2026-12-13T19:13:12 r0016-a7173c ok u64_loop 2048 shm_open 4k 23.65 GB/s 
+2026-12-13T19:13:15 r0017-49a91b ok u64_loop 4096 shm_open 4k 23.49 GB/s 
+2026-12-13T19:13:17 r0018-9e4049 ok u64_loop 8192 shm_open 4k 23.39 GB/s 
+2026-12-13T19:13:20 r0019-b62275 ok u64_loop 16384 shm_open 4k 23.65 GB/s 
+2026-12-13T19:13:23 r0020-041c0c ok u64_loop 32768 shm_open 4k 23.37 GB/s 
+2026-12-13T19:13:26 r0021-59c5d3 ok u64_loop 65536 shm_open 4k 23.56 GB/s 
+2026-12-13T19:13:28 r0022-6fca8b ok u64_unroll8 64 shm_open 4k 23.69 GB/s 
+2026-12-13T19:13:31 r0023-d6bd8b ok u64_unroll8 128 shm_open 4k 23.41 GB/s 
+2026-12-13T19:13:34 r0024-9c57d8 ok u64_unroll8 256 shm_open 4k 23.28 GB/s 
+2026-12-13T19:13:36 r0025-cf36ef ok u64_unroll8 512 shm_open 4k 20.46 GB/s 
+2026-12-13T19:13:39 r0026-00d0ec ok u64_unroll8 1024 shm_open 4k 23.47 GB/s 
+2026-12-13T19:13:42 r0027-69720c ok u64_unroll8 2048 shm_open 4k 23.62 GB/s 
+2026-12-13T19:13:44 r0028-e8c876 ok u64_unroll8 4096 shm_open 4k 23.77 GB/s 
+2026-12-13T19:13:47 r0029-e1f727 ok u64_unroll8 8192 shm_open 4k 23.53 GB/s 
+2026-12-13T19:13:50 r0030-f4db6a ok u64_unroll8 16384 shm_open 4k 23.70 GB/s 
+2026-12-13T19:13:52 r0031-b82b9f ok u64_unroll8 32768 shm_open 4k 23.59 GB/s 
+2026-12-13T19:13:55 r0032-267c8b ok u64_unroll8 65536 shm_open 4k 23.78 GB/s 
+2026-12-13T19:13:58 r0033-dfbbd5 ok autovec 64 shm_open 4k 23.49 GB/s 
+2026-12-13T19:14:01 r0034-7a5b48 ok autovec 128 shm_open 4k 23.61 GB/s 
+2026-12-13T19:14:03 r0035-e418ce ok autovec 256 shm_open 4k 24.06 GB/s 
+2026-12-13T19:14:06 r0036-043a22 ok autovec 512 shm_open 4k 22.78 GB/s 
+2026-12-13T19:14:09 r0037-f53f7e ok autovec 1024 shm_open 4k 22.98 GB/s 
+2026-12-13T19:14:11 r0038-972ebb ok autovec 2048 shm_open 4k 23.93 GB/s 
+2026-12-13T19:14:14 r0039-1613ee ok autovec 4096 shm_open 4k 24.12 GB/s 
+2026-12-13T19:14:17 r0040-05bbe6 ok autovec 8192 shm_open 4k 24.15 GB/s 
+2026-12-13T19:14:19 r0041-ad0aed ok autovec 16384 shm_open 4k 23.99 GB/s 
+2026-12-13T19:14:22 r0042-1fd1a1 ok autovec 32768 shm_open 4k 23.85 GB/s 
+2026-12-13T19:14:25 r0043-58104f ok autovec 65536 shm_open 4k 24.11 GB/s 
+2026-12-13T19:14:28 r0044-0cb886 ok memset 64 shm_open 4k 12.67 GB/s 
+2026-12-13T19:14:31 r0045-dcaa94 ok memset 128 shm_open 4k 21.62 GB/s 
+2026-12-13T19:14:34 r0046-c2a090 ok memset 256 shm_open 4k 23.42 GB/s 
+2026-12-13T19:14:36 r0047-b5c519 ok memset 512 shm_open 4k 23.62 GB/s 
+2026-12-13T19:14:39 r0048-0d99bd ok memset 1024 shm_open 4k 23.38 GB/s 
+2026-12-13T19:14:42 r0049-1d2627 ok memset 2048 shm_open 4k 24.10 GB/s 
+2026-12-13T19:14:44 r0050-5c9460 ok memset 4096 shm_open 4k 23.96 GB/s 
+2026-12-13T19:14:47 r0051-82195a ok memset 8192 shm_open 4k 24.03 GB/s 
+2026-12-13T19:14:50 r0052-7a6516 ok memset 16384 shm_open 4k 24.17 GB/s 
+2026-12-13T19:14:52 r0053-c04162 ok memset 32768 shm_open 4k 23.85 GB/s 
+2026-12-13T19:14:55 r0054-53d00a ok memset 65536 shm_open 4k 24.16 GB/s 
+2026-12-13T19:14:58 r0055-bffffb ok avx2 64 shm_open 4k 23.76 GB/s 
+2026-12-13T19:15:00 r0056-744d8a ok avx2 128 shm_open 4k 23.24 GB/s 
+2026-12-13T19:15:03 r0057-c4833f ok avx2 256 shm_open 4k 22.46 GB/s 
+2026-12-13T19:15:06 r0058-ba5553 ok avx2 512 shm_open 4k 22.23 GB/s 
+2026-12-13T19:15:09 r0059-3b3bd5 ok avx2 1024 shm_open 4k 22.86 GB/s 
+2026-12-13T19:15:11 r0060-8b520f ok avx2 2048 shm_open 4k 24.04 GB/s 
+2026-12-13T19:15:14 r0061-590118 ok avx2 4096 shm_open 4k 24.16 GB/s 
+2026-12-13T19:15:17 r0062-de0751 ok avx2 8192 shm_open 4k 24.51 GB/s 
+2026-12-13T19:15:19 r0063-19273d ok avx2 16384 shm_open 4k 24.25 GB/s 
+2026-12-13T19:15:22 r0064-f68d99 ok avx2 32768 shm_open 4k 24.20 GB/s 
+2026-12-13T19:15:25 r0065-df5ce3 ok avx2 65536 shm_open 4k 24.10 GB/s 
+2026-12-13T19:15:27 r0066-b2c700 ok avx2_nt 64 shm_open 4k 27.27 GB/s 
+2026-12-13T19:15:30 r0067-2e9b11 ok avx2_nt 128 shm_open 4k 27.32 GB/s 
+2026-12-13T19:15:32 r0068-7bbb0e ok avx2_nt 256 shm_open 4k 27.37 GB/s 
+2026-12-13T19:15:35 r0069-974476 ok avx2_nt 512 shm_open 4k 27.35 GB/s 
+2026-12-13T19:15:38 r0070-f50fd3 ok avx2_nt 1024 shm_open 4k 27.35 GB/s 
+2026-12-13T19:15:40 r0071-601389 ok avx2_nt 2048 shm_open 4k 27.39 GB/s 
+2026-12-13T19:15:43 r0072-50fc7d ok avx2_nt 4096 shm_open 4k 27.37 GB/s 
+2026-12-13T19:15:45 r0073-254e45 ok avx2_nt 8192 shm_open 4k 27.40 GB/s 
+2026-12-13T19:15:48 r0074-385079 ok avx2_nt 16384 shm_open 4k 27.38 GB/s 
+2026-12-13T19:15:51 r0075-5f8433 ok avx2_nt 32768 shm_open 4k 27.40 GB/s 
+2026-12-13T19:15:53 r0076-f5170f ok avx2_nt 65536 shm_open 4k 27.39 GB/s 
+2026-12-13T19:15:56 r0077-4bf822 ok avx512 64 shm_open 4k 23.82 GB/s 
+2026-12-13T19:15:59 r0078-ffd981 ok avx512 128 shm_open 4k 24.13 GB/s 
+2026-12-13T19:16:01 r0079-3509db ok avx512 256 shm_open 4k 22.72 GB/s 
+2026-12-13T19:16:04 r0080-86e37b ok avx512 512 shm_open 4k 22.05 GB/s 
+2026-12-13T19:16:07 r0081-54d1d3 ok avx512 1024 shm_open 4k 22.18 GB/s 
+2026-12-13T19:16:09 r0082-6c52c1 ok avx512 2048 shm_open 4k 23.92 GB/s 
+2026-12-13T19:16:12 r0083-16474d ok avx512 4096 shm_open 4k 23.90 GB/s 
+2026-12-13T19:16:15 r0084-43cb22 ok avx512 8192 shm_open 4k 23.99 GB/s 
+2026-12-13T19:16:17 r0085-343212 ok avx512 16384 shm_open 4k 24.02 GB/s 
+2026-12-13T19:16:20 r0086-3ec0f8 ok avx512 32768 shm_open 4k 24.10 GB/s 
+2026-12-13T19:16:23 r0087-918cbe ok avx512 65536 shm_open 4k 24.19 GB/s 
+2026-12-13T19:16:25 r0088-b91b22 ok avx512_nt 64 shm_open 4k 27.28 GB/s 
+2026-12-13T19:16:28 r0089-f8e9bd ok avx512_nt 128 shm_open 4k 27.26 GB/s 
+2026-12-13T19:16:30 r0090-7d552c ok avx512_nt 256 shm_open 4k 27.35 GB/s 
+2026-12-13T19:16:33 r0091-f5beda ok avx512_nt 512 shm_open 4k 27.33 GB/s 
+2026-12-13T19:16:36 r0092-26a229 ok avx512_nt 1024 shm_open 4k 27.35 GB/s 
+2026-12-13T19:16:38 r0093-72d7b7 ok avx512_nt 2048 shm_open 4k 27.35 GB/s 
+2026-12-13T19:16:41 r0094-dc9973 ok avx512_nt 4096 shm_open 4k 27.33 GB/s 
+2026-12-13T19:16:43 r0095-3208be ok avx512_nt 8192 shm_open 4k 27.26 GB/s 
+2026-12-13T19:16:46 r0096-c84499 ok avx512_nt 16384 shm_open 4k 27.35 GB/s 
+2026-12-13T19:16:49 r0097-e22c37 ok avx512_nt 32768 shm_open 4k 27.31 GB/s 
+2026-12-13T19:16:51 r0098-99bd40 ok avx512_nt 65536 shm_open 4k 27.34 GB/s 
+2026-12-13T19:16:55 r0099-822493 ok rep_stosb 64 shm_open 4k 10.18 GB/s 
+2026-12-13T19:17:00 r0100-614eb5 ok rep_stosb 128 shm_open 4k 7.68 GB/s 
+2026-12-13T19:17:03 r0101-d9ea78 ok rep_stosb 256 shm_open 4k 23.75 GB/s 
+2026-12-13T19:17:05 r0102-8c902a ok rep_stosb 512 shm_open 4k 23.61 GB/s 
+2026-12-13T19:17:08 r0103-9928a0 ok rep_stosb 1024 shm_open 4k 23.68 GB/s 
+2026-12-13T19:17:11 r0104-ebf725 ok rep_stosb 2048 shm_open 4k 23.97 GB/s 
+2026-12-13T19:17:13 r0105-3a76ea ok rep_stosb 4096 shm_open 4k 24.13 GB/s 
+2026-12-13T19:17:16 r0106-14cbbb ok rep_stosb 8192 shm_open 4k 24.10 GB/s 
+2026-12-13T19:17:18 r0107-cc5b27 ok rep_stosb 16384 shm_open 4k 24.23 GB/s 
+2026-12-13T19:17:21 r0108-8fa5e7 ok rep_stosb 32768 shm_open 4k 24.06 GB/s 
+2026-12-13T19:17:24 r0109-0b6341 ok rep_stosb 65536 shm_open 4k 24.11 GB/s 
+2026-12-13T19:19:08 r0110-21e3d9 ok pwrite 64 shm_open 4k 0.22 GB/s 
+2026-12-13T19:20:02 r0111-2c6467 ok pwrite 128 shm_open 4k 0.43 GB/s 
+2026-12-13T19:20:30 r0112-cdae76 ok pwrite 256 shm_open 4k 0.86 GB/s 
+2026-12-13T19:20:45 r0113-fa7d8e ok pwrite 512 shm_open 4k 1.68 GB/s 
+2026-12-13T19:20:54 r0114-0be65c ok pwrite 1024 shm_open 4k 3.19 GB/s 
+2026-12-13T19:21:00 r0115-adb9cc ok pwrite 2048 shm_open 4k 5.28 GB/s 
+2026-12-13T19:21:05 r0116-0ac876 ok pwrite 4096 shm_open 4k 7.25 GB/s 
+2026-12-13T19:21:09 r0117-ed25b4 ok pwrite 8192 shm_open 4k 8.46 GB/s 
+2026-12-13T19:21:14 r0118-7640ed ok pwrite 16384 shm_open 4k 8.94 GB/s 
+2026-12-13T19:21:18 r0119-b402bb ok pwrite 32768 shm_open 4k 9.52 GB/s 
+2026-12-13T19:21:22 r0120-392419 ok pwrite 65536 shm_open 4k 9.77 GB/s 
+2026-12-13T19:21:27 r0121-72c32e ok memcpy 64 shm_open 4k 6.43 GB/s 
+2026-12-13T19:21:30 r0122-e2793f ok memcpy 128 shm_open 4k 13.09 GB/s 
+2026-12-13T19:21:33 r0123-b730c1 ok memcpy 256 shm_open 4k 21.39 GB/s 
+2026-12-13T19:21:36 r0124-c180e6 ok memcpy 512 shm_open 4k 23.26 GB/s 
+2026-12-13T19:21:39 r0125-6f49c1 ok memcpy 1024 shm_open 4k 12.63 GB/s 
+2026-12-13T19:21:44 r0126-889c39 ok memcpy 2048 shm_open 4k 9.42 GB/s 
+2026-12-13T19:21:47 r0127-d1bab9 ok memcpy 4096 shm_open 4k 11.09 GB/s 
+2026-12-13T19:21:51 r0128-8af27d ok memcpy 8192 shm_open 4k 12.14 GB/s 
+2026-12-13T19:21:54 r0129-e0f477 ok memcpy 16384 shm_open 4k 12.25 GB/s 
+2026-12-13T19:21:58 r0130-c6fe55 ok memcpy 32768 shm_open 4k 13.34 GB/s 
+2026-12-13T19:22:01 r0131-df015d ok memcpy 65536 shm_open 4k 14.46 GB/s 
+2026-12-13T19:22:05 r0132-29e30f ok avx2_copy 64 shm_open 4k 9.42 GB/s 
+2026-12-13T19:22:09 r0133-47b02f ok avx2_copy 128 shm_open 4k 12.94 GB/s 
+2026-12-13T19:22:11 r0134-567178 ok avx2_copy 256 shm_open 4k 23.10 GB/s 
+2026-12-13T19:22:14 r0135-d56689 ok avx2_copy 512 shm_open 4k 23.27 GB/s 
+2026-12-13T19:22:17 r0136-ef7169 ok avx2_copy 1024 shm_open 4k 20.23 GB/s 
+2026-12-13T19:22:20 r0137-f1ee44 ok avx2_copy 2048 shm_open 4k 16.20 GB/s 
+2026-12-13T19:22:23 r0138-5c4d4b ok avx2_copy 4096 shm_open 4k 17.45 GB/s 
+2026-12-13T19:22:26 r0139-ebfda9 ok avx2_copy 8192 shm_open 4k 18.83 GB/s 
+2026-12-13T19:22:29 r0140-ff3f2b ok avx2_copy 16384 shm_open 4k 16.73 GB/s 
+2026-12-13T19:22:32 r0141-217852 ok avx2_copy 32768 shm_open 4k 15.10 GB/s 
+2026-12-13T19:22:35 r0142-51b830 ok avx2_copy 65536 shm_open 4k 15.38 GB/s 
+2026-12-13T19:22:40 r0143-786d93 ok avx512_copy 64 shm_open 4k 6.73 GB/s 
+2026-12-13T19:22:44 r0144-d84ec7 ok avx512_copy 128 shm_open 4k 12.40 GB/s 
+2026-12-13T19:22:46 r0145-b468dc ok avx512_copy 256 shm_open 4k 20.28 GB/s 
+2026-12-13T19:22:49 r0146-14c6fd ok avx512_copy 512 shm_open 4k 23.46 GB/s 
+2026-12-13T19:22:52 r0147-2c48e6 ok avx512_copy 1024 shm_open 4k 20.55 GB/s 
+2026-12-13T19:22:55 r0148-0d3060 ok avx512_copy 2048 shm_open 4k 13.43 GB/s 
+2026-12-13T19:22:58 r0149-9064f6 ok avx512_copy 4096 shm_open 4k 19.19 GB/s 
+2026-12-13T19:23:01 r0150-c8c022 ok avx512_copy 8192 shm_open 4k 19.37 GB/s 
+2026-12-13T19:23:04 r0151-6d7719 ok avx512_copy 16384 shm_open 4k 17.45 GB/s 
+2026-12-13T19:23:07 r0152-b438df ok avx512_copy 32768 shm_open 4k 15.55 GB/s 
+2026-12-13T19:23:10 r0153-7c36b4 ok avx512_copy 65536 shm_open 4k 15.17 GB/s 
+2026-12-13T19:23:15 r0154-c35239 ok avx512_nt_copy 64 shm_open 4k 7.10 GB/s 
+2026-12-13T19:23:19 r0155-b9eebc ok avx512_nt_copy 128 shm_open 4k 13.62 GB/s 
+2026-12-13T19:23:21 r0156-a09dca ok avx512_nt_copy 256 shm_open 4k 23.04 GB/s 
+2026-12-13T19:23:24 r0157-df8237 ok avx512_nt_copy 512 shm_open 4k 27.19 GB/s 
+2026-12-13T19:23:26 r0158-664666 ok avx512_nt_copy 1024 shm_open 4k 27.27 GB/s 
+2026-12-13T19:23:29 r0159-ddc7aa ok avx512_nt_copy 2048 shm_open 4k 27.29 GB/s 
+2026-12-13T19:23:32 r0160-52b485 ok avx512_nt_copy 4096 shm_open 4k 27.26 GB/s 
+2026-12-13T19:23:34 r0161-3ae422 ok avx512_nt_copy 8192 shm_open 4k 27.23 GB/s 
+2026-12-13T19:23:37 r0162-e9c2af ok avx512_nt_copy 16384 shm_open 4k 27.13 GB/s 
+2026-12-13T19:23:39 r0163-892363 ok avx512_nt_copy 32768 shm_open 4k 27.04 GB/s 
+2026-12-13T19:23:42 r0164-f93a5a ok avx512_nt_copy 65536 shm_open 4k 26.91 GB/s 
+2026-12-13T19:23:47 r0165-90b07d ok rep_movsb 64 shm_open 4k 5.98 GB/s 
+2026-12-13T19:23:51 r0166-d5b0f4 ok rep_movsb 128 shm_open 4k 10.74 GB/s 
+2026-12-13T19:23:54 r0167-cee5a4 ok rep_movsb 256 shm_open 4k 21.94 GB/s 
+2026-12-13T19:23:57 r0168-02a3a5 ok rep_movsb 512 shm_open 4k 23.69 GB/s 
+2026-12-13T19:23:59 r0169-e705b9 ok rep_movsb 1024 shm_open 4k 20.46 GB/s 
+2026-12-13T19:24:02 r0170-70ad93 ok rep_movsb 2048 shm_open 4k 20.24 GB/s 
+2026-12-13T19:24:05 r0171-946e7e ok rep_movsb 4096 shm_open 4k 22.69 GB/s 
+2026-12-13T19:24:07 r0172-9c427e ok rep_movsb 8192 shm_open 4k 21.33 GB/s 
+2026-12-13T19:24:10 r0173-6496bd ok rep_movsb 16384 shm_open 4k 19.04 GB/s 
+2026-12-13T19:24:13 r0174-e196a7 ok rep_movsb 32768 shm_open 4k 15.36 GB/s 
+2026-12-13T19:24:16 r0175-0adf02 ok rep_movsb 65536 shm_open 4k 15.40 GB/s 
+2026-12-13T19:26:01 r0176-4730a2 ok pwrite 64 shm_open 4k 0.22 GB/s 
+2026-12-13T19:26:55 r0177-8a6768 ok pwrite 128 shm_open 4k 0.43 GB/s 
+2026-12-13T19:27:22 r0178-c5b004 ok pwrite 256 shm_open 4k 0.86 GB/s 
+2026-12-13T19:27:37 r0179-beb437 ok pwrite 512 shm_open 4k 1.69 GB/s 
+2026-12-13T19:27:46 r0180-1e7da4 ok pwrite 1024 shm_open 4k 3.26 GB/s 
+2026-12-13T19:27:51 r0181-4fd203 ok pwrite 2048 shm_open 4k 5.74 GB/s 
+2026-12-13T19:27:56 r0182-44b88e ok pwrite 4096 shm_open 4k 8.11 GB/s 
+2026-12-13T19:28:00 r0183-293d63 ok pwrite 8192 shm_open 4k 9.44 GB/s 
+2026-12-13T19:28:04 r0184-1d1459 ok pwrite 16384 shm_open 4k 9.83 GB/s 
+2026-12-13T19:28:08 r0185-90747e ok pwrite 32768 shm_open 4k 10.33 GB/s 
+2026-12-13T19:28:12 r0186-ae3ba2 ok pwrite 65536 shm_open 4k 10.58 GB/s 
+2026-12-13T19:28:47 r0187-7ba25e ok avx512_nt 64 shm_open 4k 0.66 GB/s 
+2026-12-13T19:29:06 r0188-b7c223 ok avx512_nt 128 shm_open 4k 1.31 GB/s 
+2026-12-13T19:29:17 r0189-b8cebe ok avx512_nt 256 shm_open 4k 2.54 GB/s 
+2026-12-13T19:29:23 r0190-0dfdab ok avx512_nt 512 shm_open 4k 4.78 GB/s 
+2026-12-13T19:29:28 r0191-8e623b ok avx512_nt 1024 shm_open 4k 8.40 GB/s 
+2026-12-13T19:29:31 r0192-f22afb ok avx512_nt 2048 shm_open 4k 12.84 GB/s 
+2026-12-13T19:29:34 r0193-93ded4 ok avx512_nt 4096 shm_open 4k 17.86 GB/s 
+2026-12-13T19:29:37 r0194-140f4c ok avx512_nt 8192 shm_open 4k 21.77 GB/s 
+2026-12-13T19:29:40 r0195-54a5a3 ok avx512_nt 16384 shm_open 4k 24.25 GB/s 
+2026-12-13T19:29:42 r0196-4b4fa3 ok avx512_nt 32768 shm_open 4k 25.81 GB/s 
+2026-12-13T19:29:45 r0197-15bad7 ok avx512_nt 65536 shm_open 4k 26.65 GB/s 
+2026-12-13T19:29:48 r0198-1b0aed ok avx512_nt 64 shm_open 4k 27.43 GB/s 
+2026-12-13T19:29:50 r0199-1e9f87 ok avx512_nt 128 shm_open 4k 27.46 GB/s 
+2026-12-13T19:29:53 r0200-e9c262 ok avx512_nt 256 shm_open 4k 27.48 GB/s 
+2026-12-13T19:29:55 r0201-65d28a ok avx512_nt 512 shm_open 4k 27.47 GB/s 
+2026-12-13T19:29:58 r0202-d8d6b5 ok avx512_nt 1024 shm_open 4k 27.48 GB/s 
+2026-12-13T19:30:01 r0203-573c48 ok avx512_nt 2048 shm_open 4k 27.50 GB/s 
+2026-12-13T19:30:03 r0204-d3d1fb ok avx512_nt 4096 shm_open 4k 27.48 GB/s 
+2026-12-13T19:30:06 r0205-1246c4 ok avx512_nt 8192 shm_open 4k 27.42 GB/s 
+2026-12-13T19:30:08 r0206-fea28e ok avx512_nt 16384 shm_open 4k 27.48 GB/s 
+2026-12-13T19:30:11 r0207-c0d5e7 ok avx512_nt 32768 shm_open 4k 27.46 GB/s 
+2026-12-13T19:30:14 r0208-ac437e ok avx512_nt 65536 shm_open 4k 27.51 GB/s 
+2026-12-13T19:30:49 r0209-aa6977 ok avx512_nt_copy 64 shm_open 4k 0.66 GB/s 
+2026-12-13T19:31:09 r0210-3fb174 ok avx512_nt_copy 128 shm_open 4k 1.30 GB/s 
+2026-12-13T19:31:19 r0211-c61eab ok avx512_nt_copy 256 shm_open 4k 2.49 GB/s 
+2026-12-13T19:31:26 r0212-2b65dd ok avx512_nt_copy 512 shm_open 4k 4.61 GB/s 
+2026-12-13T19:31:30 r0213-6432cf ok avx512_nt_copy 1024 shm_open 4k 7.95 GB/s 
+2026-12-13T19:31:34 r0214-8bfc00 ok avx512_nt_copy 2048 shm_open 4k 11.93 GB/s 
+2026-12-13T19:31:37 r0215-309716 ok avx512_nt_copy 4096 shm_open 4k 16.12 GB/s 
+2026-12-13T19:31:40 r0216-788929 ok avx512_nt_copy 8192 shm_open 4k 19.31 GB/s 
+2026-12-13T19:31:43 r0217-ad4a12 ok avx512_nt_copy 16384 shm_open 4k 21.28 GB/s 
+2026-12-13T19:31:46 r0218-36cf53 ok avx512_nt_copy 32768 shm_open 4k 22.17 GB/s 
+2026-12-13T19:31:49 r0219-98ff76 ok avx512_nt_copy 65536 shm_open 4k 22.66 GB/s 
+2026-12-13T19:31:54 r0220-a2550c ok avx512_nt_copy 64 shm_open 4k 7.09 GB/s 
+2026-12-13T19:31:57 r0221-abea9d ok avx512_nt_copy 128 shm_open 4k 13.65 GB/s 
+2026-12-13T19:32:00 r0222-78895e ok avx512_nt_copy 256 shm_open 4k 23.10 GB/s 
+2026-12-13T19:32:03 r0223-040684 ok avx512_nt_copy 512 shm_open 4k 27.45 GB/s 
+2026-12-13T19:32:05 r0224-7021dd ok avx512_nt_copy 1024 shm_open 4k 27.47 GB/s 
+2026-12-13T19:32:08 r0225-461e2b ok avx512_nt_copy 2048 shm_open 4k 27.55 GB/s 
+2026-12-13T19:32:11 r0226-c06195 ok avx512_nt_copy 4096 shm_open 4k 27.57 GB/s 
+2026-12-13T19:32:13 r0227-5fe047 ok avx512_nt_copy 8192 shm_open 4k 27.54 GB/s 
+2026-12-13T19:32:16 r0228-7af3d9 ok avx512_nt_copy 16384 shm_open 4k 27.50 GB/s 
+2026-12-13T19:32:18 r0229-955c15 ok avx512_nt_copy 32768 shm_open 4k 27.48 GB/s 
+2026-12-13T19:32:21 r0230-41d09a ok avx512_nt_copy 65536 shm_open 4k 27.26 GB/s 
+2026-12-13T19:32:25 r0231-ebef6f ok memset 64 shm_open 4k 12.74 GB/s 
+2026-12-13T19:32:27 r0232-beffef ok memset 4096 shm_open 4k 23.98 GB/s 
+2026-12-13T19:32:30 r0233-1c25e8 ok memset 65536 shm_open 4k 23.95 GB/s 
+2026-12-13T19:32:33 r0234-7db91a ok memset 64 shm_open thp 12.10 GB/s 
+2026-12-13T19:32:34 r0235-10cc05 ok memset 4096 shm_open thp 22.37 GB/s 
+2026-12-13T19:32:35 r0236-21b1e4 ok memset 65536 shm_open thp 22.77 GB/s 
+2026-12-13T19:32:38 r0237-ceafb8 ok memset 64 shm_open thp 12.12 GB/s 
+2026-12-13T19:32:39 r0238-17e082 ok memset 4096 shm_open thp 22.61 GB/s 
+2026-12-13T19:32:40 r0239-fbc377 ok memset 65536 shm_open thp 22.81 GB/s 
+2026-12-13T19:32:40 r0240-7f65fd skipped memset 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0241-a4c0e8 skipped memset 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0242-876a45 skipped memset 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0243-af8833 skipped memset 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0244-3d0631 skipped memset 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0245-a465f4 skipped memset 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0246-1990bc skipped memset 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0247-2411ac skipped memset 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0248-baef3d skipped memset 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0249-39ef12 skipped memset 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0250-3a19e8 skipped memset 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:40 r0251-4beb69 skipped memset 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:32:44 r0252-f893e1 ok memset 64 memfd 4k 12.24 GB/s 
+2026-12-13T19:32:46 r0253-e9e818 ok memset 4096 memfd 4k 23.95 GB/s 
+2026-12-13T19:32:49 r0254-3efb82 ok memset 65536 memfd 4k 23.92 GB/s 
+2026-12-13T19:32:52 r0255-c206fc ok memset 64 memfd 4k 12.25 GB/s 
+2026-12-13T19:32:55 r0256-ce6d6f ok memset 4096 memfd 4k 23.92 GB/s 
+2026-12-13T19:32:57 r0257-528775 ok memset 65536 memfd 4k 23.71 GB/s 
+2026-12-13T19:33:00 r0258-392dcd ok memset 64 memfd thp 12.13 GB/s 
+2026-12-13T19:33:01 r0259-38f3a4 ok memset 4096 memfd thp 22.70 GB/s 
+2026-12-13T19:33:02 r0260-c79eeb ok memset 65536 memfd thp 22.81 GB/s 
+2026-12-13T19:33:04 r0261-9ea39f ok memset 64 memfd thp 12.10 GB/s 
+2026-12-13T19:33:06 r0262-205f2d ok memset 4096 memfd thp 22.78 GB/s 
+2026-12-13T19:33:07 r0263-4762bb ok memset 65536 memfd thp 22.89 GB/s 
+2026-12-13T19:33:09 r0264-37c295 ok memset 64 memfd 2m 12.12 GB/s 
+2026-12-13T19:33:10 r0265-6f23af ok memset 4096 memfd 2m 22.67 GB/s 
+2026-12-13T19:33:11 r0266-111caf ok memset 65536 memfd 2m 22.85 GB/s 
+2026-12-13T19:33:14 r0267-e954b4 ok memset 64 memfd 2m 12.11 GB/s 
+2026-12-13T19:33:15 r0268-61a295 ok memset 4096 memfd 2m 22.72 GB/s 
+2026-12-13T19:33:16 r0269-7cd0da ok memset 65536 memfd 2m 22.83 GB/s 
+2026-12-13T19:33:16 r0270-9ee3a2 skipped memset 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:16 r0271-0b6610 skipped memset 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:16 r0272-cd28e4 skipped memset 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:16 r0273-f2701f skipped memset 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:16 r0274-f1a5c1 skipped memset 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:16 r0275-6e293b skipped memset 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:33:20 r0276-388cb6 ok memset 64 sysv 4k 12.12 GB/s 
+2026-12-13T19:33:22 r0277-086cc8 ok memset 4096 sysv 4k 23.73 GB/s 
+2026-12-13T19:33:25 r0278-e9ff5b ok memset 65536 sysv 4k 23.78 GB/s 
+2026-12-13T19:33:28 r0279-554a96 ok memset 64 sysv 4k 12.14 GB/s 
+2026-12-13T19:33:31 r0280-88291c ok memset 4096 sysv 4k 23.60 GB/s 
+2026-12-13T19:33:33 r0281-e99591 ok memset 65536 sysv 4k 23.60 GB/s 
+2026-12-13T19:33:33 r0282-cc7732 skipped memset 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:33 r0283-edf929 skipped memset 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:33 r0284-dd48b7 skipped memset 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:33 r0285-1ce1a8 skipped memset 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:33 r0286-fe979b skipped memset 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:33 r0287-ecda15 skipped memset 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:33:36 r0288-3b5df8 ok memset 64 sysv 2m 11.65 GB/s 
+2026-12-13T19:33:37 r0289-7338c9 ok memset 4096 sysv 2m 22.54 GB/s 
+2026-12-13T19:33:38 r0290-91144d ok memset 65536 sysv 2m 22.84 GB/s 
+2026-12-13T19:33:40 r0291-7390d3 ok memset 64 sysv 2m 12.13 GB/s 
+2026-12-13T19:33:41 r0292-c602e0 ok memset 4096 sysv 2m 22.73 GB/s 
+2026-12-13T19:33:43 r0293-5499f5 ok memset 65536 sysv 2m 22.86 GB/s 
+2026-12-13T19:33:43 r0294-6205d5 skipped memset 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:43 r0295-5875c4 skipped memset 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:43 r0296-cbbfd7 skipped memset 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:43 r0297-845192 skipped memset 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:43 r0298-939c69 skipped memset 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:43 r0299-7c4ddf skipped memset 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:33:46 r0300-9b0566 ok memset 64 anon_shared 4k 12.12 GB/s 
+2026-12-13T19:33:49 r0301-e66480 ok memset 4096 anon_shared 4k 23.77 GB/s 
+2026-12-13T19:33:51 r0302-f8a50e ok memset 65536 anon_shared 4k 23.62 GB/s 
+2026-12-13T19:33:54 r0303-31317a ok memset 64 anon_shared 4k 12.15 GB/s 
+2026-12-13T19:33:57 r0304-907d89 ok memset 4096 anon_shared 4k 23.45 GB/s 
+2026-12-13T19:33:59 r0305-6cb887 ok memset 65536 anon_shared 4k 23.61 GB/s 
+2026-12-13T19:34:02 r0306-462dd7 ok memset 64 anon_shared thp 12.21 GB/s 
+2026-12-13T19:34:04 r0307-ebfebc ok memset 4096 anon_shared thp 22.86 GB/s 
+2026-12-13T19:34:05 r0308-c4fff6 ok memset 65536 anon_shared thp 23.01 GB/s 
+2026-12-13T19:34:08 r0309-b565b7 ok memset 64 anon_shared thp 12.18 GB/s 
+2026-12-13T19:34:09 r0310-78d22d ok memset 4096 anon_shared thp 22.76 GB/s 
+2026-12-13T19:34:11 r0311-ba2376 ok memset 65536 anon_shared thp 22.99 GB/s 
+2026-12-13T19:34:11 r0312-2e55bd skipped memset 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0313-d5b7ac skipped memset 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0314-a349b1 skipped memset 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0315-964b0e skipped memset 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0316-1f8afc skipped memset 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0317-14991e skipped memset 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0318-6103ab skipped memset 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0319-cc6889 skipped memset 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0320-e593e9 skipped memset 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0321-c7fb42 skipped memset 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0322-118d87 skipped memset 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0323-d076c1 skipped memset 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:34:11 r0324-93ba87 skipped memset 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0325-412457 skipped memset 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0326-e28505 skipped memset 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0327-460620 skipped memset 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0328-d1e65a skipped memset 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0329-7e82f0 skipped memset 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0330-c43d58 skipped memset 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0331-e765c0 skipped memset 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0332-d35a4d skipped memset 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0333-a66ffe skipped memset 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0334-ca9694 skipped memset 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:11 r0335-49c18f skipped memset 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:34:13 r0336-88e65c ok memset 64 hugetlbfs 2m 11.63 GB/s 
+2026-12-13T19:34:14 r0337-2ba8ba ok memset 4096 hugetlbfs 2m 22.65 GB/s 
+2026-12-13T19:34:15 r0338-50407b ok memset 65536 hugetlbfs 2m 22.86 GB/s 
+2026-12-13T19:34:18 r0339-fcbaad ok memset 64 hugetlbfs 2m 12.11 GB/s 
+2026-12-13T19:34:19 r0340-4f5d98 ok memset 4096 hugetlbfs 2m 22.63 GB/s 
+2026-12-13T19:34:20 r0341-066ea8 ok memset 65536 hugetlbfs 2m 22.89 GB/s 
+2026-12-13T19:34:20 r0342-70e145 skipped memset 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:20 r0343-86ee19 skipped memset 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:20 r0344-823251 skipped memset 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:20 r0345-5ba145 skipped memset 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:20 r0346-81e810 skipped memset 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:20 r0347-7a20a9 skipped memset 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:34:23 r0348-0a5a63 ok avx512 64 shm_open 4k 23.53 GB/s 
+2026-12-13T19:34:25 r0349-5cde85 ok avx512 4096 shm_open 4k 23.78 GB/s 
+2026-12-13T19:34:28 r0350-db189b ok avx512 65536 shm_open 4k 23.84 GB/s 
+2026-12-13T19:34:29 r0351-487443 ok avx512 64 shm_open thp 22.92 GB/s 
+2026-12-13T19:34:31 r0352-c8630c ok avx512 4096 shm_open thp 22.78 GB/s 
+2026-12-13T19:34:32 r0353-bc73c5 ok avx512 65536 shm_open thp 23.07 GB/s 
+2026-12-13T19:34:34 r0354-4ffba0 ok avx512 64 shm_open thp 22.91 GB/s 
+2026-12-13T19:34:36 r0355-8ff042 ok avx512 4096 shm_open thp 22.70 GB/s 
+2026-12-13T19:34:37 r0356-315ee9 ok avx512 65536 shm_open thp 22.64 GB/s 
+2026-12-13T19:34:37 r0357-7c8b6a skipped avx512 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0358-544bfe skipped avx512 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0359-8671e3 skipped avx512 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0360-6d1ef4 skipped avx512 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0361-3806dc skipped avx512 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0362-f50ed8 skipped avx512 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0363-fb0c4b skipped avx512 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0364-9d37f6 skipped avx512 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0365-63c6f0 skipped avx512 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0366-a0743d skipped avx512 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0367-032e19 skipped avx512 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:37 r0368-443368 skipped avx512 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:34:40 r0369-3ede10 ok avx512 64 memfd 4k 23.53 GB/s 
+2026-12-13T19:34:43 r0370-201e3f ok avx512 4096 memfd 4k 23.58 GB/s 
+2026-12-13T19:34:45 r0371-3bcfa5 ok avx512 65536 memfd 4k 23.81 GB/s 
+2026-12-13T19:34:47 r0372-cd6c69 ok avx512 64 memfd 4k 23.64 GB/s 
+2026-12-13T19:34:50 r0373-d01f50 ok avx512 4096 memfd 4k 23.86 GB/s 
+2026-12-13T19:34:52 r0374-097fd9 ok avx512 65536 memfd 4k 23.96 GB/s 
+2026-12-13T19:34:54 r0375-5a72c2 ok avx512 64 memfd thp 23.06 GB/s 
+2026-12-13T19:34:56 r0376-fc08bb ok avx512 4096 memfd thp 22.81 GB/s 
+2026-12-13T19:34:57 r0377-c97635 ok avx512 65536 memfd thp 23.04 GB/s 
+2026-12-13T19:34:59 r0378-7c667d ok avx512 64 memfd thp 23.04 GB/s 
+2026-12-13T19:35:01 r0379-ad4d23 ok avx512 4096 memfd thp 22.69 GB/s 
+2026-12-13T19:35:03 r0380-b475a1 ok avx512 65536 memfd thp 22.97 GB/s 
+2026-12-13T19:35:04 r0381-d6c3a4 ok avx512 64 memfd 2m 22.77 GB/s 
+2026-12-13T19:35:05 r0382-ea6815 ok avx512 4096 memfd 2m 22.63 GB/s 
+2026-12-13T19:35:06 r0383-b503d2 ok avx512 65536 memfd 2m 22.84 GB/s 
+2026-12-13T19:35:08 r0384-b02741 ok avx512 64 memfd 2m 22.90 GB/s 
+2026-12-13T19:35:09 r0385-ce8efc ok avx512 4096 memfd 2m 22.57 GB/s 
+2026-12-13T19:35:10 r0386-919c5a ok avx512 65536 memfd 2m 22.57 GB/s 
+2026-12-13T19:35:10 r0387-4c91ed skipped avx512 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:10 r0388-889e00 skipped avx512 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:10 r0389-a232ba skipped avx512 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:10 r0390-e50b05 skipped avx512 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:10 r0391-226d9a skipped avx512 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:10 r0392-a361e6 skipped avx512 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:35:13 r0393-d84316 ok avx512 64 sysv 4k 23.65 GB/s 
+2026-12-13T19:35:15 r0394-751f19 ok avx512 4096 sysv 4k 23.81 GB/s 
+2026-12-13T19:35:18 r0395-98d972 ok avx512 65536 sysv 4k 23.95 GB/s 
+2026-12-13T19:35:20 r0396-88f3ec ok avx512 64 sysv 4k 23.58 GB/s 
+2026-12-13T19:35:23 r0397-349fe3 ok avx512 4096 sysv 4k 23.71 GB/s 
+2026-12-13T19:35:25 r0398-5d55b3 ok avx512 65536 sysv 4k 23.88 GB/s 
+2026-12-13T19:35:25 r0399-69facf skipped avx512 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:25 r0400-a8f596 skipped avx512 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:25 r0401-04be7d skipped avx512 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:25 r0402-76486d skipped avx512 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:25 r0403-7f970c skipped avx512 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:25 r0404-a9318d skipped avx512 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:35:27 r0405-b9afc6 ok avx512 64 sysv 2m 22.75 GB/s 
+2026-12-13T19:35:28 r0406-dca576 ok avx512 4096 sysv 2m 22.54 GB/s 
+2026-12-13T19:35:29 r0407-2ba7c3 ok avx512 65536 sysv 2m 22.89 GB/s 
+2026-12-13T19:35:30 r0408-2cf478 ok avx512 64 sysv 2m 22.81 GB/s 
+2026-12-13T19:35:32 r0409-c35d1b ok avx512 4096 sysv 2m 22.61 GB/s 
+2026-12-13T19:35:33 r0410-61174d ok avx512 65536 sysv 2m 22.70 GB/s 
+2026-12-13T19:35:33 r0411-0771c2 skipped avx512 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:33 r0412-314ccc skipped avx512 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:33 r0413-760e59 skipped avx512 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:33 r0414-e9efd0 skipped avx512 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:33 r0415-ae3843 skipped avx512 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:33 r0416-0e24ea skipped avx512 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:35:35 r0417-c698de ok avx512 64 anon_shared 4k 23.59 GB/s 
+2026-12-13T19:35:38 r0418-17886e ok avx512 4096 anon_shared 4k 23.72 GB/s 
+2026-12-13T19:35:40 r0419-04e4c3 ok avx512 65536 anon_shared 4k 23.97 GB/s 
+2026-12-13T19:35:43 r0420-1d3884 ok avx512 64 anon_shared 4k 23.61 GB/s 
+2026-12-13T19:35:45 r0421-b6f1ad ok avx512 4096 anon_shared 4k 23.82 GB/s 
+2026-12-13T19:35:48 r0422-df8700 ok avx512 65536 anon_shared 4k 23.96 GB/s 
+2026-12-13T19:35:49 r0423-51306d ok avx512 64 anon_shared thp 23.05 GB/s 
+2026-12-13T19:35:51 r0424-bc0a49 ok avx512 4096 anon_shared thp 22.67 GB/s 
+2026-12-13T19:35:53 r0425-eea471 ok avx512 65536 anon_shared thp 23.06 GB/s 
+2026-12-13T19:35:55 r0426-6daeea ok avx512 64 anon_shared thp 23.03 GB/s 
+2026-12-13T19:35:57 r0427-f6182f ok avx512 4096 anon_shared thp 22.85 GB/s 
+2026-12-13T19:35:58 r0428-c7ab89 ok avx512 65536 anon_shared thp 22.98 GB/s 
+2026-12-13T19:35:58 r0429-fec3c1 skipped avx512 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0430-628e1d skipped avx512 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0431-1c9b5c skipped avx512 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0432-7c2642 skipped avx512 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0433-e5bb23 skipped avx512 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0434-7b1545 skipped avx512 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0435-460c5c skipped avx512 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0436-f3f5e3 skipped avx512 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0437-67cb00 skipped avx512 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0438-803143 skipped avx512 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0439-be7548 skipped avx512 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0440-6b5b04 skipped avx512 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:35:58 r0441-11d486 skipped avx512 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0442-225a05 skipped avx512 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0443-c21731 skipped avx512 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0444-5ba3c5 skipped avx512 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0445-42a352 skipped avx512 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0446-e9aff9 skipped avx512 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0447-8f879e skipped avx512 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0448-d063cb skipped avx512 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0449-135d2a skipped avx512 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0450-d1e3b7 skipped avx512 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0451-09790c skipped avx512 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:35:58 r0452-e894c7 skipped avx512 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:36:00 r0453-b657a2 ok avx512 64 hugetlbfs 2m 22.86 GB/s 
+2026-12-13T19:36:01 r0454-8fc54d ok avx512 4096 hugetlbfs 2m 22.59 GB/s 
+2026-12-13T19:36:02 r0455-dbe690 ok avx512 65536 hugetlbfs 2m 22.89 GB/s 
+2026-12-13T19:36:03 r0456-6bfa34 ok avx512 64 hugetlbfs 2m 22.73 GB/s 
+2026-12-13T19:36:05 r0457-582345 ok avx512 4096 hugetlbfs 2m 22.61 GB/s 
+2026-12-13T19:36:06 r0458-311f11 ok avx512 65536 hugetlbfs 2m 22.88 GB/s 
+2026-12-13T19:36:06 r0459-81db5f skipped avx512 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:06 r0460-161610 skipped avx512 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:06 r0461-c52e3c skipped avx512 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:06 r0462-d3d212 skipped avx512 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:06 r0463-d6bc6e skipped avx512 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:06 r0464-f48c6e skipped avx512 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:08 r0465-17d700 ok avx512_nt 64 shm_open 4k 26.65 GB/s 
+2026-12-13T19:36:11 r0466-4107d4 ok avx512_nt 4096 shm_open 4k 26.65 GB/s 
+2026-12-13T19:36:14 r0467-edf4ee ok avx512_nt 65536 shm_open 4k 26.67 GB/s 
+2026-12-13T19:36:15 r0468-0aaa55 ok avx512_nt 64 shm_open thp 26.50 GB/s 
+2026-12-13T19:36:16 r0469-d5d89d ok avx512_nt 4096 shm_open thp 26.45 GB/s 
+2026-12-13T19:36:18 r0470-dc8263 ok avx512_nt 65536 shm_open thp 26.46 GB/s 
+2026-12-13T19:36:19 r0471-e9e749 ok avx512_nt 64 shm_open thp 26.46 GB/s 
+2026-12-13T19:36:20 r0472-96aaab ok avx512_nt 4096 shm_open thp 26.38 GB/s 
+2026-12-13T19:36:22 r0473-073e3d ok avx512_nt 65536 shm_open thp 26.46 GB/s 
+2026-12-13T19:36:22 r0474-1f654a skipped avx512_nt 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0475-166e83 skipped avx512_nt 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0476-d96f8c skipped avx512_nt 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0477-024eb3 skipped avx512_nt 64 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0478-45c64a skipped avx512_nt 4096 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0479-6433ac skipped avx512_nt 65536 shm_open 2m - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0480-acb048 skipped avx512_nt 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0481-780da0 skipped avx512_nt 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0482-c830f7 skipped avx512_nt 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0483-935245 skipped avx512_nt 64 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0484-6ba6c8 skipped avx512_nt 4096 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:22 r0485-7d977a skipped avx512_nt 65536 shm_open 1g - shm_open supports 4k / thp only
+2026-12-13T19:36:24 r0486-844cfd ok avx512_nt 64 memfd 4k 26.64 GB/s 
+2026-12-13T19:36:27 r0487-73f008 ok avx512_nt 4096 memfd 4k 26.68 GB/s 
+2026-12-13T19:36:29 r0488-b044f6 ok avx512_nt 65536 memfd 4k 26.71 GB/s 
+2026-12-13T19:36:32 r0489-510708 ok avx512_nt 64 memfd 4k 26.71 GB/s 
+2026-12-13T19:36:34 r0490-7eee71 ok avx512_nt 4096 memfd 4k 26.75 GB/s 
+2026-12-13T19:36:37 r0491-43f785 ok avx512_nt 65536 memfd 4k 26.77 GB/s 
+2026-12-13T19:36:38 r0492-da688c ok avx512_nt 64 memfd thp 26.40 GB/s 
+2026-12-13T19:36:39 r0493-924916 ok avx512_nt 4096 memfd thp 26.46 GB/s 
+2026-12-13T19:36:40 r0494-9441a1 ok avx512_nt 65536 memfd thp 26.46 GB/s 
+2026-12-13T19:36:42 r0495-463c06 ok avx512_nt 64 memfd thp 26.54 GB/s 
+2026-12-13T19:36:43 r0496-0da1e0 ok avx512_nt 4096 memfd thp 26.50 GB/s 
+2026-12-13T19:36:44 r0497-033493 ok avx512_nt 65536 memfd thp 26.48 GB/s 
+2026-12-13T19:36:45 r0498-c86eca ok avx512_nt 64 memfd 2m 26.36 GB/s 
+2026-12-13T19:36:46 r0499-95f29d ok avx512_nt 4096 memfd 2m 26.45 GB/s 
+2026-12-13T19:36:47 r0500-f9e018 ok avx512_nt 65536 memfd 2m 26.43 GB/s 
+2026-12-13T19:36:48 r0501-6914fb ok avx512_nt 64 memfd 2m 26.46 GB/s 
+2026-12-13T19:36:50 r0502-4746c0 ok avx512_nt 4096 memfd 2m 26.45 GB/s 
+2026-12-13T19:36:51 r0503-45452b ok avx512_nt 65536 memfd 2m 26.45 GB/s 
+2026-12-13T19:36:51 r0504-bcf03e skipped avx512_nt 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:51 r0505-dd1ecd skipped avx512_nt 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:51 r0506-74b724 skipped avx512_nt 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:51 r0507-73d390 skipped avx512_nt 64 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:51 r0508-d0dd4f skipped avx512_nt 4096 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:51 r0509-25fe8a skipped avx512_nt 65536 memfd 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:36:53 r0510-cc9fa5 ok avx512_nt 64 sysv 4k 26.61 GB/s 
+2026-12-13T19:36:56 r0511-9b7b01 ok avx512_nt 4096 sysv 4k 26.66 GB/s 
+2026-12-13T19:36:59 r0512-f9087a ok avx512_nt 65536 sysv 4k 26.66 GB/s 
+2026-12-13T19:37:01 r0513-eeec60 ok avx512_nt 64 sysv 4k 26.66 GB/s 
+2026-12-13T19:37:03 r0514-84b187 ok avx512_nt 4096 sysv 4k 26.68 GB/s 
+2026-12-13T19:37:06 r0515-c4bc04 ok avx512_nt 65536 sysv 4k 26.69 GB/s 
+2026-12-13T19:37:06 r0516-8126db skipped avx512_nt 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:06 r0517-ebf0d7 skipped avx512_nt 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:06 r0518-a1ae11 skipped avx512_nt 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:06 r0519-466453 skipped avx512_nt 64 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:06 r0520-de7c87 skipped avx512_nt 4096 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:06 r0521-20358e skipped avx512_nt 65536 sysv thp - sysv supports 2m / 4k only
+2026-12-13T19:37:07 r0522-e9b00f ok avx512_nt 64 sysv 2m 26.31 GB/s 
+2026-12-13T19:37:08 r0523-4a776d ok avx512_nt 4096 sysv 2m 26.44 GB/s 
+2026-12-13T19:37:09 r0524-759c97 ok avx512_nt 65536 sysv 2m 26.45 GB/s 
+2026-12-13T19:37:10 r0525-8ff347 ok avx512_nt 64 sysv 2m 26.61 GB/s 
+2026-12-13T19:37:11 r0526-668bee ok avx512_nt 4096 sysv 2m 26.49 GB/s 
+2026-12-13T19:37:12 r0527-084a35 ok avx512_nt 65536 sysv 2m 26.46 GB/s 
+2026-12-13T19:37:12 r0528-24b28c skipped avx512_nt 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:12 r0529-f78a7a skipped avx512_nt 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:12 r0530-ee381d skipped avx512_nt 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:12 r0531-9c10bf skipped avx512_nt 64 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:12 r0532-019cec skipped avx512_nt 4096 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:12 r0533-0873c1 skipped avx512_nt 65536 sysv 1g - sysv supports 2m / 4k only
+2026-12-13T19:37:15 r0534-74aa2d ok avx512_nt 64 anon_shared 4k 26.67 GB/s 
+2026-12-13T19:37:17 r0535-3cf49e ok avx512_nt 4096 anon_shared 4k 26.65 GB/s 
+2026-12-13T19:37:20 r0536-30dfbc ok avx512_nt 65536 anon_shared 4k 26.65 GB/s 
+2026-12-13T19:37:22 r0537-275db1 ok avx512_nt 64 anon_shared 4k 26.62 GB/s 
+2026-12-13T19:37:25 r0538-ce6977 ok avx512_nt 4096 anon_shared 4k 26.67 GB/s 
+2026-12-13T19:37:27 r0539-fe63d8 ok avx512_nt 65536 anon_shared 4k 26.64 GB/s 
+2026-12-13T19:37:28 r0540-a6f1c8 ok avx512_nt 64 anon_shared thp 26.59 GB/s 
+2026-12-13T19:37:30 r0541-562715 ok avx512_nt 4096 anon_shared thp 26.58 GB/s 
+2026-12-13T19:37:31 r0542-3bc6cd ok avx512_nt 65536 anon_shared thp 26.48 GB/s 
+2026-12-13T19:37:32 r0543-6c3a58 ok avx512_nt 64 anon_shared thp 26.48 GB/s 
+2026-12-13T19:37:33 r0544-b048e7 ok avx512_nt 4096 anon_shared thp 26.55 GB/s 
+2026-12-13T19:37:35 r0545-680ae3 ok avx512_nt 65536 anon_shared thp 26.47 GB/s 
+2026-12-13T19:37:35 r0546-b74bdf skipped avx512_nt 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0547-4d43bc skipped avx512_nt 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0548-b2885c skipped avx512_nt 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0549-6b6555 skipped avx512_nt 64 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0550-a7ff3a skipped avx512_nt 4096 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0551-50a951 skipped avx512_nt 65536 anon_shared 2m - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0552-173885 skipped avx512_nt 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0553-50e921 skipped avx512_nt 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0554-fced30 skipped avx512_nt 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0555-3c021a skipped avx512_nt 64 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0556-6cb27b skipped avx512_nt 4096 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0557-e5ce57 skipped avx512_nt 65536 anon_shared 1g - anon_shared supports 4k / thp only
+2026-12-13T19:37:35 r0558-136053 skipped avx512_nt 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0559-05abd9 skipped avx512_nt 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0560-6ba89a skipped avx512_nt 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0561-35e1ab skipped avx512_nt 64 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0562-c9a40f skipped avx512_nt 4096 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0563-782912 skipped avx512_nt 65536 hugetlbfs 4k - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0564-3d73d6 skipped avx512_nt 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0565-acbe4a skipped avx512_nt 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0566-942d2b skipped avx512_nt 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0567-de3205 skipped avx512_nt 64 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0568-a727de skipped avx512_nt 4096 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:35 r0569-7bd6d3 skipped avx512_nt 65536 hugetlbfs thp - hugetlbfs supports 1g / 2m only
+2026-12-13T19:37:36 r0570-ef6bd6 ok avx512_nt 64 hugetlbfs 2m 26.32 GB/s 
+2026-12-13T19:37:37 r0571-b1207d ok avx512_nt 4096 hugetlbfs 2m 26.52 GB/s 
+2026-12-13T19:37:38 r0572-75f2f8 ok avx512_nt 65536 hugetlbfs 2m 26.46 GB/s 
+2026-12-13T19:37:39 r0573-4fc8ba ok avx512_nt 64 hugetlbfs 2m 26.42 GB/s 
+2026-12-13T19:37:40 r0574-9926bf ok avx512_nt 4096 hugetlbfs 2m 26.47 GB/s 
+2026-12-13T19:37:41 r0575-710c49 ok avx512_nt 65536 hugetlbfs 2m 26.47 GB/s 
+2026-12-13T19:37:41 r0576-34758e skipped avx512_nt 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:41 r0577-8e2e38 skipped avx512_nt 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:41 r0578-49a817 skipped avx512_nt 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:41 r0579-87c8e0 skipped avx512_nt 64 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:41 r0580-120241 skipped avx512_nt 4096 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:41 r0581-a35f3b skipped avx512_nt 65536 hugetlbfs 1g - needs 1 free 1g huge pages, host has 0 (of 0 reserved)
+2026-12-13T19:37:42 r0582-aae437 ok memset 64 shm_open 4k 12.27 GB/s 
+2026-12-13T19:37:43 r0583-3ec0ff ok memset 65536 shm_open 4k 24.25 GB/s 
+2026-12-13T19:37:44 r0584-befe28 ok avx512_nt 64 shm_open 4k 26.62 GB/s 
+2026-12-13T19:37:44 r0585-ef3fdc ok avx512_nt 65536 shm_open 4k 26.58 GB/s 
+2026-12-13T19:37:45 r0586-eb4ae9 ok rep_stosb 64 shm_open 4k 9.94 GB/s 
+2026-12-13T19:37:46 r0587-da515f ok rep_stosb 65536 shm_open 4k 23.94 GB/s 
+2026-12-13T19:37:47 r0588-639dc5 ok memcpy 64 shm_open 4k 6.71 GB/s 
+2026-12-13T19:37:47 r0589-c955c4 ok memcpy 65536 shm_open 4k 15.82 GB/s 
+2026-12-13T19:37:58 r0590-066804 ok pwrite 64 shm_open 4k 0.01 GB/s 
+2026-12-13T19:38:00 r0591-6f363c ok pwrite 65536 shm_open 4k 4.34 GB/s 

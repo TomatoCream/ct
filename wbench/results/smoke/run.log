@@ -1,0 +1,9 @@
+2026-12-13T19:11:47 r0000-2952d0 ok memset 64 shm_open 4k 12.55 GB/s 
+2026-12-13T19:11:47 r0001-dd98e5 ok memset 4096 shm_open 4k 28.30 GB/s 
+2026-12-13T19:11:48 r0002-657f7f ok memset 65536 shm_open 4k 28.48 GB/s 
+2026-12-13T19:11:48 r0003-7ed880 ok avx512 64 shm_open 4k 27.73 GB/s 
+2026-12-13T19:11:48 r0004-9a0d93 ok avx512 4096 shm_open 4k 26.58 GB/s 
+2026-12-13T19:11:48 r0005-f5b3e3 ok avx512 65536 shm_open 4k 28.27 GB/s 
+2026-12-13T19:11:48 r0006-a6c003 ok avx512_nt 64 shm_open 4k 27.42 GB/s 
+2026-12-13T19:11:48 r0007-628050 ok avx512_nt 4096 shm_open 4k 27.52 GB/s 
+2026-12-13T19:11:48 r0008-5f0eed ok avx512_nt 65536 shm_open 4k 26.16 GB/s 

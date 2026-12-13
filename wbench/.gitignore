@@ -6,3 +6,4 @@ __pycache__/
 results/*/r*/perf/perf.data*
 results/*/r*/blocks.csv
 results/*/r*/perf/perf.data.old
+results/*/r*/blocks.csv.gz
