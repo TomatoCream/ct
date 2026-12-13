@@ -1,0 +1,41 @@
+{
+ "run_id": "r0271-d557b8",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "2m",
+  "region_size": 134217728,
+  "align": 64,
+  "create": "anon_shared",
+  "prefault": "none",
+  "pattern": "fill",
+  "fence": "per_block",
+  "warmup_passes": 2,
+  "passes": 20,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "test": "write",
+  "method": "avx512_nt",
+  "msg_size": 65536
+ },
+ "cpu": 1,
+ "host_hash": "d8bf81f12a13",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "write",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "zmm"
+ },
+ "glibc": null,
+ "note": "NT stores: lands in DRAM, not cache",
+ "status": "skipped",
+ "reason": "anon_shared supports 4k / thp only"
+}

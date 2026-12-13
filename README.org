@@ -123,23 +123,24 @@ Timed per 1 MiB block with =rdtsc=; counters read per block with =rdpmc=
 (no syscall); first touch reported apart from steady passes. Full design
 and every choice: =plans/001_write.org=, =DECISIONS.org=.
 
-** Results: DRAM-bound (=results/write-1g=, 1 GiB region, one core)
+** Results: DRAM-bound (=results/write-128m=, 128 MiB ring, one core)
 
 | Question                                 | Answer                                                              |
 |------------------------------------------+---------------------------------------------------------------------|
-| fastest method                           | NT stores (=avx2_nt=, =avx512_nt=): 26.5 GB/s at every size; cached stores 19–20 GB/s |
-| =sfence= per NT message (ring publish)    | ~97 ns per message: 0.66 GB/s at 64 B, 17.4 at 4 KiB, 25.5 at 64 KiB |
-| copy (stage buffer -> region)            | 11–19 GB/s; =memcpy= / =rep movsb= / =avx512_copy= ~13 GB/s at 64 KiB |
-| does =create= matter                     | no: 26.4–27.5 GB/s steady (avx512_nt) for every create x pages      |
-| prefault                                 | =none=, 4 KiB: 262,144 faults, 2.1 GB/s first pass; 2 MiB / THP: 13.5–15.7 GB/s |
-|                                          | =populate= (=MAP_POPULATE=), 4 KiB shared: first pass 15.9 GB/s, no faults |
-|                                          | =madvise= (=MADV_POPULATE_WRITE=, default): first pass ~ steady (26 vs 27 GB/s) |
-| prefault cost                            | ~400 ms for 1 GiB of 4 KiB pages, 45–55 ms with 2 MiB / THP         |
-| =pwrite=                                 | 1 syscall / message: 0.21 GB/s at 64 B, 7.5 at 64 KiB               |
+| fastest method                           | NT stores (=avx2_nt=, =avx512_nt=): ~26 GB/s at every size; cached stores 20–23.5 GB/s |
+| =sfence= per NT message (ring publish)    | ~97 ns per message: 0.66 GB/s at 64 B, 17.4 at 4 KiB, 25.9 at 64 KiB |
+| copy (stage buffer -> region)            | NT copy ~26 GB/s from 256 B; =memcpy= / =rep movsb= / =avx512_copy= fall to ~13.5 GB/s at 64 KiB; all ~11–12 at 64 B |
+| does =create= matter                     | no: 25.8–26.9 GB/s steady (avx512_nt) for every create x pages      |
+| prefault                                 | =none=, 4 KiB: 32,768 faults, 2.1 GB/s first pass; 2 MiB / THP: 64 faults, 12–15 GB/s |
+|                                          | =populate= (=MAP_POPULATE=), 4 KiB shared: first pass 15.4 GB/s, no faults |
+|                                          | =madvise= (=MADV_POPULATE_WRITE=, default): first pass ~ steady (25–26.5 GB/s) |
+| prefault cost                            | ~50 ms for 128 MiB of 4 KiB pages, 6–8 ms with 2 MiB / THP          |
+| =pwrite=                                 | 1 syscall / message: 0.21 GB/s at 64 B, 8.4 at 64 KiB               |
 
-Cached stores into DRAM measured ~24 GB/s in the previous run (git history, =353d477=) and 19–20
-here; NT stores did not move. 11 runs carry =load-rose@prepare=: something else was busy. Re-run before
-trusting the cached-vs-NT gap to better than ~20 %.
+Same picture as the 1 GiB runs (=results/archive/2026-12-13-region-1g/=): 128 MiB is 4x the L3, so steady
+writes go to DRAM; first-touch costs scale with the page count. Cached stores have measured 19–24 GB/s
+across runs while NT stores stay at ~26: 40 runs here carry =load-rose@prepare= (something else was busy),
+so trust the cached numbers to ~±10 %.
 
 *Prefault with =MADV_POPULATE_WRITE= (or a write per page), not =MAP_POPULATE=*: on a
 shared 4 KiB mapping =MAP_POPULATE= leaves every page's first write ~110 ns slower

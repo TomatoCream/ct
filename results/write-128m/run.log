@@ -1,0 +1,305 @@
+2026-12-13T21:51:01 inventory n1n1 97b3d93a5492f3fc checks: busy-host
+2026-12-13T21:51:03 r0000-af499c ok write byte_loop 64 shm_open/4k 8.80 GB/s 7.3 ns/msg 
+2026-12-13T21:51:05 r0001-7418c1 ok write byte_loop 256 shm_open/4k 5.30 GB/s 48.3 ns/msg 
+2026-12-13T21:51:07 r0002-06d7bf ok write byte_loop 1024 shm_open/4k 5.23 GB/s 195.8 ns/msg 
+2026-12-13T21:51:09 r0003-040162 ok write byte_loop 4096 shm_open/4k 5.21 GB/s 786.8 ns/msg 
+2026-12-13T21:51:11 r0004-4137f7 ok write byte_loop 16384 shm_open/4k 5.14 GB/s 3190.3 ns/msg 
+2026-12-13T21:51:13 r0005-4ace53 ok write byte_loop 65536 shm_open/4k 5.19 GB/s 12639.2 ns/msg 
+2026-12-13T21:51:14 r0006-65817c ok write u64_loop 64 shm_open/4k 20.40 GB/s 3.1 ns/msg 
+2026-12-13T21:51:15 r0007-cfc71b ok write u64_loop 256 shm_open/4k 22.00 GB/s 11.6 ns/msg 
+2026-12-13T21:51:16 r0008-7eaa3f ok write u64_loop 1024 shm_open/4k 19.74 GB/s 51.9 ns/msg 
+2026-12-13T21:51:17 r0009-87d702 ok write u64_loop 4096 shm_open/4k 22.02 GB/s 186.0 ns/msg 
+2026-12-13T21:51:18 r0010-cfc1cf ok write u64_loop 16384 shm_open/4k 22.07 GB/s 743.0 ns/msg 
+2026-12-13T21:51:19 r0011-b5ec6c ok write u64_loop 65536 shm_open/4k 21.76 GB/s 3012.1 ns/msg 
+2026-12-13T21:51:19 r0012-f15690 ok write u64_unroll8 64 shm_open/4k 21.33 GB/s 3.0 ns/msg 
+2026-12-13T21:51:20 r0013-668396 ok write u64_unroll8 256 shm_open/4k 22.48 GB/s 11.4 ns/msg 
+2026-12-13T21:51:21 r0014-da8f6c ok write u64_unroll8 1024 shm_open/4k 21.91 GB/s 46.7 ns/msg 
+2026-12-13T21:51:22 r0015-89fdb0 ok write u64_unroll8 4096 shm_open/4k 21.46 GB/s 190.9 ns/msg 
+2026-12-13T21:51:23 r0016-1cc065 ok write u64_unroll8 16384 shm_open/4k 22.43 GB/s 730.7 ns/msg 
+2026-12-13T21:51:24 r0017-dc80c9 ok write u64_unroll8 65536 shm_open/4k 21.77 GB/s 3011.7 ns/msg 
+2026-12-13T21:51:24 r0018-32e467 ok write autovec 64 shm_open/4k 21.86 GB/s 2.9 ns/msg 
+2026-12-13T21:51:25 r0019-a1346d ok write autovec 256 shm_open/4k 22.21 GB/s 11.5 ns/msg 
+2026-12-13T21:51:26 r0020-4e72b3 ok write autovec 1024 shm_open/4k 22.43 GB/s 45.6 ns/msg 
+2026-12-13T21:51:27 r0021-1b036f ok write autovec 4096 shm_open/4k 21.75 GB/s 188.5 ns/msg 
+2026-12-13T21:51:28 r0022-0dfcb7 ok write autovec 16384 shm_open/4k 23.43 GB/s 699.3 ns/msg 
+2026-12-13T21:51:28 r0023-0b91c1 ok write autovec 65536 shm_open/4k 23.23 GB/s 2821.4 ns/msg 
+2026-12-13T21:51:29 r0024-b33c67 ok write memset 64 shm_open/4k 20.41 GB/s 3.1 ns/msg 
+2026-12-13T21:51:30 r0025-f2b107 ok write memset 256 shm_open/4k 22.51 GB/s 11.4 ns/msg 
+2026-12-13T21:51:31 r0026-fd087a ok write memset 1024 shm_open/4k 21.78 GB/s 47.0 ns/msg 
+2026-12-13T21:51:32 r0027-d2cd0f ok write memset 4096 shm_open/4k 22.38 GB/s 183.0 ns/msg 
+2026-12-13T21:51:33 r0028-061fe7 ok write memset 16384 shm_open/4k 22.64 GB/s 723.7 ns/msg 
+2026-12-13T21:51:33 r0029-2738f3 ok write memset 65536 shm_open/4k 22.43 GB/s 2921.8 ns/msg 
+2026-12-13T21:51:34 r0030-e4ac38 ok write avx2 64 shm_open/4k 22.27 GB/s 2.9 ns/msg 
+2026-12-13T21:51:35 r0031-f83d1d ok write avx2 256 shm_open/4k 21.87 GB/s 11.7 ns/msg 
+2026-12-13T21:51:36 r0032-d8972d ok write avx2 1024 shm_open/4k 20.74 GB/s 49.4 ns/msg 
+2026-12-13T21:51:37 r0033-dc6f11 ok write avx2 4096 shm_open/4k 22.82 GB/s 179.8 ns/msg 
+2026-12-13T21:51:38 r0034-082ed3 ok write avx2 16384 shm_open/4k 22.66 GB/s 724.0 ns/msg 
+2026-12-13T21:51:38 r0035-9ff98a ok write avx2 65536 shm_open/4k 22.58 GB/s 2906.0 ns/msg 
+2026-12-13T21:51:39 r0036-a20979 ok write avx2_nt 64 shm_open/4k 26.07 GB/s 2.5 ns/msg 
+2026-12-13T21:51:40 r0037-2b18a8 ok write avx2_nt 256 shm_open/4k 26.26 GB/s 9.7 ns/msg 
+2026-12-13T21:51:41 r0038-c507cc ok write avx2_nt 1024 shm_open/4k 26.32 GB/s 38.9 ns/msg 
+2026-12-13T21:51:41 r0039-2787b5 ok write avx2_nt 4096 shm_open/4k 26.18 GB/s 156.5 ns/msg 
+2026-12-13T21:51:42 r0040-d9a28b ok write avx2_nt 16384 shm_open/4k 26.24 GB/s 624.5 ns/msg 
+2026-12-13T21:51:43 r0041-db5931 ok write avx2_nt 65536 shm_open/4k 26.20 GB/s 2501.1 ns/msg 
+2026-12-13T21:51:44 r0042-d8cd2a ok write avx512 64 shm_open/4k 22.71 GB/s 2.8 ns/msg 
+2026-12-13T21:51:45 r0043-807105 ok write avx512 256 shm_open/4k 22.07 GB/s 11.6 ns/msg 
+2026-12-13T21:51:45 r0044-8536d7 ok write avx512 1024 shm_open/4k 22.52 GB/s 45.5 ns/msg 
+2026-12-13T21:51:46 r0045-1fa78b ok write avx512 4096 shm_open/4k 22.77 GB/s 180.0 ns/msg 
+2026-12-13T21:51:47 r0046-98eb34 ok write avx512 16384 shm_open/4k 22.88 GB/s 716.2 ns/msg 
+2026-12-13T21:51:48 r0047-c46c7a ok write avx512 65536 shm_open/4k 22.64 GB/s 2896.6 ns/msg 
+2026-12-13T21:51:49 r0048-bef975 ok write avx512_nt 64 shm_open/4k 26.16 GB/s 2.4 ns/msg 
+2026-12-13T21:51:49 r0049-5e3c90 ok write avx512_nt 256 shm_open/4k 25.97 GB/s 9.9 ns/msg 
+2026-12-13T21:51:50 r0050-a92b36 ok write avx512_nt 1024 shm_open/4k 26.16 GB/s 39.1 ns/msg 
+2026-12-13T21:51:51 r0051-1cea48 ok write avx512_nt 4096 shm_open/4k 26.08 GB/s 157.1 ns/msg 
+2026-12-13T21:51:52 r0052-91e33e ok write avx512_nt 16384 shm_open/4k 26.10 GB/s 627.8 ns/msg 
+2026-12-13T21:51:52 r0053-37e021 ok write avx512_nt 65536 shm_open/4k 26.07 GB/s 2513.5 ns/msg 
+2026-12-13T21:51:53 r0054-4d20d8 ok write rep_stosb 64 shm_open/4k 19.33 GB/s 3.3 ns/msg 
+2026-12-13T21:51:54 r0055-b1060b ok write rep_stosb 256 shm_open/4k 22.25 GB/s 11.5 ns/msg 
+2026-12-13T21:51:55 r0056-b7f591 ok write rep_stosb 1024 shm_open/4k 22.36 GB/s 45.8 ns/msg 
+2026-12-13T21:51:56 r0057-fc4cdb ok write rep_stosb 4096 shm_open/4k 23.56 GB/s 173.8 ns/msg 
+2026-12-13T21:51:56 r0058-034fc7 ok write rep_stosb 16384 shm_open/4k 23.34 GB/s 702.0 ns/msg 
+2026-12-13T21:51:57 r0059-c93c70 ok write rep_stosb 65536 shm_open/4k 23.38 GB/s 2803.4 ns/msg 
+2026-12-13T21:52:42 r0060-193791 ok write pwrite 64 shm_open/4k 0.21 GB/s 308.3 ns/msg 
+2026-12-13T21:52:46 r0061-a13db1 ok write pwrite 1024 shm_open/4k 2.93 GB/s 349.3 ns/msg 
+2026-12-13T21:52:48 r0062-80a320 ok write pwrite 4096 shm_open/4k 5.59 GB/s 732.9 ns/msg 
+2026-12-13T21:52:49 r0063-6f4019 ok write pwrite 65536 shm_open/4k 8.42 GB/s 7785.0 ns/msg 
+2026-12-13T21:52:51 r0064-eed21d ok write memcpy 64 shm_open/4k 10.98 GB/s 5.8 ns/msg 
+2026-12-13T21:52:52 r0065-eab164 ok write memcpy 256 shm_open/4k 21.62 GB/s 11.8 ns/msg 
+2026-12-13T21:52:53 r0066-c14e42 ok write memcpy 1024 shm_open/4k 17.62 GB/s 58.2 ns/msg 
+2026-12-13T21:52:54 r0067-a00389 ok write memcpy 4096 shm_open/4k 13.12 GB/s 312.3 ns/msg 
+2026-12-13T21:52:55 r0068-efc8ea ok write memcpy 16384 shm_open/4k 13.89 GB/s 1179.9 ns/msg 
+2026-12-13T21:52:56 r0069-dee3b8 ok write memcpy 65536 shm_open/4k 13.32 GB/s 4919.9 ns/msg 
+2026-12-13T21:52:57 r0070-8d8266 ok write avx2_copy 64 shm_open/4k 12.58 GB/s 5.1 ns/msg 
+2026-12-13T21:52:58 r0071-fd3a57 ok write avx2_copy 256 shm_open/4k 21.71 GB/s 11.8 ns/msg 
+2026-12-13T21:52:59 r0072-97526a ok write avx2_copy 1024 shm_open/4k 18.57 GB/s 55.1 ns/msg 
+2026-12-13T21:53:00 r0073-36fa78 ok write avx2_copy 4096 shm_open/4k 14.30 GB/s 286.5 ns/msg 
+2026-12-13T21:53:01 r0074-306f23 ok write avx2_copy 16384 shm_open/4k 14.75 GB/s 1110.7 ns/msg 
+2026-12-13T21:53:02 r0075-c5a2a8 ok write avx2_copy 65536 shm_open/4k 13.56 GB/s 4832.3 ns/msg 
+2026-12-13T21:53:03 r0076-2ec09d ok write avx512_copy 64 shm_open/4k 11.74 GB/s 5.4 ns/msg 
+2026-12-13T21:53:04 r0077-332ed6 ok write avx512_copy 256 shm_open/4k 21.82 GB/s 11.7 ns/msg 
+2026-12-13T21:53:05 r0078-931277 ok write avx512_copy 1024 shm_open/4k 19.96 GB/s 51.3 ns/msg 
+2026-12-13T21:53:06 r0079-972548 ok write avx512_copy 4096 shm_open/4k 20.55 GB/s 199.4 ns/msg 
+2026-12-13T21:53:07 r0080-fcc1e1 ok write avx512_copy 16384 shm_open/4k 16.22 GB/s 1014.9 ns/msg 
+2026-12-13T21:53:08 r0081-b9d2d0 ok write avx512_copy 65536 shm_open/4k 13.60 GB/s 4817.2 ns/msg 
+2026-12-13T21:53:09 r0082-8dbec8 ok write avx512_nt_copy 64 shm_open/4k 11.61 GB/s 5.5 ns/msg 
+2026-12-13T21:53:10 r0083-cc0ba7 ok write avx512_nt_copy 256 shm_open/4k 26.23 GB/s 9.8 ns/msg 
+2026-12-13T21:53:10 r0084-c9d9fe ok write avx512_nt_copy 1024 shm_open/4k 26.28 GB/s 39.0 ns/msg 
+2026-12-13T21:53:11 r0085-22cb39 ok write avx512_nt_copy 4096 shm_open/4k 26.17 GB/s 156.5 ns/msg 
+2026-12-13T21:53:12 r0086-a918ab ok write avx512_nt_copy 16384 shm_open/4k 26.27 GB/s 623.7 ns/msg 
+2026-12-13T21:53:13 r0087-0859f9 ok write avx512_nt_copy 65536 shm_open/4k 26.19 GB/s 2501.9 ns/msg 
+2026-12-13T21:53:15 r0088-2f0e2e ok write rep_movsb 64 shm_open/4k 5.40 GB/s 11.8 ns/msg 
+2026-12-13T21:53:16 r0089-b9828a ok write rep_movsb 256 shm_open/4k 18.64 GB/s 13.7 ns/msg 
+2026-12-13T21:53:17 r0090-17e980 ok write rep_movsb 1024 shm_open/4k 17.75 GB/s 57.7 ns/msg 
+2026-12-13T21:53:17 r0091-d5bca2 ok write rep_movsb 4096 shm_open/4k 20.51 GB/s 199.7 ns/msg 
+2026-12-13T21:53:18 r0092-1ee05b ok write rep_movsb 16384 shm_open/4k 15.38 GB/s 1065.5 ns/msg 
+2026-12-13T21:53:20 r0093-70fafa ok write rep_movsb 65536 shm_open/4k 13.31 GB/s 4922.7 ns/msg 
+2026-12-13T21:53:34 r0094-71cef5 ok write avx512_nt 64 shm_open/4k 0.66 GB/s 97.4 ns/msg 
+2026-12-13T21:53:38 r0095-cc51ff ok write avx512_nt 256 shm_open/4k 2.49 GB/s 102.7 ns/msg 
+2026-12-13T21:53:40 r0096-c4670b ok write avx512_nt 1024 shm_open/4k 8.21 GB/s 124.7 ns/msg 
+2026-12-13T21:53:41 r0097-997e1a ok write avx512_nt 4096 shm_open/4k 17.35 GB/s 236.0 ns/msg 
+2026-12-13T21:53:41 r0098-4c19cd ok write avx512_nt 16384 shm_open/4k 23.66 GB/s 692.5 ns/msg 
+2026-12-13T21:53:42 r0099-873654 ok write avx512_nt 65536 shm_open/4k 25.92 GB/s 2528.3 ns/msg 
+2026-12-13T21:53:43 r0100-972644 ok write avx512_nt 64 shm_open/4k 26.47 GB/s 2.4 ns/msg 
+2026-12-13T21:53:44 r0101-3c8554 ok write avx512_nt 256 shm_open/4k 26.17 GB/s 9.8 ns/msg 
+2026-12-13T21:53:44 r0102-666280 ok write avx512_nt 1024 shm_open/4k 26.78 GB/s 38.2 ns/msg 
+2026-12-13T21:53:45 r0103-64219a ok write avx512_nt 4096 shm_open/4k 26.87 GB/s 152.5 ns/msg 
+2026-12-13T21:53:46 r0104-69ec19 ok write avx512_nt 16384 shm_open/4k 26.78 GB/s 611.9 ns/msg 
+2026-12-13T21:53:47 r0105-a2dc00 ok write avx512_nt 65536 shm_open/4k 26.16 GB/s 2505.6 ns/msg 
+2026-12-13T21:54:01 r0106-2a42ac ok write avx512_nt_copy 64 shm_open/4k 0.65 GB/s 98.0 ns/msg 
+2026-12-13T21:54:05 r0107-561d6d ok write avx512_nt_copy 256 shm_open/4k 2.45 GB/s 104.5 ns/msg 
+2026-12-13T21:54:07 r0108-22de37 ok write avx512_nt_copy 1024 shm_open/4k 7.83 GB/s 130.8 ns/msg 
+2026-12-13T21:54:08 r0109-3c6f3b ok write avx512_nt_copy 4096 shm_open/4k 15.58 GB/s 262.9 ns/msg 
+2026-12-13T21:54:09 r0110-6ffc96 ok write avx512_nt_copy 16384 shm_open/4k 20.56 GB/s 796.8 ns/msg 
+2026-12-13T21:54:10 r0111-4e70e2 ok write avx512_nt_copy 65536 shm_open/4k 22.08 GB/s 2968.3 ns/msg 
+2026-12-13T21:54:11 r0112-d1a204 ok write avx512_nt_copy 64 shm_open/4k 12.01 GB/s 5.3 ns/msg 
+2026-12-13T21:54:12 r0113-e51c14 ok write avx512_nt_copy 256 shm_open/4k 26.80 GB/s 9.6 ns/msg 
+2026-12-13T21:54:12 r0114-dc6653 ok write avx512_nt_copy 1024 shm_open/4k 26.80 GB/s 38.2 ns/msg 
+2026-12-13T21:54:13 r0115-671561 ok write avx512_nt_copy 4096 shm_open/4k 26.86 GB/s 152.5 ns/msg 
+2026-12-13T21:54:14 r0116-7c2f55 ok write avx512_nt_copy 16384 shm_open/4k 26.48 GB/s 618.7 ns/msg 
+2026-12-13T21:54:15 r0117-d56679 ok write avx512_nt_copy 65536 shm_open/4k 26.31 GB/s 2490.9 ns/msg 
+2026-12-13T21:54:15 r0118-144675 ok write memset 64 shm_open/4k 20.02 GB/s 3.2 ns/msg 
+2026-12-13T21:54:16 r0119-0de738 ok write memset 65536 shm_open/4k 21.58 GB/s 3037.2 ns/msg 
+2026-12-13T21:54:17 r0120-407d40 ok write memset 64 shm_open/4k 20.18 GB/s 3.2 ns/msg 
+2026-12-13T21:54:18 r0121-d1a513 ok write memset 65536 shm_open/4k 20.35 GB/s 3221.7 ns/msg 
+2026-12-13T21:54:19 r0122-c5f4f8 ok write memset 64 shm_open/thp 20.42 GB/s 3.1 ns/msg 
+2026-12-13T21:54:19 r0123-d1986e ok write memset 65536 shm_open/thp 22.07 GB/s 2969.8 ns/msg 
+2026-12-13T21:54:20 r0124-cb2e43 ok write memset 64 shm_open/thp 20.21 GB/s 3.2 ns/msg 
+2026-12-13T21:54:21 r0125-3ffa48 ok write memset 65536 shm_open/thp 21.70 GB/s 3022.3 ns/msg 
+2026-12-13T21:54:21 r0126-49f830 ok write memset 64 shm_open/thp 20.37 GB/s 3.1 ns/msg 
+2026-12-13T21:54:22 r0127-f66e6a ok write memset 65536 shm_open/thp 22.00 GB/s 2981.9 ns/msg 
+2026-12-13T21:54:22 r0128-0697b9 skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:22 r0129-a171a2 skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:22 r0130-89f84e skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:22 r0131-b1ccea skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:22 r0132-53f66e skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:22 r0133-f94376 skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:54:23 r0134-fba901 ok write memset 64 memfd/4k 19.70 GB/s 3.2 ns/msg 
+2026-12-13T21:54:24 r0135-aa226c ok write memset 65536 memfd/4k 21.94 GB/s 2986.8 ns/msg 
+2026-12-13T21:54:25 r0136-e2df90 ok write memset 64 memfd/4k 20.08 GB/s 3.2 ns/msg 
+2026-12-13T21:54:26 r0137-9bb6fc ok write memset 65536 memfd/4k 23.51 GB/s 2788.7 ns/msg 
+2026-12-13T21:54:26 r0138-c10836 ok write memset 64 memfd/4k 20.18 GB/s 3.2 ns/msg 
+2026-12-13T21:54:27 r0139-1ace9a ok write memset 65536 memfd/4k 22.22 GB/s 2953.0 ns/msg 
+2026-12-13T21:54:28 r0140-5fa232 ok write memset 64 memfd/thp 19.61 GB/s 3.3 ns/msg 
+2026-12-13T21:54:29 r0141-64fdeb ok write memset 65536 memfd/thp 21.75 GB/s 3014.0 ns/msg 
+2026-12-13T21:54:29 r0142-e06bba ok write memset 64 memfd/thp 20.16 GB/s 3.2 ns/msg 
+2026-12-13T21:54:30 r0143-d563d4 ok write memset 65536 memfd/thp 22.01 GB/s 2981.4 ns/msg 
+2026-12-13T21:54:31 r0144-8586f6 ok write memset 64 memfd/thp 19.82 GB/s 3.2 ns/msg 
+2026-12-13T21:54:31 r0145-ab5947 ok write memset 65536 memfd/thp 21.33 GB/s 3072.9 ns/msg 
+2026-12-13T21:54:32 r0146-fd16a6 ok write memset 64 memfd/2m 19.64 GB/s 3.3 ns/msg 
+2026-12-13T21:54:33 r0147-dc0b8d ok write memset 65536 memfd/2m 22.39 GB/s 2930.4 ns/msg 
+2026-12-13T21:54:33 r0148-fcc113 ok write memset 64 memfd/2m 19.73 GB/s 3.2 ns/msg 
+2026-12-13T21:54:34 r0149-9ccb57 ok write memset 65536 memfd/2m 21.75 GB/s 3014.2 ns/msg 
+2026-12-13T21:54:35 r0150-67f202 ok write memset 64 memfd/2m 20.28 GB/s 3.2 ns/msg 
+2026-12-13T21:54:35 r0151-600e1c ok write memset 65536 memfd/2m 22.72 GB/s 2887.2 ns/msg 
+2026-12-13T21:54:36 r0152-59e60f ok write memset 64 sysv/4k 20.53 GB/s 3.1 ns/msg 
+2026-12-13T21:54:37 r0153-6e0b5b ok write memset 65536 sysv/4k 22.95 GB/s 2855.9 ns/msg 
+2026-12-13T21:54:38 r0154-08d8b1 ok write memset 64 sysv/4k 20.12 GB/s 3.2 ns/msg 
+2026-12-13T21:54:39 r0155-359dd7 ok write memset 65536 sysv/4k 22.73 GB/s 2883.8 ns/msg 
+2026-12-13T21:54:40 r0156-9db448 ok write memset 64 sysv/4k 20.35 GB/s 3.1 ns/msg 
+2026-12-13T21:54:40 r0157-659d89 ok write memset 65536 sysv/4k 21.91 GB/s 2992.4 ns/msg 
+2026-12-13T21:54:40 r0158-3e1747 skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:40 r0159-f8683d skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:40 r0160-202421 skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:40 r0161-158223 skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:40 r0162-132d7a skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:40 r0163-5dd1ed skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:54:41 r0164-1bd670 ok write memset 64 sysv/2m 19.27 GB/s 3.3 ns/msg 
+2026-12-13T21:54:42 r0165-7fa7dd ok write memset 65536 sysv/2m 22.89 GB/s 2863.7 ns/msg 
+2026-12-13T21:54:42 r0166-c8e00f ok write memset 64 sysv/2m 20.04 GB/s 3.2 ns/msg 
+2026-12-13T21:54:43 r0167-2597b4 ok write memset 65536 sysv/2m 23.10 GB/s 2836.8 ns/msg 
+2026-12-13T21:54:44 r0168-335365 ok write memset 64 sysv/2m 20.22 GB/s 3.2 ns/msg 
+2026-12-13T21:54:44 r0169-b3d22f ok write memset 65536 sysv/2m 22.64 GB/s 2895.1 ns/msg 
+2026-12-13T21:54:45 r0170-85bc44 ok write memset 64 anon_shared/4k 20.13 GB/s 3.2 ns/msg 
+2026-12-13T21:54:46 r0171-db866e ok write memset 65536 anon_shared/4k 21.86 GB/s 3000.0 ns/msg 
+2026-12-13T21:54:47 r0172-96dbf4 ok write memset 64 anon_shared/4k 20.54 GB/s 3.1 ns/msg 
+2026-12-13T21:54:48 r0173-ee98fe ok write memset 65536 anon_shared/4k 22.38 GB/s 2934.3 ns/msg 
+2026-12-13T21:54:49 r0174-307105 ok write memset 64 anon_shared/4k 19.87 GB/s 3.2 ns/msg 
+2026-12-13T21:54:49 r0175-2e05a2 ok write memset 65536 anon_shared/4k 21.35 GB/s 3069.2 ns/msg 
+2026-12-13T21:54:50 r0176-d294b7 ok write memset 64 anon_shared/thp 20.68 GB/s 3.1 ns/msg 
+2026-12-13T21:54:51 r0177-dfcb16 ok write memset 65536 anon_shared/thp 21.90 GB/s 2993.7 ns/msg 
+2026-12-13T21:54:51 r0178-667b7d ok write memset 64 anon_shared/thp 20.07 GB/s 3.2 ns/msg 
+2026-12-13T21:54:52 r0179-9390e1 ok write memset 65536 anon_shared/thp 22.48 GB/s 2915.2 ns/msg 
+2026-12-13T21:54:53 r0180-876554 ok write memset 64 anon_shared/thp 19.91 GB/s 3.2 ns/msg 
+2026-12-13T21:54:53 r0181-480874 ok write memset 65536 anon_shared/thp 22.56 GB/s 2904.7 ns/msg 
+2026-12-13T21:54:53 r0182-3b2180 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0183-734d5e skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0184-d90cb4 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0185-262fc7 skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0186-2a9ef8 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0187-c3bd84 skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:54:53 r0188-b4dc78 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0189-755996 skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0190-f28cc6 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0191-8b3c1e skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0192-daa0f6 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0193-26edfc skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0194-09c9c3 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0195-cc779d skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0196-347349 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0197-b1da54 skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0198-5e2560 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:53 r0199-3a5285 skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:54:54 r0200-446b3a ok write memset 64 hugetlbfs/2m 20.08 GB/s 3.2 ns/msg 
+2026-12-13T21:54:55 r0201-08a8d6 ok write memset 65536 hugetlbfs/2m 22.68 GB/s 2890.2 ns/msg 
+2026-12-13T21:54:55 r0202-64a13d ok write memset 64 hugetlbfs/2m 20.09 GB/s 3.2 ns/msg 
+2026-12-13T21:54:56 r0203-28daa7 ok write memset 65536 hugetlbfs/2m 23.22 GB/s 2822.8 ns/msg 
+2026-12-13T21:54:57 r0204-663a44 ok write memset 64 hugetlbfs/2m 20.35 GB/s 3.1 ns/msg 
+2026-12-13T21:54:57 r0205-d23e04 ok write memset 65536 hugetlbfs/2m 22.49 GB/s 2914.6 ns/msg 
+2026-12-13T21:54:58 r0206-be740b ok write avx512_nt 64 shm_open/4k 26.66 GB/s 2.4 ns/msg 
+2026-12-13T21:54:59 r0207-26743b ok write avx512_nt 65536 shm_open/4k 26.64 GB/s 2460.2 ns/msg 
+2026-12-13T21:55:00 r0208-94480c ok write avx512_nt 64 shm_open/4k 26.65 GB/s 2.4 ns/msg 
+2026-12-13T21:55:00 r0209-769a47 ok write avx512_nt 65536 shm_open/4k 26.73 GB/s 2451.7 ns/msg 
+2026-12-13T21:55:01 r0210-f1f5fd ok write avx512_nt 64 shm_open/thp 26.04 GB/s 2.5 ns/msg 
+2026-12-13T21:55:02 r0211-94f31a ok write avx512_nt 65536 shm_open/thp 26.03 GB/s 2517.3 ns/msg 
+2026-12-13T21:55:02 r0212-528d9b ok write avx512_nt 64 shm_open/thp 26.09 GB/s 2.5 ns/msg 
+2026-12-13T21:55:03 r0213-7dbf93 ok write avx512_nt 65536 shm_open/thp 26.13 GB/s 2508.3 ns/msg 
+2026-12-13T21:55:03 r0214-572c67 ok write avx512_nt 64 shm_open/thp 26.17 GB/s 2.4 ns/msg 
+2026-12-13T21:55:04 r0215-ff9c90 ok write avx512_nt 65536 shm_open/thp 26.02 GB/s 2518.3 ns/msg 
+2026-12-13T21:55:04 r0216-1d0586 skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:04 r0217-f33f20 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:04 r0218-fded3a skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:04 r0219-cd88d0 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:04 r0220-391bec skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:04 r0221-01ddc7 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-13T21:55:05 r0222-b1e237 ok write avx512_nt 64 memfd/4k 26.67 GB/s 2.4 ns/msg 
+2026-12-13T21:55:05 r0223-86c5af ok write avx512_nt 65536 memfd/4k 26.86 GB/s 2440.1 ns/msg 
+2026-12-13T21:55:06 r0224-c4e542 ok write avx512_nt 64 memfd/4k 26.74 GB/s 2.4 ns/msg 
+2026-12-13T21:55:07 r0225-e93eea ok write avx512_nt 65536 memfd/4k 26.55 GB/s 2468.6 ns/msg 
+2026-12-13T21:55:08 r0226-377dbb ok write avx512_nt 64 memfd/4k 26.78 GB/s 2.4 ns/msg 
+2026-12-13T21:55:08 r0227-daf98a ok write avx512_nt 65536 memfd/4k 26.73 GB/s 2451.6 ns/msg 
+2026-12-13T21:55:09 r0228-5e15dc ok write avx512_nt 64 memfd/thp 26.03 GB/s 2.5 ns/msg 
+2026-12-13T21:55:09 r0229-698847 ok write avx512_nt 65536 memfd/thp 25.81 GB/s 2538.9 ns/msg 
+2026-12-13T21:55:10 r0230-5905d8 ok write avx512_nt 64 memfd/thp 26.13 GB/s 2.4 ns/msg 
+2026-12-13T21:55:10 r0231-427e75 ok write avx512_nt 65536 memfd/thp 26.22 GB/s 2499.0 ns/msg 
+2026-12-13T21:55:11 r0232-d8e76b ok write avx512_nt 64 memfd/thp 26.10 GB/s 2.5 ns/msg 
+2026-12-13T21:55:12 r0233-56eb2b ok write avx512_nt 65536 memfd/thp 26.14 GB/s 2506.8 ns/msg 
+2026-12-13T21:55:12 r0234-b058d5 ok write avx512_nt 64 memfd/2m 26.09 GB/s 2.5 ns/msg 
+2026-12-13T21:55:13 r0235-91fabe ok write avx512_nt 65536 memfd/2m 25.87 GB/s 2532.8 ns/msg 
+2026-12-13T21:55:13 r0236-d04471 ok write avx512_nt 64 memfd/2m 25.69 GB/s 2.5 ns/msg 
+2026-12-13T21:55:14 r0237-5f5740 ok write avx512_nt 65536 memfd/2m 25.81 GB/s 2539.1 ns/msg 
+2026-12-13T21:55:14 r0238-e349fd ok write avx512_nt 64 memfd/2m 26.03 GB/s 2.5 ns/msg 
+2026-12-13T21:55:15 r0239-b0b4f1 ok write avx512_nt 65536 memfd/2m 26.10 GB/s 2510.5 ns/msg 
+2026-12-13T21:55:16 r0240-626335 ok write avx512_nt 64 sysv/4k 26.32 GB/s 2.4 ns/msg 
+2026-12-13T21:55:16 r0241-6cbdde ok write avx512_nt 65536 sysv/4k 26.56 GB/s 2467.7 ns/msg 
+2026-12-13T21:55:17 r0242-c60609 ok write avx512_nt 64 sysv/4k 26.58 GB/s 2.4 ns/msg 
+2026-12-13T21:55:18 r0243-85cd14 ok write avx512_nt 65536 sysv/4k 26.49 GB/s 2474.4 ns/msg 
+2026-12-13T21:55:19 r0244-5e8b8d ok write avx512_nt 64 sysv/4k 26.46 GB/s 2.4 ns/msg 
+2026-12-13T21:55:19 r0245-caf247 ok write avx512_nt 65536 sysv/4k 26.39 GB/s 2483.2 ns/msg 
+2026-12-13T21:55:19 r0246-7ba141 skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:19 r0247-ad237e skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:19 r0248-f75248 skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:19 r0249-e1d935 skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:19 r0250-2b540c skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:19 r0251-332358 skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-13T21:55:20 r0252-691d83 ok write avx512_nt 64 sysv/2m 26.02 GB/s 2.5 ns/msg 
+2026-12-13T21:55:21 r0253-dc36cb ok write avx512_nt 65536 sysv/2m 25.86 GB/s 2534.2 ns/msg 
+2026-12-13T21:55:21 r0254-937f80 ok write avx512_nt 64 sysv/2m 26.05 GB/s 2.5 ns/msg 
+2026-12-13T21:55:22 r0255-ed11f2 ok write avx512_nt 65536 sysv/2m 26.05 GB/s 2516.2 ns/msg 
+2026-12-13T21:55:22 r0256-e7f12c ok write avx512_nt 64 sysv/2m 26.13 GB/s 2.4 ns/msg 
+2026-12-13T21:55:23 r0257-5bc59a ok write avx512_nt 65536 sysv/2m 25.98 GB/s 2523.0 ns/msg 
+2026-12-13T21:55:23 r0258-c6ba84 ok write avx512_nt 64 anon_shared/4k 26.57 GB/s 2.4 ns/msg 
+2026-12-13T21:55:24 r0259-5bea9f ok write avx512_nt 65536 anon_shared/4k 26.61 GB/s 2463.2 ns/msg 
+2026-12-13T21:55:25 r0260-9ae009 ok write avx512_nt 64 anon_shared/4k 26.71 GB/s 2.4 ns/msg 
+2026-12-13T21:55:26 r0261-01438b ok write avx512_nt 65536 anon_shared/4k 26.70 GB/s 2454.1 ns/msg 
+2026-12-13T21:55:27 r0262-b28bb6 ok write avx512_nt 64 anon_shared/4k 26.69 GB/s 2.4 ns/msg 
+2026-12-13T21:55:27 r0263-1b59b2 ok write avx512_nt 65536 anon_shared/4k 26.43 GB/s 2479.2 ns/msg 
+2026-12-13T21:55:28 r0264-c3b0ae ok write avx512_nt 64 anon_shared/thp 25.66 GB/s 2.5 ns/msg 
+2026-12-13T21:55:28 r0265-df97f0 ok write avx512_nt 65536 anon_shared/thp 25.78 GB/s 2541.8 ns/msg 
+2026-12-13T21:55:29 r0266-5e336c ok write avx512_nt 64 anon_shared/thp 25.88 GB/s 2.5 ns/msg 
+2026-12-13T21:55:29 r0267-d2995a ok write avx512_nt 65536 anon_shared/thp 26.01 GB/s 2520.0 ns/msg 
+2026-12-13T21:55:30 r0268-7edd47 ok write avx512_nt 64 anon_shared/thp 25.77 GB/s 2.5 ns/msg 
+2026-12-13T21:55:31 r0269-caf649 ok write avx512_nt 65536 anon_shared/thp 25.75 GB/s 2545.0 ns/msg 
+2026-12-13T21:55:31 r0270-04c057 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0271-d557b8 skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0272-3e1d77 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0273-bc967e skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0274-40adb6 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0275-1ca771 skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-13T21:55:31 r0276-be958b skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0277-c42e34 skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0278-88275a skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0279-69dde8 skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0280-545e55 skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0281-7028dd skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0282-c9966d skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0283-7a5aa7 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0284-3eff1f skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0285-911a70 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0286-e23c26 skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0287-cb6a82 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-13T21:55:31 r0288-5f85d3 ok write avx512_nt 64 hugetlbfs/2m 25.78 GB/s 2.5 ns/msg 
+2026-12-13T21:55:32 r0289-c6d7b7 ok write avx512_nt 65536 hugetlbfs/2m 26.09 GB/s 2511.7 ns/msg 
+2026-12-13T21:55:32 r0290-f335bc ok write avx512_nt 64 hugetlbfs/2m 26.11 GB/s 2.5 ns/msg 
+2026-12-13T21:55:33 r0291-7aa13e ok write avx512_nt 65536 hugetlbfs/2m 26.03 GB/s 2518.1 ns/msg 
+2026-12-13T21:55:33 r0292-2c8d44 ok write avx512_nt 64 hugetlbfs/2m 26.14 GB/s 2.4 ns/msg 
+2026-12-13T21:55:34 r0293-ca5134 ok write avx512_nt 65536 hugetlbfs/2m 26.15 GB/s 2506.0 ns/msg 
+2026-12-13T21:55:34 r0294-111a83 ok write memset 64 shm_open/4k 20.20 GB/s 3.2 ns/msg 
+2026-12-13T21:55:34 r0295-f6d714 ok write memset 65536 shm_open/4k 24.04 GB/s 2726.1 ns/msg 
+2026-12-13T21:55:35 r0296-86922a ok write avx512_nt 64 shm_open/4k 25.89 GB/s 2.5 ns/msg 
+2026-12-13T21:55:35 r0297-7b6e12 ok write avx512_nt 65536 shm_open/4k 27.00 GB/s 2427.5 ns/msg 
+2026-12-13T21:55:35 r0298-025626 ok write rep_stosb 64 shm_open/4k 21.48 GB/s 3.0 ns/msg 
+2026-12-13T21:55:35 r0299-bbb821 ok write rep_stosb 65536 shm_open/4k 18.52 GB/s 3537.8 ns/msg 
+2026-12-13T21:55:36 r0300-d93818 ok write memcpy 64 shm_open/4k 11.14 GB/s 5.7 ns/msg 
+2026-12-13T21:55:36 r0301-ddace2 ok write memcpy 65536 shm_open/4k 13.36 GB/s 4906.5 ns/msg 
+2026-12-13T21:55:47 r0302-6c59cb ok write pwrite 64 shm_open/4k 0.01 GB/s 10230.6 ns/msg 
+2026-12-13T21:55:47 r0303-998547 ok write pwrite 65536 shm_open/4k 3.41 GB/s 19246.7 ns/msg 

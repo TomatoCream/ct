@@ -1,0 +1,45 @@
+{
+ "run_id": "r0194-09c9c3",
+ "groups": [
+  "regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "thp",
+  "region_size": 134217728,
+  "align": 64,
+  "create": "hugetlbfs",
+  "prefault": "none",
+  "pattern": "fill",
+  "warmup_passes": 2,
+  "passes": 20,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "test": "write",
+  "method": "memset",
+  "msg_size": 64
+ },
+ "cpu": 1,
+ "host_hash": "d8bf81f12a13",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "write",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "glibc": {
+  "version": "ld.so (GNU libc) stable release version 2.42.",
+  "x86_non_temporal_threshold": "0x1800000",
+  "x86_rep_stosb_threshold": "0xffffffffffffffff",
+  "x86_rep_movsb_threshold": "0x1800000",
+  "GLIBC_TUNABLES": null
+ },
+ "status": "skipped",
+ "reason": "hugetlbfs supports 1g / 2m only"
+}
