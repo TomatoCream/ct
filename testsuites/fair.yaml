@@ -1,0 +1,22 @@
+# testsuites/fair.yaml: media compared at an equal window (plan 004 §7), rate max + block.
+name: fair
+description: >
+  shm vs Aeron IPC / UDP vs WebSocket with the same bytes in flight (window), 1x1,
+  64 B and 1 KiB, same_l3 and cross_l3. Runs on media not built into ct-core are skipped.
+
+defaults:
+  test: ring
+  bytes: 256m
+  warmup_bytes: 32m
+  max_s: 5
+  perf: "off"
+
+groups:
+  - name: media
+    matrix:
+      medium: [shm, aeron_ipc, aeron_udp, uws]
+      window: [64k, 1m, 16m]
+      msg_size: [64, 1k]
+      placement: [same_l3, cross_l3]
+    when:
+      medium: { uws: { ws_batch: [1, 64] } }

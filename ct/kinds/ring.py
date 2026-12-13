@@ -251,6 +251,16 @@ class Ring(Kind):
                     return f"no writable hugetlbfs mount with pagesize={p['pages'].upper()}"
             if p["pages"] == "thp" and not _thp_ok(host):
                 return "shmem THP disabled (shmem_enabled = never / deny)"
+        if med.startswith("aeron"):
+            tl = p["term_length"]
+            if tl & (tl - 1) or not (64 << 10) <= tl <= (1 << 30):
+                return "term_length must be a power of two in 64k..1g"
+            if p["msg_size"] > min(16 << 20, tl // 8):
+                return f"msg_size > Aeron max message length (term_length / 8 = {tl // 8})"
+            if p["mtu"] % 32 or not 64 <= p["mtu"] <= 65504:
+                return "mtu must be a multiple of 32 in 64..65504"
+            if p.get("window") and p["window"] > p["socket_buf"]:
+                return "window > socket_buf (aeronmd rejects a receiver window above SO_RCVBUF)"
         try:
             plc.place_ring(p, host.get("topology") or {}, host_cfg)
         except plc.NoFit as e:

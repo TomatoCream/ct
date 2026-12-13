@@ -63,6 +63,8 @@
           buildInputs = with pkgs; [
             # Add libraries here
             llvmPkgs.libcxx
+            # ring kind comparison media: Aeron C client + C media driver (aeronmd)
+            aeron-cpp
           ];
         in
         {
@@ -112,6 +114,7 @@
               valgrind
               just
               # ct driver + measurement tools
+              aeron-cpp # aeronmd on PATH: must match the client library ct-core links
               python
               perf
               strace

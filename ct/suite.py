@@ -65,11 +65,11 @@ class Group(_Strict):
     defaults: Params = Params()  # type: ignore[valid-type]
     matrix: dict[str, list[Any]]
     # sub-matrices applied only to runs with that value: when: {medium: {uws: {ws_batch: [1, 64]}}}
-    when: dict[str, dict[str, dict[str, list[Any]]]] = {}
+    when: dict[str, dict[str | int | float, dict[str, list[Any]]]] = {}
 
     @field_validator("when")
     @classmethod
-    def _when_keys(cls, w: dict[str, dict[str, dict[str, list[Any]]]]) -> dict[str, dict[str, dict[str, list[Any]]]]:
+    def _when_keys(cls, w: dict[str, dict[Any, dict[str, list[Any]]]]) -> dict[str, dict[Any, dict[str, list[Any]]]]:
         for key, by_value in w.items():
             if key not in PARAM_KEYS:
                 near = difflib.get_close_matches(key, PARAM_KEYS, n=1)

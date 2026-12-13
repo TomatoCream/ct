@@ -1,0 +1,41 @@
+# testsuites/ring-design.yaml: what each ring design choice costs (plan 004 §6), 64 B cross-L3.
+name: ring-design
+description: >
+  64 B messages across CCDs, rate max + block: framing x slot_align x commit (batch 8 / 64),
+  then fill, cursor_every, pad_lines, read_mode, pages, each against the defaults.
+
+defaults:
+  test: ring
+  msg_size: 64
+  placement: cross_l3
+  bytes: 1g
+  perf: counters
+
+groups:
+  - name: layout-commit
+    matrix:
+      framing: [inline, separate]
+      slot_align: [32, 64, 128]
+      commit: [slot, batch]
+    when:
+      commit: { batch: { batch: [8, 64] } }
+
+  - name: fill
+    matrix:
+      fill: [memset, memcpy, loop, rep_stosb, nt]
+      msg_size: [64, 256, 1k, 4k]
+
+  - name: cursor
+    matrix:
+      cursor_every: [1, 16, 64]
+      pad_lines: [1, 2]
+
+  - name: read
+    matrix:
+      read_mode: [checksum, copy]
+      msg_size: [64, 4k]
+
+  - name: pages
+    matrix:
+      pages: [4k, thp, 2m]
+      msg_size: [64, 4k]

@@ -1,0 +1,17 @@
+# testsuites/mxn.yaml: M writers x N readers, every reader reads every writer.
+name: mxn
+description: 2x2, 4x4, 8x8 on shm (spread), 64 B and 1 KiB; 8x8 needs 16 free cores.
+
+defaults:
+  test: ring
+  placement: spread
+  bytes: 256m
+  warmup_bytes: 64m
+
+groups:
+  - name: square
+    matrix:
+      writers: [2, 4, 8]
+      msg_size: [64, 1k]
+    when:
+      writers: { 2: { readers: [2] }, 4: { readers: [4] }, 8: { readers: [8] } }

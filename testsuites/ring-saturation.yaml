@@ -1,0 +1,17 @@
+# testsuites/ring-saturation.yaml: window (bytes in flight) vs latency and throughput, rate max.
+name: ring-saturation
+description: >
+  At rate max + block, e2e ~ window / throughput. Window from 64 KiB (in L2) to the whole
+  128 MiB ring (DRAM), two placements, three message sizes, with counters.
+
+defaults:
+  test: ring
+  bytes: 1g
+  perf: counters
+
+groups:
+  - name: window
+    matrix:
+      window: [64k, 512k, 4m, 32m, 128m]
+      placement: [same_l3, cross_l3]
+      msg_size: [64, 1k, 16k]

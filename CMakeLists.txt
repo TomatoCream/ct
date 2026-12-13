@@ -52,6 +52,22 @@ target_include_directories(ct-core PRIVATE ${CT_INCLUDES})
 target_link_libraries(ct-core PRIVATE ct_latency Threads::Threads)
 add_dependencies(ct-core build_info)
 
+# Aeron C client (plan 004 comparison medium). The flake provides it; without it the
+# aeron_* media are skipped at plan time ("not built into this ct-core").
+option(CT_AERON "Build the Aeron media when libaeron is found" ON)
+find_path(AERON_INCLUDE_DIR aeronc.h PATH_SUFFIXES aeron)
+find_library(AERON_LIBRARY NAMES aeron)
+if(CT_AERON AND AERON_INCLUDE_DIR AND AERON_LIBRARY)
+  get_filename_component(AERON_LIB_DIR ${AERON_LIBRARY} DIRECTORY)
+  get_filename_component(AERON_PREFIX ${AERON_LIB_DIR} DIRECTORY)
+  message(STATUS "Aeron: ${AERON_LIBRARY}")
+  target_compile_definitions(ct-core PRIVATE CT_HAVE_AERON "CT_AERON_PATH=\"${AERON_PREFIX}\"")
+  target_include_directories(ct-core PRIVATE ${AERON_INCLUDE_DIR})
+  target_link_libraries(ct-core PRIVATE ${AERON_LIBRARY})
+else()
+  message(STATUS "Aeron: not found, aeron media disabled")
+endif()
+
 enable_testing()
 add_executable(test_write tests/test_write.cpp)
 target_compile_options(test_write PRIVATE ${CT_OPT_FLAGS} -Wall -Wextra)

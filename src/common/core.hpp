@@ -15,6 +15,10 @@
 #include "counters.hpp"
 #include "json.hpp"
 
+#ifdef CT_HAVE_AERON
+extern "C" const char* aeron_version_full(void);
+#endif
+
 namespace ct {
 
 // --key value pairs, keys with '-' turned into '_'.
@@ -101,7 +105,7 @@ inline J version_json() {
   media.push("shm");
 #ifdef CT_HAVE_AERON
   media.push("aeron_ipc").push("aeron_udp");
-  j.set("aeron_version", CT_AERON_VERSION).set("aeron_path", CT_AERON_PATH);
+  j.set("aeron_version", aeron_version_full()).set("aeron_path", CT_AERON_PATH);
 #endif
 #ifdef CT_HAVE_UWS
   media.push("uws");

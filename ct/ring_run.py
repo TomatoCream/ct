@@ -59,11 +59,15 @@ def worker_specs(run: Run, pl: dict[str, Any], ring_dir: str, host: dict[str, An
         if ev:
             common += ["--events", ev]
     specs, writers, readers = [], [], []
+    env = {}
+    if p["medium"].startswith("aeron"):
+        common += ["--aeron_dir", aeron_dir(run)]
+        env = {"AERON_CLIENT_PRE_TOUCH_MAPPED_MEMORY": "true"}
     for i, cpu in enumerate(pl["writers"]):
         args = common + ["--role", "writer", "--id", str(i), "--readers", str(len(readers_of[i]))]
         if p["medium"] == "shm":
             args += ["--ring_path", f"{ring_dir}/ct-{run.id}-w{i}"]
-        specs.append({"name": f"w{i}", "role": "writer", "cpu": cpu, "args": args})
+        specs.append({"name": f"w{i}", "role": "writer", "cpu": cpu, "args": args, "env": env})
         writers.append(f"w{i}")
     for j, cpu in enumerate(pl["readers"]):
         ws = subs[j]
@@ -71,15 +75,58 @@ def worker_specs(run: Run, pl: dict[str, Any], ring_dir: str, host: dict[str, An
         if p["medium"] == "shm":
             args += ["--ring_paths", ",".join(f"{ring_dir}/ct-{run.id}-w{w}" for w in ws),
                      "--cursors", ",".join(str(readers_of[w].index(j)) for w in ws)]
-        specs.append({"name": f"r{j}", "role": "reader", "cpu": cpu, "args": args})
+        specs.append({"name": f"r{j}", "role": "reader", "cpu": cpu, "args": args, "env": env})
         readers.append(f"r{j}")
     # shm / Aeron: writers create, readers attach. uws: writers are servers, readers connect.
     return specs, [writers, readers]
 
 
+def aeron_dir(run: Run) -> str:
+    return f"/dev/shm/ct-aeron-{run.id}"
+
+
 def driver_spec(run: Run, pl: dict[str, Any]) -> dict[str, Any] | None:
-    """Aeron media driver (step 9); None for shm / uws."""
-    return None
+    """The C media driver (aeronmd) for Aeron runs, pinned per placement; None for shm / uws.
+    Env names checked against the linked aeronmd (plan 004 §11.1)."""
+    p = run.params
+    if not p["medium"].startswith("aeron"):
+        return None
+    mode = {"dedicated": "DEDICATED", "shared": "SHARED", "shared_network": "SHARED_NETWORK"}[p["threading"]]
+    idle = p["idle"]
+    env = {
+        "AERON_DIR": aeron_dir(run),
+        "AERON_DIR_DELETE_ON_START": "true",
+        "AERON_DIR_DELETE_ON_SHUTDOWN": "true",
+        "AERON_THREADING_MODE": mode,
+        "AERON_TERM_BUFFER_SPARSE_FILE": "false",
+        "AERON_TERM_BUFFER_LENGTH": p["term_length"],
+        "AERON_IPC_TERM_BUFFER_LENGTH": p["term_length"],
+        "AERON_MTU_LENGTH": p["mtu"],
+        "AERON_IPC_MTU_LENGTH": p["mtu"],
+        "AERON_SOCKET_SO_RCVBUF": p["socket_buf"],
+        "AERON_SOCKET_SO_SNDBUF": p["socket_buf"],
+    }
+    if p.get("window"):
+        env["AERON_PUBLICATION_TERM_WINDOW_LENGTH"] = p["window"]
+        env["AERON_IPC_PUBLICATION_TERM_WINDOW_LENGTH"] = p["window"]
+        env["AERON_RCV_INITIAL_WINDOW_LENGTH"] = p["window"]
+    cpus = pl["driver"]
+    if mode == "DEDICATED":
+        env.update(AERON_CONDUCTOR_IDLE_STRATEGY=idle, AERON_SENDER_IDLE_STRATEGY=idle,
+                   AERON_RECEIVER_IDLE_STRATEGY=idle)
+        if len(cpus) >= 3:
+            env.update(AERON_CONDUCTOR_CPU_AFFINITY=cpus[0], AERON_SENDER_CPU_AFFINITY=cpus[1],
+                       AERON_RECEIVER_CPU_AFFINITY=cpus[2])
+    elif mode == "SHARED":
+        env["AERON_SHARED_IDLE_STRATEGY"] = idle
+        if cpus:
+            env["AERON_CONDUCTOR_CPU_AFFINITY"] = cpus[0]
+    else:
+        env.update(AERON_CONDUCTOR_IDLE_STRATEGY=idle, AERON_SHAREDNETWORK_IDLE_STRATEGY=idle)
+        if len(cpus) >= 2:
+            env.update(AERON_CONDUCTOR_CPU_AFFINITY=cpus[0], AERON_SENDER_CPU_AFFINITY=cpus[1])
+    return {"cmd": ["aeronmd"], "env": {k: str(v) for k, v in env.items()}, "cpus": cpus, "dir": aeron_dir(run),
+            "ready_timeout_s": 20}
 
 
 def _ts_rows(path: Path, prefix: str) -> list[str]:
@@ -100,6 +147,7 @@ def execute(run: Run, rdir: Path, host: dict[str, Any], host_cfg: dict[str, Any]
     ring_dir = shm_dir(p, host, host_cfg)
     specs, phases = worker_specs(run, pl, ring_dir, host)
     drv = driver_spec(run, pl)
+    rj["driver"] = drv
     prefixes = [f"{ring_dir}/ct-{run.id}-", f"/dev/shm/ct-aeron-{run.id}"]
     raw = rdir / "raw" / host.get("hostname", "local")
     status, reason = "failed", None
