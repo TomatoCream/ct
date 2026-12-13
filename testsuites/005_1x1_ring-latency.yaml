@@ -1,13 +1,12 @@
-# testsuites/005_1x1_ring-latency.yaml: shm ring vs the c2c floor, 1x1, 64 B .. 64 KiB (plan 004 §13).
+# testsuites/005_1x1_ring-latency.yaml: every medium vs the c2c floor, 1x1, 64 B .. 64 KiB (plan 004 §13).
 name: ring-latency
 description: >
-  shm ring, 1 writer x 1 reader, rate max + block, 1 GiB per run through a 128 MiB ring,
-  every message size from 64 B to 64 KiB on three placements. At rate max e2e is mostly
+  shm ring, Aeron IPC / UDP and WebSocket, 1 writer x 1 reader, rate max + block, 1 GiB per run
+  (shm: 128 MiB ring; Aeron: 3 x 32 MiB terms), every message size from 64 B to 64 KiB on three placements. At rate max e2e is mostly
   queueing; transit_p50 against c2c (testsuites/004_1x1_c2c.yaml) shows the hand-off cost.
 
 defaults:
   test: ring
-  medium: shm
   writers: 1
   readers: 1
   bytes: 1g
@@ -15,10 +14,11 @@ defaults:
 
 groups:
   - name: size-placement
-    description: 64 B .. 64 KiB, same CCD / cross CCD / SMT sibling, default window (whole ring)
+    description: 64 B .. 64 KiB x same CCD / cross CCD / SMT sibling x medium, default window
     matrix:
       msg_size: [64, 128, 256, 512, 1k, 2k, 4k, 8k, 16k, 32k, 64k]
       placement: [same_l3, cross_l3, smt_sibling]
+      medium: [shm, aeron_ipc, aeron_udp, uws]
 
   - name: size-small-window
     description: "a 64 KiB window keeps the ring in cache: the hand-off, not DRAM"
@@ -26,3 +26,4 @@ groups:
     matrix:
       msg_size: [64, 256, 1k, 4k]
       placement: [same_l3, cross_l3]
+      medium: [shm, aeron_ipc, aeron_udp, uws]

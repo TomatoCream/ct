@@ -2,7 +2,7 @@
 name: ring-saturation
 description: >
   At rate max + block, e2e ~ window / throughput. Window from 64 KiB (in L2) to the whole
-  128 MiB ring (DRAM), two placements, three message sizes, with counters.
+  128 MiB (DRAM), two placements, three message sizes, every medium, with counters.
 
 defaults:
   test: ring
@@ -11,8 +11,9 @@ defaults:
 
 groups:
   - name: window
-    description: window 64 KiB .. 128 MiB x placement x message size
+    description: window 64 KiB .. 128 MiB x placement x message size x medium
     matrix:
       window: [64k, 512k, 4m, 32m, 128m]
       placement: [same_l3, cross_l3]
       msg_size: [64, 1k, 16k]
+      medium: [shm, aeron_ipc, aeron_udp, uws]
