@@ -312,7 +312,9 @@ class Ring(Kind):
         w99, lost = agg.get("wait_p99"), agg.get("lost")
         if not isinstance(rx, (int, float)):
             return "-", ""
-        first = f"{rx / 1e6:.2f} M msg/s  e2e p50 {_ns(p50)} p99 {_ns(p99)}"
+        gb = agg.get("rx_gb_per_s")
+        gbs = f" {gb:.2f} GB/s" if isinstance(gb, (int, float)) else ""
+        first = f"{rx / 1e6:.2f} M msg/s{gbs}  e2e p50 {_ns(p50)} p99 {_ns(p99)}"
         second = f"wait p99 {_ns(w99)}" + (f"  lost {int(lost)}" if lost else "")
         return first, second
 
