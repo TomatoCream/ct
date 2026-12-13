@@ -11,7 +11,9 @@
 #include <string>
 
 #include "core.hpp"
+#include "c2c.hpp"
 #include "latency_test.hpp"
+#include "ring_worker.hpp"
 #include "write.hpp"
 
 namespace {
@@ -25,6 +27,8 @@ struct Kind {
 constexpr Kind kKinds[] = {
     {"write", ct::run_write, "store messages into a shared-memory region (bandwidth, faults, fences)"},
     {"latency", ct::run_latency, "pointer-chasing load latency over a buffer (L1 / L2 / L3 / DRAM)"},
+    {"ring", ct::run_ring, "M writers x N readers over a shared-memory ring / Aeron / WebSocket (one worker)"},
+    {"c2c", ct::run_c2c, "core-to-core hand-off floor: ping-pong of 1..N cache lines between two CPUs"},
 };
 
 } // namespace
@@ -48,7 +52,7 @@ int main(int argc, char** argv) {
   try {
     ct::ArgMap args = ct::parse_argv(argc, argv);
     auto it = args.find("test");
-    if (it == args.end()) ct::finish(1, "failed", "missing --test (one of: write, latency)");
+    if (it == args.end()) ct::finish(1, "failed", "missing --test (one of: write, latency, ring, c2c)");
     const std::string test = it->second;
     args.erase(it);
     for (const auto& k : kKinds)

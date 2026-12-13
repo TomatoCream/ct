@@ -90,5 +90,12 @@ sanitize:
 
 # Clean build artifacts and generated LSP files
 clean:
-    rm -rf build build-sanitize
+    rm -rf build build-sanitize build-tsan
     rm -f compile_commands.json .clangd
+
+# Ring tests under ThreadSanitizer (separate build dir)
+tsan:
+    cmake -B build-tsan -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCT_NATIVE=ON \
+      -DCMAKE_CXX_FLAGS="-fsanitize=thread -g" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
+    cmake --build build-tsan --target test_ring
+    CT_RING_MSGS=300000 TSAN_OPTIONS=halt_on_error=1 ./build-tsan/test_ring

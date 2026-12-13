@@ -37,16 +37,19 @@ add_custom_target(build_info ALL
     -P ${CMAKE_SOURCE_DIR}/cmake/build_info.cmake
   BYPRODUCTS ${CMAKE_BINARY_DIR}/gen/build_info.hpp)
 
-set(CT_INCLUDES src/common src/write src/latency ${CMAKE_BINARY_DIR}/gen)
+set(CT_INCLUDES src/common src/write src/latency src/ring src/c2c ${CMAKE_BINARY_DIR}/gen)
+
+find_package(Threads REQUIRED)
 
 add_library(ct_latency STATIC src/latency/latency.cpp)
 target_compile_options(ct_latency PRIVATE ${CT_OPT_FLAGS} -Wall -Wextra)
 target_include_directories(ct_latency PUBLIC src/latency)
 
-add_executable(ct-core src/main.cpp src/write/write.cpp src/latency/latency_test.cpp)
+add_executable(ct-core src/main.cpp src/write/write.cpp src/latency/latency_test.cpp
+  src/ring/ring_worker.cpp src/c2c/c2c.cpp)
 target_compile_options(ct-core PRIVATE ${CT_OPT_FLAGS} -Wall -Wextra)
 target_include_directories(ct-core PRIVATE ${CT_INCLUDES})
-target_link_libraries(ct-core PRIVATE ct_latency)
+target_link_libraries(ct-core PRIVATE ct_latency Threads::Threads)
 add_dependencies(ct-core build_info)
 
 enable_testing()
@@ -55,6 +58,13 @@ target_compile_options(test_write PRIVATE ${CT_OPT_FLAGS} -Wall -Wextra)
 target_include_directories(test_write PRIVATE ${CT_INCLUDES})
 add_dependencies(test_write build_info)
 add_test(NAME write COMMAND test_write)
+
+add_executable(test_ring tests/test_ring.cpp)
+target_compile_options(test_ring PRIVATE ${CT_OPT_FLAGS} -Wall -Wextra)
+target_include_directories(test_ring PRIVATE ${CT_INCLUDES})
+target_link_libraries(test_ring PRIVATE Threads::Threads)
+add_dependencies(test_ring build_info)
+add_test(NAME ring COMMAND test_ring)
 
 add_executable(test_latency tests/test_latency.cpp)
 target_link_libraries(test_latency PRIVATE ct_latency)
