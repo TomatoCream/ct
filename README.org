@@ -165,6 +165,25 @@ GB/s, steady, one core:
 - The step at 32 MiB is the CCD's L3 filling up.
 - For a ring a reader polls, keep it in L3 and use cached stores; NT stores make the reader pay DRAM latency (~110 ns, see latency).
 
+** Which method for 256 B and 1 KiB messages (128 MiB ring)
+
+ns per message, writer side only (=results/write-128m=, shm, 4 KiB pages, =madvise=):
+
+| Method                              | 256 B | 1 KiB |
+|-------------------------------------+-------+-------|
+| =avx512_copy= (cached)              |  11.7 |  51.3 |
+| =memcpy=                            |  11.8 |  58.2 |
+| =rep_movsb=                         |  13.7 |  57.7 |
+| =avx512_nt_copy=, fence per block   |   9.8 |  39.0 |
+| =avx512_nt_copy=, fence per message | 104.5 | 130.8 |
+
+- Use a cached copy: =memcpy= is as good as anything at 256 B; at 1 KiB an inlined AVX-512 copy is ~12 % faster.
+- Publish the index with a release store: a plain =mov= on x86, no fence.
+- NT copy is 15–25 % faster for the writer only when one =sfence= covers a batch; it leaves the data
+  in DRAM, so a reader pays ~110 ns per line. A fence per message costs ~97 ns: never.
+- In a ring of 16 MiB or less (fits L3) the same cached copy is ~7 ns at 256 B.
+- Reader-side latency is not measured yet (=reader:= is not implemented).
+
 * Host setup (one time, outside ct)
 
 ct never changes system settings. =ct host= checks each item and prints the
