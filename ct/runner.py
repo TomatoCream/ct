@@ -306,6 +306,13 @@ def run_suite(
         )
         log.flush()
         on_result(line)
+    if not only:
+        # results/<suite> mirrors the suite file: drop runs the file no longer has
+        keep = {r.hash for r in runs}
+        for d in suite_dir.glob("r[0-9]*-*"):
+            if d.is_dir() and d.name.rsplit("-", 1)[-1] not in keep:
+                log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {d.name} removed: no longer in the suite\n")
+                shutil.rmtree(d)
     log.close()
     results.write_tables(suite_dir)
     return suite_dir
