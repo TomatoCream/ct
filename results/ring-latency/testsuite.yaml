@@ -1,0 +1,26 @@
+# testsuites/ring-latency.yaml: shm ring vs the c2c floor, 1x1, 64 B .. 64 KiB (plan 004 §13).
+name: ring-latency
+description: >
+  shm ring, 1 writer x 1 reader, rate max + block, 1 GiB per run through a 128 MiB ring,
+  every message size from 64 B to 64 KiB on three placements. At rate max e2e is mostly
+  queueing; transit_p50 against c2c (testsuites/c2c.yaml) shows the hand-off cost.
+
+defaults:
+  test: ring
+  medium: shm
+  writers: 1
+  readers: 1
+  bytes: 1g
+  perf: "off"
+
+groups:
+  - name: size-placement
+    matrix:
+      msg_size: [64, 128, 256, 512, 1k, 2k, 4k, 8k, 16k, 32k, 64k]
+      placement: [same_l3, cross_l3, smt_sibling]
+
+  - name: size-small-window     # a 64 KiB window keeps the ring in cache: the hand-off, not DRAM
+    defaults: { window: 64k }
+    matrix:
+      msg_size: [64, 256, 1k, 4k]
+      placement: [same_l3, cross_l3]

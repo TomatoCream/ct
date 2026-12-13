@@ -1,0 +1,230 @@
+{
+ "run_id": "r0015-edc189",
+ "groups": [
+  "lines"
+ ],
+ "params": {
+  "repeats": 1,
+  "perf": "off",
+  "placement": "cross_l3",
+  "lines": 16,
+  "round_trips": 0,
+  "test": "c2c"
+ },
+ "cpu": 1,
+ "host_hash": "ae998cd6ca0a",
+ "perf_mode": "off",
+ "headline_valid": true,
+ "test": "c2c",
+ "disasm": null,
+ "glibc": null,
+ "cpus": [
+  1,
+  9
+ ],
+ "cmd": [
+  "/home/df/projects/ct/build/ct-core",
+  "--run_id",
+  "r0015-edc189",
+  "--out",
+  "results/c2c/r0015-edc189",
+  "--cpu",
+  "1",
+  "--repeats",
+  "1",
+  "--perf",
+  "off",
+  "--placement",
+  "cross_l3",
+  "--lines",
+  "16",
+  "--round_trips",
+  "0",
+  "--test",
+  "c2c",
+  "--cpu_a",
+  "1",
+  "--cpu_b",
+  "9"
+ ],
+ "wall_s": 0.542290891004086,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "1026faac846bb166",
+   "settings": "cd6fa16fd22418b6",
+   "all": "0c8c57a5cc708ecc"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-14T01:00:37+0800",
+    "loadavg": [
+     2.64,
+     2.56,
+     2.32
+    ],
+    "uptime_s": 38357.6,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5237365,
+     "9": 4985951,
+     "min": 1480856,
+     "max": 5264819
+    },
+    "temps_c": {
+     "k10temp.Tctl": 84.375,
+     "k10temp.Tccd1": 86.625,
+     "k10temp.Tccd2": 63.25
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 387252,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.02,
+      "cpu_pct": 99.9
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-14T01:00:37+0800",
+    "loadavg": [
+     2.59,
+     2.55,
+     2.32
+    ],
+    "uptime_s": 38358.16,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 5283674,
+     "9": 5033070,
+     "min": 1480856,
+     "max": 5295067
+    },
+    "temps_c": {
+     "k10temp.Tctl": 84.375,
+     "k10temp.Tccd1": 76.0,
+     "k10temp.Tccd2": 63.25
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 387252,
+      "comm": "White Knuckle.e",
+      "cpu_s": 0.3,
+      "cpu_pct": 53.4
+     },
+     {
+      "pid": 264148,
+      "comm": "steamwebhelper",
+      "cpu_s": 0.02,
+      "cpu_pct": 3.6
+     },
+     {
+      "pid": 387526,
+      "comm": "gameoverlayui",
+      "cpu_s": 0.01,
+      "cpu_pct": 1.8
+     },
+     {
+      "pid": 387166,
+      "comm": "wineserver",
+      "cpu_s": 0.01,
+      "cpu_pct": 1.8
+     },
+     {
+      "pid": 372458,
+      "comm": "kworker/u130:4-events_unbound",
+      "cpu_s": 0.01,
+      "cpu_pct": 1.8
+     }
+    ]
+   }
+  },
+  "drift": []
+ },
+ "status": "ok",
+ "reason": null,
+ "core": {
+  "status": "ok",
+  "reason": null,
+  "test": "c2c",
+  "run_id": "r0015-edc189",
+  "tsc_hz": 2495312102,
+  "lines": 16,
+  "placement": "cross_l3",
+  "cpu_a": 1,
+  "cpu_b": 9,
+  "round_trips": 62500,
+  "repeats": [
+   {
+    "one_way": {
+     "count": 62500,
+     "mean": 245.046096,
+     "min": 105,
+     "p50": 210.5,
+     "p90": 333.5,
+     "p99": 449.5,
+     "p999": 707.5,
+     "max": 46582
+    }
+   }
+  ],
+  "build": {
+   "name": "ct-core",
+   "compiler": "Clang",
+   "compiler_version": "21.1.8",
+   "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+   "build_type": "Release",
+   "git_commit": "d5ac53acfdc6",
+   "git_dirty": true,
+   "avx2": true,
+   "avx512": true,
+   "glibc": "2.42",
+   "aeron_version": "aeron version=1.44.1 commit=+guilty",
+   "aeron_path": "/nix/store/1p2khv2dv0swqjcwcz6dsigihvc7hl6m-aeron-cpp-1.50.2",
+   "uws_path": "/nix/store/0i87smgxjn63v7iip3g3f6x8cs3gfjpr-source",
+   "media": [
+    "shm",
+    "aeron_ipc",
+    "aeron_udp",
+    "uws"
+   ],
+   "glibc_tunables_env": null
+  }
+ }
+}

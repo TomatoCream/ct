@@ -1,0 +1,35 @@
+2026-12-14T01:00:27 inventory n1n1 0c8c57a5cc708ecc checks: busy-host
+2026-12-14T01:00:28 r0000-225f3a ok c2c c2c 1 line(s) 64 same_l3 40.0 ns one-way p50 
+2026-12-14T01:00:28 r0001-88f4a3 ok c2c c2c 2 line(s) 128 same_l3 30.0 ns one-way p50 
+2026-12-14T01:00:29 r0002-e8a78e ok c2c c2c 4 line(s) 256 same_l3 50.0 ns one-way p50 
+2026-12-14T01:00:30 r0003-b61711 ok c2c c2c 8 line(s) 512 same_l3 60.0 ns one-way p50 
+2026-12-14T01:00:30 r0004-28047a ok c2c c2c 16 line(s) 1024 same_l3 70.0 ns one-way p50 
+2026-12-14T01:00:31 r0005-6ed6c5 ok c2c c2c 32 line(s) 2048 same_l3 115.0 ns one-way p50 
+2026-12-14T01:00:31 r0006-92f25c ok c2c c2c 64 line(s) 4096 same_l3 210.5 ns one-way p50 
+2026-12-14T01:00:32 r0007-02a9ee ok c2c c2c 128 line(s) 8192 same_l3 349.5 ns one-way p50 
+2026-12-14T01:00:32 r0008-630593 ok c2c c2c 256 line(s) 16384 same_l3 675.5 ns one-way p50 
+2026-12-14T01:00:33 r0009-70dfb4 ok c2c c2c 512 line(s) 32768 same_l3 1239.5 ns one-way p50 
+2026-12-14T01:00:34 r0010-0f67d2 ok c2c c2c 1024 line(s) 65536 same_l3 2767.5 ns one-way p50 
+2026-12-14T01:00:35 r0011-ffacce ok c2c c2c 1 line(s) 64 cross_l3 154.5 ns one-way p50 
+2026-12-14T01:00:35 r0012-39eeb6 ok c2c c2c 2 line(s) 128 cross_l3 154.5 ns one-way p50 
+2026-12-14T01:00:36 r0013-2f9bc1 ok c2c c2c 4 line(s) 256 cross_l3 160.5 ns one-way p50 
+2026-12-14T01:00:37 r0014-321ee0 ok c2c c2c 8 line(s) 512 cross_l3 190.5 ns one-way p50 
+2026-12-14T01:00:37 r0015-edc189 ok c2c c2c 16 line(s) 1024 cross_l3 210.5 ns one-way p50 
+2026-12-14T01:00:38 r0016-8c8daa ok c2c c2c 32 line(s) 2048 cross_l3 449.5 ns one-way p50 
+2026-12-14T01:00:38 r0017-8c54d3 ok c2c c2c 64 line(s) 4096 cross_l3 707.5 ns one-way p50 
+2026-12-14T01:00:39 r0018-ca4c87 ok c2c c2c 128 line(s) 8192 cross_l3 1191.5 ns one-way p50 
+2026-12-14T01:00:40 r0019-426b54 ok c2c c2c 256 line(s) 16384 cross_l3 2159.5 ns one-way p50 
+2026-12-14T01:00:40 r0020-3bb1a7 ok c2c c2c 512 line(s) 32768 cross_l3 4127.5 ns one-way p50 
+2026-12-14T01:00:41 r0021-ba507b ok c2c c2c 1024 line(s) 65536 cross_l3 5791.5 ns one-way p50 
+2026-12-14T01:00:42 r0022-348261 ok c2c c2c 1 line(s) 64 smt_sibling 30.0 ns one-way p50 
+2026-12-14T01:00:43 r0023-7f5e53 ok c2c c2c 2 line(s) 128 smt_sibling 30.0 ns one-way p50 
+2026-12-14T01:00:43 r0024-71df95 ok c2c c2c 4 line(s) 256 smt_sibling 30.0 ns one-way p50 
+2026-12-14T01:00:44 r0025-6910dd ok c2c c2c 8 line(s) 512 smt_sibling 35.0 ns one-way p50 
+2026-12-14T01:00:44 r0026-bc3f98 ok c2c c2c 16 line(s) 1024 smt_sibling 40.0 ns one-way p50 
+2026-12-14T01:00:45 r0027-223fbe ok c2c c2c 32 line(s) 2048 smt_sibling 95.0 ns one-way p50 
+2026-12-14T01:00:45 r0028-137ae8 ok c2c c2c 64 line(s) 4096 smt_sibling 174.5 ns one-way p50 
+2026-12-14T01:00:46 r0029-98cdef ok c2c c2c 128 line(s) 8192 smt_sibling 321.5 ns one-way p50 
+2026-12-14T01:00:47 r0030-9e1c89 ok c2c c2c 256 line(s) 16384 smt_sibling 603.5 ns one-way p50 
+2026-12-14T01:00:47 r0031-9b41c0 ok c2c c2c 512 line(s) 32768 smt_sibling 1175.5 ns one-way p50 
+2026-12-14T01:00:48 r0032-7bfd2b ok c2c c2c 1024 line(s) 65536 smt_sibling 2191.5 ns one-way p50 
+2026-12-14T01:00:50 r0033-e90e50 ok c2c c2c 1 line(s) 64 matrix 240 pairs 

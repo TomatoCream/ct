@@ -1,0 +1,5 @@
+run_id,host,cpu,l3,medium,t_ns,phase,role,id,stream,msgs,bytes,e2e_p50,e2e_p90,e2e_p99,e2e_p999,e2e_max,transit_p50,transit_p99,transit_max,wait_p50,wait_p99,wait_max,lag_p50,lag_p99,lag_max,backpressure,lost,corrupt,empty_polls,cycles,instructions,llc_miss,dtlb_miss
+r0023-8a13e0,n1n1,9,1,aeron_ipc,1797181753734777246,warmup,reader,0,0,32768,33554432,3983.5,175103.5,199679.5,203110.0,203110.0,3951.5,199679.5,203000.0,,,,,,,0,0,0,71677,,,,
+r0023-8a13e0,n1n1,9,1,aeron_ipc,1797181753790536075,measure,reader,0,0,262144,268435456,987.5,10559.5,29823.5,37119.5,40265.0,723.5,29823.5,40185.0,,,,,,,0,0,0,891384,,,,
+r0023-8a13e0,n1n1,1,0,aeron_ipc,1797181753734746127,warmup,writer,0,0,32768,33554432,,,,,,,,,50.0,643.5,5850.0,0.0,0.0,0.0,1,0,0,0,,,,
+r0023-8a13e0,n1n1,1,0,aeron_ipc,1797181753790535301,measure,writer,0,0,262144,268435456,,,,,,,,,90.0,747.5,8215.0,0.0,0.0,0.0,8,0,0,0,,,,

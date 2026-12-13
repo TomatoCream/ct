@@ -15,6 +15,8 @@ one pinned process and collects the results.
 |-----------+--------------------------------------------------------------------------+----------------------------------------|
 | =latency= | How long does one dependent load take from L1, L2, L3 and DRAM?          | =plans/000_cache_latency_benchmark.org= |
 | =write=   | What is the fastest way for one writer to put messages into shared memory? | =plans/001_write.org=                  |
+| =ring=    | How long does a message take from M writer processes to N readers (shm ring vs Aeron, WebSocket)? | =plans/004_ring_latency.org= |
+| =c2c=     | What does the bare core-to-core hand-off cost (the floor for =ring=)?    | =plans/004_ring_latency.org=           |
 
 More kinds will be added (see [[*Adding a test kind][Adding a test kind]]).
 
@@ -67,8 +69,10 @@ groups:
 - A combination the host can't make (no huge pages, no AVX-512, ...) is =skipped= with the
   reason; =ct plan= shows these before anything runs.
 
-Shipped: =smoke.yaml= (every kind, < 10 s), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
-=write-128m.yaml= (~7 min). Anchors (=&name=) can be kept under =vars:=.
+Shipped: =smoke.yaml= (every kind, < 1 min), =latency.yaml= (~1 min), =write-ring.yaml= (~3 min),
+=write-128m.yaml= (~7 min); for =ring= / =c2c= (=just ring= runs them all): =c2c.yaml=,
+=ring-latency.yaml=, =ring-design.yaml=, =ring-saturation.yaml=, =fan-out.yaml=, =mxn.yaml=, =fair.yaml=.
+A group may carry =when:= sub-matrices (=when: {writers: {2: {readers: [2, 4]}}}=). Anchors (=&name=) can be kept under =vars:=.
 
 * Test kind: latency
 
@@ -184,6 +188,63 @@ ns per message, writer side only (=results/write-128m=, shm, 4 KiB pages, =madvi
 - In a ring of 16 MiB or less (fits L3) the same cached copy is ~7 ns at 256 B.
 - Reader-side latency is not measured yet (=reader:= is not implemented).
 
+* Test kinds: ring and c2c
+
+=ring= sends =bytes= (default 1 GiB) of =msg_size= messages from =writers= processes to =readers=
+processes through a =medium=, at =rate: max= with =policy: block= (the slowest reader sets the pace).
+
+| =medium=    | What                                                                          |
+|-------------+-------------------------------------------------------------------------------|
+| =shm=       | our ring: one =/dev/shm= segment per writer, 128 MiB (=ring_bytes=), broadcast, wraps |
+| =aeron_ipc= | Aeron exclusive publication over IPC; =aeronmd= per run, 3 x 32 MiB terms       |
+| =aeron_udp= | the same over loopback UDP                                                    |
+| =uws=       | uWebSockets server (writer), minimal RFC 6455 client (reader), loopback TCP  |
+
+- Each message carries a 32 B header with =seq=, =t_sched= and =t_commit= (TSC). Each reader takes its
+  own TSC on arrival, so for every message:
+  - *transit* = recv - commit: time in the medium (the hand-off);
+  - *wait* = commit - attempt: time the writer was blocked;
+  - *lag* = attempt - sched: time behind schedule (0 at =rate: max=);
+  - *e2e* = recv - sched = lag + wait + transit (checked on the means, flag =identity=).
+- At =rate: max= the ring is full, so e2e ~ window / throughput: queueing, not hand-off. =window=
+  (an equal in-flight byte limit on every medium) and =transit= show the hand-off.
+- Placement (=placement=): =same_l3=, =cross_l3=, =spread=, =smt_sibling=, =explicit=; CPU 0 and the agent's
+  CPU are left free. =ct topology= shows what each name gives on this host.
+- Workers run under a *node agent* (=ct agent=, JSON lines over TCP port 7000); =ct run= spawns one
+  when none listens. Every run: snapshot, prepare (spawn + pin + READY), start at a common realtime,
+  wait, collect, cleanup (no =/dev/shm/ct-*= left), snapshot + drift.
+- =perf: stat= adds cycles, instructions and where each line came from (AMD
+  =ls_any_fills_from_sys.*=: own L2 / own CCX / other CCX / DRAM) per message per role.
+
+=c2c= ping-pongs =lines= cache lines between two pinned threads; one-way = RTT / 2. =placement: matrix=
+measures every pair of physical cores (=matrix.csv=).
+
+** Results: AMD Ryzen 9 7945HX
+
+=results/c2c=, =ring-latency=, =fair= (2026-12-14). The host was not idle (load 3-4, flag =preempted= on
+many runs), so p99 and beyond are noisy; p50 is steady across repeats.
+
+| one-way p50, 64 B                    | same L3 (CCD) | other L3 | SMT sibling |
+|--------------------------------------+---------------+----------+-------------|
+| =c2c= floor (1 line)                 |         40 ns |   155 ns |       30 ns |
+| =ring= shm 1x1, transit, 64 KiB window |       50 ns |  ~360 ns |           - |
+
+| 1x1 cross L3, window 64 KiB | transit p50, 64 B | 64 B msgs/s | transit p50, 1 KiB | 1 KiB msgs/s |
+|-----------------------------+-------------------+-------------+--------------------+--------------|
+| =shm=                       |            210 ns |        33 M |             2.4 us |        9.5 M |
+| =aeron_ipc=                 |            135 ns |        23 M |             400 ns |        6.9 M |
+| =uws=                       |            7.6 us |       3.8 M |              12 us |        1.0 M |
+| =aeron_udp=                 |            124 us |       5.4 M |             156 us |        0.4 M |
+
+- At =rate: max= the reader is saturated, so *transit includes queueing inside the window*
+  (~ window / throughput): 256 B .. 4 KiB messages show microseconds, not the hand-off. Only where
+  the reader outruns the writer (64 B) is transit the bare hand-off. A paced =rate= measures the
+  hand-off at every size (left for later: every suite is max + block for now).
+- shm moves more messages per second than Aeron IPC at the same window; Aeron's lower transit at 1 KiB
+  is the reader keeping up more often (it is slower to publish), not a faster hand-off.
+- aeron_udp transit is its whole window in flight through loopback UDP; uws is one TCP write per
+  cork, ~8 us per message at 64 B.
+
 * Host setup (one time, outside ct)
 
 ct never changes system settings. =ct host= checks each item and prints the
@@ -244,6 +305,8 @@ results/<suite>/
   repeats.csv              one row per repeat
   r0007-1a2b3c/
     run.json  status  counters.json  stderr.log  [blocks.csv.gz]  [perf/]
+  r0012-4d5e6f/            ring: histograms merged over workers + the time series
+    run.json  status  workers.json  timeseries.csv  hist_{e2e,transit,wait,lag}.csv  raw/  [matrix.csv: c2c]
 #+end_example
 
 =runs.csv= has the union of every kind's columns; a column a kind doesn't
@@ -258,15 +321,19 @@ have is empty. =blocks.csv.gz= (write's per-block time series) and
 | =src/common/=               | args + exit protocol, JSON, TSC timing + pinning, perf counters, =/proc= |
 | =src/latency/=              | latency kind: buffer, cycle, =chase=, the run                    |
 | =src/write/=                | write kind: methods, regions, messages, the run                  |
+| =src/ring/=                 | ring kind: shm ring, message, histogram, worker, Aeron + uws media |
+| =src/c2c/=                  | c2c kind: ping-pong, all-pairs matrix                            |
 | =tests/=                    | C++ tests per kind, =check_disasm.py= (hot loops of every kind)  |
 | =ct/=                       | Python: =cli=, =suite= (schema + expansion), =plan=, =host=, =runner=, =results=, =disasm= |
 | =ct/kinds/=                 | one module per test kind + the registry                          |
 | =ct/inventory.py=, =ct/pack.py= | hostinv per suite / per run; =ct pack=                       |
+| =ct/agent.py=, =ct/ring_run.py=, =ct/placement.py=, =ct/hist.py= | node agent; one ring run; CPU placement; histogram merge |
 | =hostinv/=                  | machine inventory: library, CLI, probe, fixtures, tests (own README) |
 | =tests_py/=                 | pytest                                                           |
-| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-ring.yaml=, =write-128m.yaml= |
+| =testsuites/=               | =smoke.yaml=, =latency.yaml=, =write-*.yaml=, =c2c.yaml=, =ring-*.yaml=, =fan-out=, =mxn=, =fair= |
 | =notebooks/ct.py=           | marimo: latency staircase + write panels                         |
-| =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace |
+| =notebooks/ring.py=         | marimo: ring + c2c panels 1-8 (=just ring-notebook=)              |
+| =flake.nix=                 | dev shell: LLVM 21 + libc++, CMake, Ninja, Python + packages, perf, strace, Aeron, uWebSockets source |
 
 =ct-core= protocol: one run per process, =--key value= args, one JSON summary
 line on stdout, exit 0 ok / 2 skipped / 1 failed.

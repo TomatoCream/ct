@@ -1,0 +1,5 @@
+run_id,host,cpu,l3,medium,t_ns,phase,role,id,stream,msgs,bytes,e2e_p50,e2e_p90,e2e_p99,e2e_p999,e2e_max,transit_p50,transit_p99,transit_max,wait_p50,wait_p99,wait_max,lag_p50,lag_p99,lag_max,backpressure,lost,corrupt,empty_polls,cycles,instructions,llc_miss,dtlb_miss
+r0037-6bfccd,n1n1,2,0,shm,1797181358967185518,warmup,reader,0,0,131072,134217728,4015.5,4255.5,5855.5,10431.5,14817.0,3951.5,5727.5,14757.0,,,,,,,0,0,0,107280,,,,
+r0037-6bfccd,n1n1,2,0,shm,1797181359044849784,measure,reader,0,0,1048576,1073741824,4191.5,4319.5,5535.5,11455.5,260298.0,4127.5,5471.5,259035.0,,,,,,,0,0,0,556775,,,,
+r0037-6bfccd,n1n1,1,0,shm,1797181358967163952,warmup,writer,0,0,131072,134217728,,,,,,,,,50.0,250.5,13695.0,0.0,0.0,0.0,138491,0,0,0,,,,
+r0037-6bfccd,n1n1,1,0,shm,1797181359044844595,measure,writer,0,0,1048576,1073741824,,,,,,,,,50.0,230.5,260248.0,0.0,0.0,0.0,1355210,0,0,0,,,,

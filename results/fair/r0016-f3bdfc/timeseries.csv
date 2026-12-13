@@ -1,0 +1,7 @@
+run_id,host,cpu,l3,medium,t_ns,phase,role,id,stream,msgs,bytes,e2e_p50,e2e_p90,e2e_p99,e2e_p999,e2e_max,transit_p50,transit_p99,transit_max,wait_p50,wait_p99,wait_max,lag_p50,lag_p99,lag_max,backpressure,lost,corrupt,empty_polls,cycles,instructions,llc_miss,dtlb_miss
+r0016-f3bdfc,n1n1,2,0,aeron_ipc,1797181735343544031,warmup,reader,0,0,524288,33554432,60.0,100.0,210.5,2511.5,12533.0,50.0,190.5,4157.0,,,,,,,0,0,0,25337,,,,
+r0016-f3bdfc,n1n1,2,0,aeron_ipc,1797181735429728455,measure,reader,0,0,3130252,200336128,70.0,170.5,61695.5,110079.5,117019.0,50.0,61695.5,117009.0,,,,,,,0,0,0,69467,,,,
+r0016-f3bdfc,n1n1,2,0,aeron_ipc,1797181735459512105,measure,reader,0,0,1064052,68099328,70.0,190.5,83455.5,105983.5,107581.0,60.0,83455.5,107571.0,,,,,,,0,0,0,20127,,,,
+r0016-f3bdfc,n1n1,1,0,aeron_ipc,1797181735343523152,warmup,writer,0,0,524288,33554432,,,,,,,,,10.0,60.0,12393.0,0.0,0.0,0.0,24,0,0,0,,,,
+r0016-f3bdfc,n1n1,1,0,aeron_ipc,1797181735429851395,measure,writer,0,0,3134315,200596160,,,,,,,,,10.0,60.0,82414.0,0.0,0.0,0.0,143,0,0,0,,,,
+r0016-f3bdfc,n1n1,1,0,aeron_ipc,1797181735459514279,measure,writer,0,0,1059989,67839296,,,,,,,,,10.0,60.0,7704.0,0.0,0.0,0.0,49,0,0,0,,,,

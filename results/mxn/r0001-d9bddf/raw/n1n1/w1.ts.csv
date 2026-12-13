@@ -1,0 +1,3 @@
+t_ns,phase,role,id,stream,msgs,bytes,e2e_p50,e2e_p90,e2e_p99,e2e_p999,e2e_max,transit_p50,transit_p99,transit_max,wait_p50,wait_p99,wait_max,lag_p50,lag_p99,lag_max,backpressure,lost,corrupt,empty_polls,cycles,instructions,llc_miss,dtlb_miss
+1797181679428188679,warmup,writer,1,1,65536,67108864,,,,,,,,,30.0,619.5,82825.0,0.0,0.0,0.0,0,0,0,0,45909464,11200887,488231,16815
+1797181679474995840,measure,writer,1,1,262144,268435456,,,,,,,,,70.0,707.5,10860.0,0.0,0.0,0.0,0,0,0,0,229287950,54355673,1818842,49240

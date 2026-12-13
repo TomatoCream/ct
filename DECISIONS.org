@@ -127,3 +127,36 @@ Open choices from =plans/000=, =001=, =002= and how each was settled.
   =region_size= is a multiple of 1 GiB).
 - A 128 MiB pass is ~5 ms, so =passes: 20= / =warmup_passes: 2= (was 5 / 1) for a steady median; the suite
   takes ~7 min instead of ~13.
+
+* ring + c2c (plan 004, 2026-12-14)
+Open choices from the plan, as built:
+- *Slot index wraps* (=seq mod slot_count=), so =ring_bytes= need not be a power of two: 128 MiB / any
+  =slot_bytes= works. A divide per message is lost in the hand-off (~40 ns and up).
+- *Aeron =term_length= default 32 MiB* (96 MiB log): the log is always 3 terms of a power of two, so
+  128 MiB is impossible. Its in-flight window is term_length / 2 = 16 MiB unless =window= is set; with
+  =window=, =term_length= = next_pow2(2 x window) (>= 64 KiB) and =socket_buf= >= =window=.
+- *Explicit placement* that breaks the rules (a CPU twice, the agent's CPU, an SMT sibling in use) is
+  a =skipped= run with the reason, not an error: a suite can carry explicit groups for other hosts.
+- *Cursors per stream* (=--cursors=): a reader of several writers owns one cursor in each writer's
+  segment; =max_readers= bounds the cursor table.
+- *Phases by seq*, not by time: warmup = the first =warmup_bytes / msg_size= messages; every worker
+  agrees on the boundary without a clock. =max_s= truncates the measure phase (flag =truncated=).
+- *=repeats= are runs*: =repeat: 0..n-1= is a hidden matrix key, so each repeat has its own run id,
+  folder, histograms and resume. Only non-zero repeats change the id.
+- *Identity check on means*: e2e = lag + wait + transit holds exactly per message; percentiles don't
+  add, so the check compares means, tolerance max(5 ns, 2 %). A failure is the =identity= flag.
+- *Run id hash over non-default keys* (+ test, medium, writers, readers): adding a key with a default
+  later keeps old run ids, so =results/= resumes across versions.
+- *Reader pre-touch*: readers also =MADV_POPULATE_WRITE= their mapping, and the time-series buffer is
+  touched before START: measured =minflt= is 0 on both sides (checked by the smoke test).
+- *Aeron*: one C client per process in agent-invoker mode (no client thread to place); =try_claim= when
+  the message fits one frame, =offer= from a staging buffer above it; the C media driver =aeronmd= per run
+  with its own =AERON_DIR= under =/dev/shm=, pinned per the placement. The packaged library reports
+  1.44.1 although nixpkgs names it 1.50.2: =--version= records the library's own string.
+- *uws*: uSockets 0.8 has only a blocking =us_loop_run=, so =src/ring/us_pump.c= is one non-blocking
+  epoll pass; the writer busy-spins like the other media. Readers are a 150-line RFC 6455 client (no
+  uWS client exists). uWS's own =maxBackpressure= drops messages, so it is off; the writer reports
+  BackPressured itself above =ws_max_backpressure= buffered bytes per reader. =t_commit= = written into
+  the cork buffer, so corking delay is transit.
+- *perf stat* counts whole worker processes (warmup + the TSC calibration included); per-message
+  columns are named =<role>_stat_<event>_per_msg= so they are not mistaken for measure-phase counters.

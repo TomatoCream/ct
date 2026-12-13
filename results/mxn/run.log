@@ -1,0 +1,8 @@
+2026-12-14T01:07:54 agent n1n1 pid 412340 cpu 15 (spawned)
+2026-12-14T01:07:54 inventory n1n1 9a049949abdfc470 checks: busy-host
+2026-12-14T01:07:56 r0000-a856f4 ok ring shm 2x2 64 spread 101.38 M msg/s  e2e p50 46.92 ms p99 80.22 ms 
+2026-12-14T01:07:59 r0001-d9bddf ok ring shm 2x2 1024 spread 18.86 M msg/s  e2e p50 20.05 ms p99 23.99 ms 
+2026-12-14T01:08:02 r0002-e9092a ok ring shm 4x4 64 spread 176.73 M msg/s  e2e p50 177.21 ms p99 202.38 ms 
+2026-12-14T01:08:05 r0003-d64f88 ok ring shm 4x4 1024 spread 46.02 M msg/s  e2e p50 44.83 ms p99 53.22 ms 
+2026-12-14T01:08:05 r0004-baa5fa skipped ring shm 8x8 64 spread - needs 1 more cores for reader 4 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:08:05 r0005-57bb48 skipped ring shm 8x8 1024 spread - needs 1 more cores for reader 4 in L3 group 1, host has 0 free (6 usable in that group)

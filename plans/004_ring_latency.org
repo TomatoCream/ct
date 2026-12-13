@@ -590,6 +590,9 @@ results/<suite>/
   confidence intervals across repeats.
 
 * 21. Deliverables, in order
+Status 2026-12-14: steps 1-10 done (commits 750f07c .. f5f094c); choices made on the way in =DECISIONS.org=
+(ring + c2c). Not done: confidence intervals across repeats (§20).
+
 1. Flake: Aeron; =--version= with Aeron path.
 2. C++ common: clock (calibration, stamp overhead), histogram, =MsgHeader=, fill / verify; tests.
 3. Kind =c2c= + =testsuites/c2c.yaml= + notebook panel. This gives the floor first.
@@ -600,4 +603,4 @@ results/<suite>/
 8. =ring-latency=, =ring-design=, =ring-saturation= suites; notebook panels 1–4.
 9. Aeron IPC / UDP, then uws; =fair=, =fan-out=, =mxn=; the remaining panels.
 10. Perf modes =stat= / =record= for =ring=.
-- After each step: tests green, commit (this repo has no remote).
+- After each step: tests green, commit and push.

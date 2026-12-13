@@ -1,0 +1,32 @@
+2026-12-14T01:05:41 agent n1n1 pid 411121 cpu 15 (spawned)
+2026-12-14T01:05:41 inventory n1n1 9a049949abdfc470 checks: busy-host
+2026-12-14T01:05:44 r0000-baed92 ok ring shm 1x1 64 same_l3 43.94 M msg/s  e2e p50 60 ns p99 2.54 us 
+2026-12-14T01:05:47 r0001-879b2d ok ring shm 1x1 1024 same_l3 13.87 M msg/s  e2e p50 4.26 us p99 5.86 us 
+2026-12-14T01:05:49 r0002-4e3b8c ok ring shm 1x1 16384 same_l3 1.00 M msg/s  e2e p50 2.61 us p99 3.70 us 
+2026-12-14T01:05:53 r0003-4edc28 ok ring shm 1x1 64 cross_l3 20.22 M msg/s  e2e p50 362 ns p99 4.70 us 
+2026-12-14T01:05:56 r0004-cef4ea ok ring shm 1x1 1024 cross_l3 5.36 M msg/s  e2e p50 612 ns p99 6.37 us 
+2026-12-14T01:05:58 r0005-c6410d ok ring shm 1x1 16384 cross_l3 0.61 M msg/s  e2e p50 1.96 us p99 4.58 us 
+2026-12-14T01:06:01 r0006-7c7a5a ok ring shm 1x1 64 same_l3 44.44 M msg/s  e2e p50 70 ns p99 17.79 us 
+2026-12-14T01:06:04 r0007-127196 ok ring shm 1x1 1024 same_l3 13.18 M msg/s  e2e p50 18.05 us p99 44.29 us 
+2026-12-14T01:06:06 r0008-6a91fc ok ring shm 1x1 16384 same_l3 1.06 M msg/s  e2e p50 25.73 us p99 34.56 us 
+2026-12-14T01:06:10 r0009-660908 ok ring shm 1x1 64 cross_l3 20.52 M msg/s  e2e p50 370 ns p99 3.15 us 
+2026-12-14T01:06:12 r0010-90373f ok ring shm 1x1 1024 cross_l3 5.13 M msg/s  e2e p50 564 ns p99 21.89 us 
+2026-12-14T01:06:15 r0011-f4e32d ok ring shm 1x1 16384 cross_l3 0.57 M msg/s  e2e p50 1.98 us p99 8.38 us 
+2026-12-14T01:06:18 r0012-203bd5 ok ring shm 1x1 64 same_l3 43.23 M msg/s  e2e p50 60 ns p99 844 ns 
+2026-12-14T01:06:21 r0013-6a9ef5 ok ring shm 1x1 1024 same_l3 12.26 M msg/s  e2e p50 292.86 us p99 468.99 us 
+2026-12-14T01:06:23 r0014-df7568 ok ring shm 1x1 16384 same_l3 1.00 M msg/s  e2e p50 166.91 us p99 254.98 us 
+2026-12-14T01:06:27 r0015-fbdd57 ok ring shm 1x1 64 cross_l3 20.64 M msg/s  e2e p50 370 ns p99 2.29 us 
+2026-12-14T01:06:29 r0016-9c0d08 ok ring shm 1x1 1024 cross_l3 5.08 M msg/s  e2e p50 564 ns p99 22.14 us 
+2026-12-14T01:06:32 r0017-69b993 ok ring shm 1x1 16384 cross_l3 0.62 M msg/s  e2e p50 1.94 us p99 124.42 us 
+2026-12-14T01:06:35 r0018-401f52 ok ring shm 1x1 64 same_l3 44.38 M msg/s  e2e p50 70 ns p99 24.45 us 
+2026-12-14T01:06:37 r0019-6b811d ok ring shm 1x1 1024 same_l3 13.16 M msg/s  e2e p50 230.40 us p99 1.25 ms 
+2026-12-14T01:06:40 r0020-0b517b ok ring shm 1x1 16384 same_l3 0.77 M msg/s  e2e p50 2.24 ms p99 3.85 ms 
+2026-12-14T01:06:43 r0021-9e28ab ok ring shm 1x1 64 cross_l3 20.69 M msg/s  e2e p50 370 ns p99 1.91 us 
+2026-12-14T01:06:46 r0022-eabe3b ok ring shm 1x1 1024 cross_l3 5.07 M msg/s  e2e p50 588 ns p99 27.52 us 
+2026-12-14T01:06:49 r0023-444eb3 ok ring shm 1x1 16384 cross_l3 0.57 M msg/s  e2e p50 2.13 us p99 1.43 ms 
+2026-12-14T01:06:52 r0024-552adc ok ring shm 1x1 64 same_l3 43.84 M msg/s  e2e p50 70 ns p99 3.06 us 
+2026-12-14T01:06:54 r0025-552733 ok ring shm 1x1 1024 same_l3 12.33 M msg/s  e2e p50 468.99 us p99 1.24 ms 
+2026-12-14T01:06:57 r0026-6b98cf ok ring shm 1x1 16384 same_l3 0.82 M msg/s  e2e p50 7.05 ms p99 9.90 ms 
+2026-12-14T01:07:00 r0027-c49c15 ok ring shm 1x1 64 cross_l3 20.47 M msg/s  e2e p50 370 ns p99 3.12 us 
+2026-12-14T01:07:03 r0028-533242 ok ring shm 1x1 1024 cross_l3 5.04 M msg/s  e2e p50 548 ns p99 18.30 us 
+2026-12-14T01:07:06 r0029-125621 ok ring shm 1x1 16384 cross_l3 0.60 M msg/s  e2e p50 2.02 us p99 205.82 us 

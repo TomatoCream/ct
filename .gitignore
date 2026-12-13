@@ -86,3 +86,4 @@ results/**/perf/perf.data*
 # ct pack output
 dist/
 hostinv/build/
+results/**/raw/**/*.perf.data*

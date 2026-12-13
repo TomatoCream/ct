@@ -1,0 +1,19 @@
+# testsuites/c2c.yaml: the core-to-core floor the ring is judged against (plan 004 §10.3).
+name: c2c
+description: >
+  One-way hand-off between two cores: same L3 (CCD), other L3, SMT sibling, for 1 .. 1024 lines
+  (64 B .. 64 KiB, the ideal ring at that message size), plus the all-pairs matrix (1 line).
+
+defaults:
+  test: c2c
+
+groups:
+  - name: lines
+    matrix:
+      placement: [same_l3, cross_l3, smt_sibling]
+      lines: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+
+  - name: matrix
+    defaults: { placement: matrix, matrix_round_trips: 20000 }
+    matrix:
+      lines: [1]

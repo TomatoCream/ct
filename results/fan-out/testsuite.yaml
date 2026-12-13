@@ -1,0 +1,16 @@
+# testsuites/fan-out.yaml: one writer, 1..64 readers (runs that don't fit the host are skipped).
+name: fan-out
+description: One shm writer broadcasting 64 B and 1 KiB messages to N readers spread over the L3 groups.
+
+defaults:
+  test: ring
+  writers: 1
+  placement: spread
+  bytes: 512m
+  perf: counters
+
+groups:
+  - name: readers
+    matrix:
+      readers: [1, 2, 4, 6, 8, 12, 16, 32, 64]
+      msg_size: [64, 1k]

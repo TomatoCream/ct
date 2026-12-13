@@ -1,0 +1,20 @@
+2026-12-14T01:07:12 agent n1n1 pid 411849 cpu 15 (spawned)
+2026-12-14T01:07:12 inventory n1n1 9a049949abdfc470 checks: busy-host
+2026-12-14T01:07:15 r0000-2d0310 ok ring shm 1x1 64 spread 19.88 M msg/s  e2e p50 362 ns p99 2.99 us 
+2026-12-14T01:07:17 r0001-24d928 ok ring shm 1x1 1024 spread 4.73 M msg/s  e2e p50 524 ns p99 22.40 us 
+2026-12-14T01:07:20 r0002-221230 ok ring shm 1x2 64 spread 35.49 M msg/s  e2e p50 230 ns p99 1.32 us 
+2026-12-14T01:07:23 r0003-92a3c2 ok ring shm 1x2 1024 spread 8.92 M msg/s  e2e p50 620 ns p99 78.34 us 
+2026-12-14T01:07:26 r0004-46dda3 ok ring shm 1x4 64 spread 62.27 M msg/s  e2e p50 230 ns p99 884 ns 
+2026-12-14T01:07:29 r0005-ead02d ok ring shm 1x4 1024 spread 17.05 M msg/s  e2e p50 772 ns p99 774.14 us 
+2026-12-14T01:07:32 r0006-609804 ok ring shm 1x6 64 spread 83.99 M msg/s  e2e p50 240 ns p99 908 ns 
+2026-12-14T01:07:35 r0007-54c0e4 ok ring shm 1x6 1024 spread 20.16 M msg/s  e2e p50 604 ns p99 29.82 us 
+2026-12-14T01:07:38 r0008-b13f27 ok ring shm 1x8 64 spread 90.09 M msg/s  e2e p50 262 ns p99 1.56 us 
+2026-12-14T01:07:41 r0009-700040 ok ring shm 1x8 1024 spread 31.00 M msg/s  e2e p50 1.05 us p99 112.13 us 
+2026-12-14T01:07:45 r0010-a77a65 ok ring shm 1x12 64 spread 85.60 M msg/s  e2e p50 330 ns p99 1.51 us 
+2026-12-14T01:07:48 r0011-04469f ok ring shm 1x12 1024 spread 58.31 M msg/s  e2e p50 73.22 us p99 428.03 us 
+2026-12-14T01:07:48 r0012-33d96f skipped ring shm 1x16 64 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:07:48 r0013-e19a20 skipped ring shm 1x16 1024 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:07:48 r0014-ddd10d skipped ring shm 1x32 64 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:07:48 r0015-fff1a7 skipped ring shm 1x32 1024 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:07:48 r0016-bc08fc skipped ring shm 1x64 64 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
+2026-12-14T01:07:48 r0017-37a04f skipped ring shm 1x64 1024 spread - needs 1 more cores for reader 12 in L3 group 1, host has 0 free (6 usable in that group)
