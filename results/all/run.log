@@ -1,0 +1,880 @@
+2026-12-14T01:49:32 agent n1n1 pid 449136 cpu 15 (spawned)
+2026-12-14T01:49:32 inventory n1n1 f3219103b66834ea checks: busy-host
+2026-12-14T01:49:33 r0000-8cb727 ok latency chase 4096 thp 0.74 ns/hop 
+2026-12-14T01:49:33 r0001-2b573c ok latency chase 6144 thp 0.75 ns/hop 
+2026-12-14T01:49:33 r0002-2b5d42 ok latency chase 8192 thp 0.74 ns/hop 
+2026-12-14T01:49:33 r0003-f05522 ok latency chase 12288 thp 0.74 ns/hop 
+2026-12-14T01:49:33 r0004-b4e81f ok latency chase 16384 thp 0.75 ns/hop 
+2026-12-14T01:49:34 r0005-cd0349 ok latency chase 24576 thp 0.74 ns/hop 
+2026-12-14T01:49:34 r0006-ba5a0a ok latency chase 32768 thp 0.81 ns/hop 
+2026-12-14T01:49:34 r0007-e11a53 ok latency chase 49152 thp 2.63 ns/hop 
+2026-12-14T01:49:34 r0008-2edc50 ok latency chase 65536 thp 2.63 ns/hop 
+2026-12-14T01:49:35 r0009-a4724b ok latency chase 98304 thp 2.59 ns/hop 
+2026-12-14T01:49:35 r0010-3fa937 ok latency chase 131072 thp 2.59 ns/hop 
+2026-12-14T01:49:35 r0011-1512e6 ok latency chase 196608 thp 2.59 ns/hop 
+2026-12-14T01:49:35 r0012-f930aa ok latency chase 262144 thp 2.60 ns/hop 
+2026-12-14T01:49:36 r0013-9bcd73 ok latency chase 393216 thp 2.60 ns/hop 
+2026-12-14T01:49:36 r0014-76bdd6 ok latency chase 524288 thp 2.60 ns/hop 
+2026-12-14T01:49:36 r0015-37e041 ok latency chase 786432 thp 2.61 ns/hop 
+2026-12-14T01:49:36 r0016-9e2767 ok latency chase 1048576 thp 2.73 ns/hop 
+2026-12-14T01:49:37 r0017-2db7f0 ok latency chase 1572864 thp 6.70 ns/hop 
+2026-12-14T01:49:37 r0018-c56aec ok latency chase 2097152 thp 7.32 ns/hop 
+2026-12-14T01:49:38 r0019-02de4c ok latency chase 3145728 thp 8.02 ns/hop 
+2026-12-14T01:49:38 r0020-a29bb0 ok latency chase 4194304 thp 8.77 ns/hop 
+2026-12-14T01:49:38 r0021-68d2cb ok latency chase 6291456 thp 9.11 ns/hop 
+2026-12-14T01:49:39 r0022-7c35c5 ok latency chase 8388608 thp 8.94 ns/hop 
+2026-12-14T01:49:39 r0023-73075f ok latency chase 12582912 thp 10.03 ns/hop 
+2026-12-14T01:49:40 r0024-de0bd9 ok latency chase 16777216 thp 12.82 ns/hop 
+2026-12-14T01:49:42 r0025-440ea4 ok latency chase 25165824 thp 67.94 ns/hop 
+2026-12-14T01:49:45 r0026-34156c ok latency chase 33554432 thp 79.94 ns/hop 
+2026-12-14T01:49:48 r0027-bf55c9 ok latency chase 50331648 thp 102.40 ns/hop 
+2026-12-14T01:49:51 r0028-19fb44 ok latency chase 67108864 thp 101.74 ns/hop 
+2026-12-14T01:49:54 r0029-76da04 ok latency chase 100663296 thp 106.74 ns/hop 
+2026-12-14T01:49:57 r0030-d32c77 ok latency chase 134217728 thp 105.27 ns/hop 
+2026-12-14T01:50:01 r0031-4caa6d ok latency chase 201326592 thp 110.13 ns/hop 
+2026-12-14T01:50:04 r0032-3b6ed1 ok latency chase 268435456 thp 106.66 ns/hop 
+2026-12-14T01:50:08 r0033-d0909e ok latency chase 402653184 thp 108.47 ns/hop 
+2026-12-14T01:50:13 r0034-3234cf ok latency chase 536870912 thp 101.12 ns/hop 
+2026-12-14T01:50:18 r0035-da0da8 ok latency chase 805306368 thp 103.26 ns/hop 
+2026-12-14T01:50:23 r0036-545eeb ok latency chase 1073741824 thp 106.71 ns/hop 
+2026-12-14T01:50:24 r0037-88e064 ok latency chase 32768 4k 0.74 ns/hop 
+2026-12-14T01:50:24 r0038-804387 ok latency chase 1048576 4k 5.72 ns/hop 
+2026-12-14T01:50:25 r0039-f0b1a9 ok latency chase 16777216 4k 12.13 ns/hop 
+2026-12-14T01:50:27 r0040-410b99 ok latency chase 67108864 4k 91.90 ns/hop 
+2026-12-14T01:50:31 r0041-2ec2d3 ok latency chase 268435456 4k 119.33 ns/hop 
+2026-12-14T01:50:39 r0042-cd1f72 ok latency chase 1073741824 4k 120.36 ns/hop 
+2026-12-14T01:50:39 r0043-873660 ok latency chase 32768 2m 0.81 ns/hop 
+2026-12-14T01:50:39 r0044-948705 ok latency chase 1048576 2m 2.70 ns/hop 
+2026-12-14T01:50:39 r0045-fafd0f ok latency chase 16777216 2m 9.68 ns/hop 
+2026-12-14T01:50:42 r0046-068674 ok latency chase 67108864 2m 86.18 ns/hop 
+2026-12-14T01:50:46 r0047-e30f18 ok latency chase 268435456 2m 104.67 ns/hop 
+2026-12-14T01:50:51 r0048-940bb5 ok latency chase 1073741824 2m 105.01 ns/hop 
+2026-12-14T01:50:52 r0049-aeb663 ok write memset 64 shm_open/4k 29.70 GB/s 2.2 ns/msg 
+2026-12-14T01:50:52 r0050-7caabf ok write memset 256 shm_open/4k 92.30 GB/s 2.8 ns/msg 
+2026-12-14T01:50:53 r0051-bf1225 ok write memset 4096 shm_open/4k 143.01 GB/s 28.6 ns/msg 
+2026-12-14T01:50:54 r0052-6d83b7 ok write memset 65536 shm_open/4k 148.69 GB/s 440.8 ns/msg 
+2026-12-14T01:50:54 r0053-6a257f ok write avx512 64 shm_open/4k 73.72 GB/s 0.9 ns/msg 
+2026-12-14T01:50:55 r0054-7eab05 ok write avx512 256 shm_open/4k 128.31 GB/s 2.0 ns/msg 
+2026-12-14T01:50:55 r0055-d199ea ok write avx512 4096 shm_open/4k 148.69 GB/s 27.5 ns/msg 
+2026-12-14T01:50:56 r0056-8a0684 ok write avx512 65536 shm_open/4k 150.40 GB/s 435.8 ns/msg 
+2026-12-14T01:50:58 r0057-7510a4 ok write avx512_nt 64 shm_open/4k 0.67 GB/s 95.4 ns/msg 
+2026-12-14T01:50:59 r0058-912dde ok write avx512_nt 256 shm_open/4k 2.57 GB/s 99.5 ns/msg 
+2026-12-14T01:50:59 r0059-0cc839 ok write avx512_nt 4096 shm_open/4k 18.41 GB/s 222.4 ns/msg 
+2026-12-14T01:51:00 r0060-19e635 ok write avx512_nt 65536 shm_open/4k 33.51 GB/s 1956.0 ns/msg 
+2026-12-14T01:51:00 r0061-7e775c ok write avx512_nt 64 shm_open/4k 29.08 GB/s 2.2 ns/msg 
+2026-12-14T01:51:01 r0062-68c690 ok write avx512_nt 256 shm_open/4k 29.17 GB/s 8.8 ns/msg 
+2026-12-14T01:51:02 r0063-71fd2d ok write avx512_nt 4096 shm_open/4k 29.20 GB/s 140.2 ns/msg 
+2026-12-14T01:51:02 r0064-f5844f ok write avx512_nt 65536 shm_open/4k 35.27 GB/s 1858.2 ns/msg 
+2026-12-14T01:51:03 r0065-1dfcdc ok write rep_stosb 64 shm_open/4k 27.66 GB/s 2.3 ns/msg 
+2026-12-14T01:51:03 r0066-8d070c ok write rep_stosb 256 shm_open/4k 34.84 GB/s 7.3 ns/msg 
+2026-12-14T01:51:04 r0067-927667 ok write rep_stosb 4096 shm_open/4k 134.23 GB/s 30.5 ns/msg 
+2026-12-14T01:51:05 r0068-d54073 ok write rep_stosb 65536 shm_open/4k 149.54 GB/s 438.2 ns/msg 
+2026-12-14T01:51:05 r0069-4baaba ok write memcpy 64 shm_open/4k 11.67 GB/s 5.5 ns/msg 
+2026-12-14T01:51:06 r0070-dba8ef ok write memcpy 256 shm_open/4k 38.31 GB/s 6.7 ns/msg 
+2026-12-14T01:51:06 r0071-4a40c4 ok write memcpy 4096 shm_open/4k 78.58 GB/s 52.1 ns/msg 
+2026-12-14T01:51:07 r0072-399367 ok write memcpy 65536 shm_open/4k 53.51 GB/s 1224.8 ns/msg 
+2026-12-14T01:51:08 r0073-465808 ok write avx512_copy 64 shm_open/4k 12.56 GB/s 5.1 ns/msg 
+2026-12-14T01:51:08 r0074-2ce7eb ok write avx512_copy 256 shm_open/4k 39.00 GB/s 6.6 ns/msg 
+2026-12-14T01:51:09 r0075-2e9fb3 ok write avx512_copy 4096 shm_open/4k 75.63 GB/s 54.2 ns/msg 
+2026-12-14T01:51:09 r0076-b43989 ok write avx512_copy 65536 shm_open/4k 53.29 GB/s 1229.8 ns/msg 
+2026-12-14T01:51:11 r0077-b5f1fc ok write avx512_nt_copy 64 shm_open/4k 0.66 GB/s 96.7 ns/msg 
+2026-12-14T01:51:12 r0078-4e9c89 ok write avx512_nt_copy 256 shm_open/4k 2.54 GB/s 100.8 ns/msg 
+2026-12-14T01:51:13 r0079-47ac03 ok write avx512_nt_copy 4096 shm_open/4k 16.63 GB/s 246.2 ns/msg 
+2026-12-14T01:51:13 r0080-76ed11 ok write avx512_nt_copy 65536 shm_open/4k 27.49 GB/s 2384.2 ns/msg 
+2026-12-14T01:51:14 r0081-0e5ff0 ok write avx512_nt_copy 64 shm_open/4k 12.28 GB/s 5.2 ns/msg 
+2026-12-14T01:51:14 r0082-af9d21 ok write avx512_nt_copy 256 shm_open/4k 28.88 GB/s 8.9 ns/msg 
+2026-12-14T01:51:15 r0083-901a58 ok write avx512_nt_copy 4096 shm_open/4k 29.30 GB/s 139.8 ns/msg 
+2026-12-14T01:51:16 r0084-945621 ok write avx512_nt_copy 65536 shm_open/4k 31.49 GB/s 2081.2 ns/msg 
+2026-12-14T01:51:16 r0085-a44686 ok write memset 64 shm_open/4k 30.25 GB/s 2.1 ns/msg 
+2026-12-14T01:51:17 r0086-2262f0 ok write memset 256 shm_open/4k 95.15 GB/s 2.7 ns/msg 
+2026-12-14T01:51:18 r0087-4b4d1b ok write memset 4096 shm_open/4k 132.50 GB/s 30.9 ns/msg 
+2026-12-14T01:51:18 r0088-f12fdb ok write memset 65536 shm_open/4k 132.50 GB/s 494.6 ns/msg 
+2026-12-14T01:51:19 r0089-74895c ok write avx512 64 shm_open/4k 75.19 GB/s 0.9 ns/msg 
+2026-12-14T01:51:19 r0090-ed5b1d ok write avx512 256 shm_open/4k 116.30 GB/s 2.2 ns/msg 
+2026-12-14T01:51:20 r0091-d86e5f ok write avx512 4096 shm_open/4k 132.00 GB/s 31.0 ns/msg 
+2026-12-14T01:51:21 r0092-fba5da ok write avx512 65536 shm_open/4k 133.00 GB/s 492.8 ns/msg 
+2026-12-14T01:51:26 r0093-802652 ok write avx512_nt 64 shm_open/4k 0.66 GB/s 96.6 ns/msg 
+2026-12-14T01:51:28 r0094-1751cf ok write avx512_nt 256 shm_open/4k 2.55 GB/s 100.3 ns/msg 
+2026-12-14T01:51:29 r0095-933e48 ok write avx512_nt 4096 shm_open/4k 18.25 GB/s 224.5 ns/msg 
+2026-12-14T01:51:30 r0096-be5246 ok write avx512_nt 65536 shm_open/4k 28.23 GB/s 2321.2 ns/msg 
+2026-12-14T01:51:30 r0097-8fbc6c ok write avx512_nt 64 shm_open/4k 28.01 GB/s 2.3 ns/msg 
+2026-12-14T01:51:31 r0098-6aa280 ok write avx512_nt 256 shm_open/4k 27.99 GB/s 9.1 ns/msg 
+2026-12-14T01:51:32 r0099-d685d8 ok write avx512_nt 4096 shm_open/4k 27.51 GB/s 148.9 ns/msg 
+2026-12-14T01:51:32 r0100-1bd987 ok write avx512_nt 65536 shm_open/4k 29.23 GB/s 2242.0 ns/msg 
+2026-12-14T01:51:33 r0101-dbac65 ok write rep_stosb 64 shm_open/4k 27.64 GB/s 2.3 ns/msg 
+2026-12-14T01:51:34 r0102-940aa3 ok write rep_stosb 256 shm_open/4k 35.03 GB/s 7.3 ns/msg 
+2026-12-14T01:51:34 r0103-a8cf07 ok write rep_stosb 4096 shm_open/4k 124.90 GB/s 32.8 ns/msg 
+2026-12-14T01:51:35 r0104-88c5d5 ok write rep_stosb 65536 shm_open/4k 132.00 GB/s 496.5 ns/msg 
+2026-12-14T01:51:36 r0105-2ab3eb ok write memcpy 64 shm_open/4k 11.64 GB/s 5.5 ns/msg 
+2026-12-14T01:51:36 r0106-eff438 ok write memcpy 256 shm_open/4k 38.20 GB/s 6.7 ns/msg 
+2026-12-14T01:51:37 r0107-e1c580 ok write memcpy 4096 shm_open/4k 76.62 GB/s 53.5 ns/msg 
+2026-12-14T01:51:38 r0108-87600d ok write memcpy 65536 shm_open/4k 48.41 GB/s 1353.8 ns/msg 
+2026-12-14T01:51:38 r0109-360e82 ok write avx512_copy 64 shm_open/4k 12.61 GB/s 5.1 ns/msg 
+2026-12-14T01:51:39 r0110-6bd5a3 ok write avx512_copy 256 shm_open/4k 38.45 GB/s 6.7 ns/msg 
+2026-12-14T01:51:40 r0111-182c17 ok write avx512_copy 4096 shm_open/4k 74.02 GB/s 55.3 ns/msg 
+2026-12-14T01:51:40 r0112-276160 ok write avx512_copy 65536 shm_open/4k 48.52 GB/s 1350.6 ns/msg 
+2026-12-14T01:51:46 r0113-643e1d ok write avx512_nt_copy 64 shm_open/4k 0.66 GB/s 97.3 ns/msg 
+2026-12-14T01:51:48 r0114-fc8036 ok write avx512_nt_copy 256 shm_open/4k 2.50 GB/s 102.4 ns/msg 
+2026-12-14T01:51:49 r0115-b509d3 ok write avx512_nt_copy 4096 shm_open/4k 14.97 GB/s 273.6 ns/msg 
+2026-12-14T01:51:50 r0116-00a352 ok write avx512_nt_copy 65536 shm_open/4k 23.63 GB/s 2773.9 ns/msg 
+2026-12-14T01:51:51 r0117-bbdef5 ok write avx512_nt_copy 64 shm_open/4k 12.27 GB/s 5.2 ns/msg 
+2026-12-14T01:51:51 r0118-e97849 ok write avx512_nt_copy 256 shm_open/4k 27.86 GB/s 9.2 ns/msg 
+2026-12-14T01:51:52 r0119-7eab72 ok write avx512_nt_copy 4096 shm_open/4k 27.87 GB/s 147.0 ns/msg 
+2026-12-14T01:51:53 r0120-3129f7 ok write avx512_nt_copy 65536 shm_open/4k 28.47 GB/s 2301.8 ns/msg 
+2026-12-14T01:51:53 r0121-54a10c ok write memset 64 shm_open/4k 29.11 GB/s 2.2 ns/msg 
+2026-12-14T01:51:53 r0122-99214b ok write memset 256 shm_open/4k 95.75 GB/s 2.7 ns/msg 
+2026-12-14T01:51:53 r0123-e1a0e4 ok write memset 4096 shm_open/4k 136.30 GB/s 30.1 ns/msg 
+2026-12-14T01:51:54 r0124-6b3ac8 ok write memset 65536 shm_open/4k 138.56 GB/s 473.0 ns/msg 
+2026-12-14T01:51:54 r0125-f83635 ok write avx512 64 shm_open/4k 75.55 GB/s 0.8 ns/msg 
+2026-12-14T01:51:54 r0126-6603d7 ok write avx512 256 shm_open/4k 115.75 GB/s 2.2 ns/msg 
+2026-12-14T01:51:54 r0127-ce6fc3 ok write avx512 4096 shm_open/4k 138.01 GB/s 29.7 ns/msg 
+2026-12-14T01:51:55 r0128-ca96c6 ok write avx512 65536 shm_open/4k 138.63 GB/s 472.8 ns/msg 
+2026-12-14T01:51:57 r0129-276443 ok write avx512_nt 64 shm_open/4k 0.67 GB/s 95.8 ns/msg 
+2026-12-14T01:51:58 r0130-8f4833 ok write avx512_nt 256 shm_open/4k 2.55 GB/s 100.5 ns/msg 
+2026-12-14T01:51:58 r0131-691699 ok write avx512_nt 4096 shm_open/4k 18.15 GB/s 225.6 ns/msg 
+2026-12-14T01:51:58 r0132-944f4a ok write avx512_nt 65536 shm_open/4k 26.10 GB/s 2510.8 ns/msg 
+2026-12-14T01:51:59 r0133-8e74ce ok write avx512_nt 64 shm_open/4k 26.49 GB/s 2.4 ns/msg 
+2026-12-14T01:51:59 r0134-1a794f ok write avx512_nt 256 shm_open/4k 27.69 GB/s 9.2 ns/msg 
+2026-12-14T01:51:59 r0135-7368b3 ok write avx512_nt 4096 shm_open/4k 27.51 GB/s 148.9 ns/msg 
+2026-12-14T01:51:59 r0136-658d78 ok write avx512_nt 65536 shm_open/4k 27.95 GB/s 2344.6 ns/msg 
+2026-12-14T01:52:00 r0137-d398c2 ok write rep_stosb 64 shm_open/4k 27.22 GB/s 2.4 ns/msg 
+2026-12-14T01:52:00 r0138-d5d5e2 ok write rep_stosb 256 shm_open/4k 34.95 GB/s 7.3 ns/msg 
+2026-12-14T01:52:00 r0139-68fd19 ok write rep_stosb 4096 shm_open/4k 127.50 GB/s 32.1 ns/msg 
+2026-12-14T01:52:00 r0140-d6c61c ok write rep_stosb 65536 shm_open/4k 138.90 GB/s 471.8 ns/msg 
+2026-12-14T01:52:01 r0141-786988 ok write memcpy 64 shm_open/4k 11.67 GB/s 5.5 ns/msg 
+2026-12-14T01:52:01 r0142-8502ed ok write memcpy 256 shm_open/4k 37.76 GB/s 6.8 ns/msg 
+2026-12-14T01:52:01 r0143-c4d260 ok write memcpy 4096 shm_open/4k 78.51 GB/s 52.2 ns/msg 
+2026-12-14T01:52:02 r0144-344e72 ok write memcpy 65536 shm_open/4k 47.71 GB/s 1373.6 ns/msg 
+2026-12-14T01:52:02 r0145-d6822c ok write avx512_copy 64 shm_open/4k 12.62 GB/s 5.1 ns/msg 
+2026-12-14T01:52:02 r0146-7ab9fd ok write avx512_copy 256 shm_open/4k 38.15 GB/s 6.7 ns/msg 
+2026-12-14T01:52:02 r0147-1be97b ok write avx512_copy 4096 shm_open/4k 76.54 GB/s 53.5 ns/msg 
+2026-12-14T01:52:03 r0148-eae228 ok write avx512_copy 65536 shm_open/4k 48.24 GB/s 1358.5 ns/msg 
+2026-12-14T01:52:05 r0149-3f8ff5 ok write avx512_nt_copy 64 shm_open/4k 0.66 GB/s 96.5 ns/msg 
+2026-12-14T01:52:06 r0150-72a990 ok write avx512_nt_copy 256 shm_open/4k 2.49 GB/s 102.7 ns/msg 
+2026-12-14T01:52:06 r0151-0e5f51 ok write avx512_nt_copy 4096 shm_open/4k 16.36 GB/s 250.4 ns/msg 
+2026-12-14T01:52:06 r0152-e82dc0 ok write avx512_nt_copy 65536 shm_open/4k 23.03 GB/s 2845.4 ns/msg 
+2026-12-14T01:52:06 r0153-a81b4e ok write avx512_nt_copy 64 shm_open/4k 12.42 GB/s 5.2 ns/msg 
+2026-12-14T01:52:07 r0154-9e39c7 ok write avx512_nt_copy 256 shm_open/4k 27.59 GB/s 9.3 ns/msg 
+2026-12-14T01:52:07 r0155-39ece0 ok write avx512_nt_copy 4096 shm_open/4k 27.68 GB/s 148.0 ns/msg 
+2026-12-14T01:52:07 r0156-bc9226 ok write avx512_nt_copy 65536 shm_open/4k 27.51 GB/s 2382.4 ns/msg 
+2026-12-14T01:52:08 r0157-c99785 ok write memset 64 shm_open/4k 29.42 GB/s 2.2 ns/msg 
+2026-12-14T01:52:08 r0158-8ab7f7 ok write memset 256 shm_open/4k 91.23 GB/s 2.8 ns/msg 
+2026-12-14T01:52:08 r0159-4cacc9 ok write memset 4096 shm_open/4k 128.24 GB/s 31.9 ns/msg 
+2026-12-14T01:52:09 r0160-c09d13 ok write memset 65536 shm_open/4k 99.56 GB/s 658.3 ns/msg 
+2026-12-14T01:52:09 r0161-84e290 ok write avx512 64 shm_open/4k 70.61 GB/s 0.9 ns/msg 
+2026-12-14T01:52:09 r0162-cbec9a ok write avx512 256 shm_open/4k 106.69 GB/s 2.4 ns/msg 
+2026-12-14T01:52:10 r0163-9f2694 ok write avx512 4096 shm_open/4k 130.08 GB/s 31.5 ns/msg 
+2026-12-14T01:52:10 r0164-af8897 ok write avx512 65536 shm_open/4k 134.01 GB/s 489.0 ns/msg 
+2026-12-14T01:52:18 r0165-8e876d ok write avx512_nt 64 shm_open/4k 0.66 GB/s 96.8 ns/msg 
+2026-12-14T01:52:21 r0166-334729 ok write avx512_nt 256 shm_open/4k 2.53 GB/s 101.0 ns/msg 
+2026-12-14T01:52:21 r0167-aab8a7 ok write avx512_nt 4096 shm_open/4k 17.91 GB/s 228.6 ns/msg 
+2026-12-14T01:52:22 r0168-a1e865 ok write avx512_nt 65536 shm_open/4k 26.68 GB/s 2456.5 ns/msg 
+2026-12-14T01:52:22 r0169-472bb5 ok write avx512_nt 64 shm_open/4k 26.93 GB/s 2.4 ns/msg 
+2026-12-14T01:52:23 r0170-fc87de ok write avx512_nt 256 shm_open/4k 27.46 GB/s 9.3 ns/msg 
+2026-12-14T01:52:23 r0171-572689 ok write avx512_nt 4096 shm_open/4k 27.14 GB/s 150.9 ns/msg 
+2026-12-14T01:52:24 r0172-0a02e7 ok write avx512_nt 65536 shm_open/4k 27.49 GB/s 2384.1 ns/msg 
+2026-12-14T01:52:24 r0173-5251d0 ok write rep_stosb 64 shm_open/4k 26.22 GB/s 2.4 ns/msg 
+2026-12-14T01:52:25 r0174-ea2fa7 ok write rep_stosb 256 shm_open/4k 32.37 GB/s 7.9 ns/msg 
+2026-12-14T01:52:25 r0175-46bb36 ok write rep_stosb 4096 shm_open/4k 89.76 GB/s 45.6 ns/msg 
+2026-12-14T01:52:25 r0176-70917f ok write rep_stosb 65536 shm_open/4k 121.67 GB/s 538.6 ns/msg 
+2026-12-14T01:52:26 r0177-df6618 ok write memcpy 64 shm_open/4k 11.51 GB/s 5.6 ns/msg 
+2026-12-14T01:52:27 r0178-dbf49c ok write memcpy 256 shm_open/4k 37.22 GB/s 6.9 ns/msg 
+2026-12-14T01:52:27 r0179-77d79e ok write memcpy 4096 shm_open/4k 75.47 GB/s 54.3 ns/msg 
+2026-12-14T01:52:27 r0180-f16294 ok write memcpy 65536 shm_open/4k 41.60 GB/s 1575.3 ns/msg 
+2026-12-14T01:52:28 r0181-2e000a ok write avx512_copy 64 shm_open/4k 12.40 GB/s 5.2 ns/msg 
+2026-12-14T01:52:28 r0182-806308 ok write avx512_copy 256 shm_open/4k 37.54 GB/s 6.8 ns/msg 
+2026-12-14T01:52:29 r0183-c923a6 ok write avx512_copy 4096 shm_open/4k 73.40 GB/s 55.8 ns/msg 
+2026-12-14T01:52:29 r0184-8ba397 ok write avx512_copy 65536 shm_open/4k 45.95 GB/s 1426.1 ns/msg 
+2026-12-14T01:52:37 r0185-eebf75 ok write avx512_nt_copy 64 shm_open/4k 0.66 GB/s 96.5 ns/msg 
+2026-12-14T01:52:40 r0186-1432fc ok write avx512_nt_copy 256 shm_open/4k 2.49 GB/s 102.9 ns/msg 
+2026-12-14T01:52:40 r0187-a1cf01 ok write avx512_nt_copy 4096 shm_open/4k 16.24 GB/s 252.2 ns/msg 
+2026-12-14T01:52:41 r0188-d76f69 ok write avx512_nt_copy 65536 shm_open/4k 22.72 GB/s 2884.9 ns/msg 
+2026-12-14T01:52:41 r0189-462e79 ok write avx512_nt_copy 64 shm_open/4k 12.41 GB/s 5.2 ns/msg 
+2026-12-14T01:52:42 r0190-f0144e ok write avx512_nt_copy 256 shm_open/4k 27.36 GB/s 9.4 ns/msg 
+2026-12-14T01:52:42 r0191-e42cdd ok write avx512_nt_copy 4096 shm_open/4k 27.42 GB/s 149.4 ns/msg 
+2026-12-14T01:52:43 r0192-39c2f4 ok write avx512_nt_copy 65536 shm_open/4k 27.13 GB/s 2415.3 ns/msg 
+2026-12-14T01:52:43 r0193-f8c48f ok write memset 64 shm_open/4k 27.34 GB/s 2.3 ns/msg 
+2026-12-14T01:52:44 r0194-aa9b35 ok write memset 256 shm_open/4k 49.80 GB/s 5.1 ns/msg 
+2026-12-14T01:52:44 r0195-40b335 ok write memset 4096 shm_open/4k 56.15 GB/s 72.9 ns/msg 
+2026-12-14T01:52:44 r0196-3a11d6 ok write memset 65536 shm_open/4k 57.00 GB/s 1149.7 ns/msg 
+2026-12-14T01:52:45 r0197-b67456 ok write avx512 64 shm_open/4k 46.01 GB/s 1.4 ns/msg 
+2026-12-14T01:52:45 r0198-872d12 ok write avx512 256 shm_open/4k 50.19 GB/s 5.1 ns/msg 
+2026-12-14T01:52:45 r0199-dff60e ok write avx512 4096 shm_open/4k 56.72 GB/s 72.2 ns/msg 
+2026-12-14T01:52:46 r0200-ef3e52 ok write avx512 65536 shm_open/4k 56.50 GB/s 1160.0 ns/msg 
+2026-12-14T01:52:53 r0201-c16c84 ok write avx512_nt 64 shm_open/4k 0.67 GB/s 96.2 ns/msg 
+2026-12-14T01:52:55 r0202-23241b ok write avx512_nt 256 shm_open/4k 2.48 GB/s 103.2 ns/msg 
+2026-12-14T01:52:55 r0203-2ba9e3 ok write avx512_nt 4096 shm_open/4k 17.95 GB/s 228.2 ns/msg 
+2026-12-14T01:52:56 r0204-ac52b4 ok write avx512_nt 65536 shm_open/4k 26.69 GB/s 2455.6 ns/msg 
+2026-12-14T01:52:56 r0205-c14666 ok write avx512_nt 64 shm_open/4k 27.42 GB/s 2.3 ns/msg 
+2026-12-14T01:52:56 r0206-2cf9f5 ok write avx512_nt 256 shm_open/4k 27.50 GB/s 9.3 ns/msg 
+2026-12-14T01:52:57 r0207-7136ab ok write avx512_nt 4096 shm_open/4k 27.48 GB/s 149.0 ns/msg 
+2026-12-14T01:52:57 r0208-d91da2 ok write avx512_nt 65536 shm_open/4k 27.45 GB/s 2387.3 ns/msg 
+2026-12-14T01:52:58 r0209-6dd777 ok write rep_stosb 64 shm_open/4k 25.19 GB/s 2.5 ns/msg 
+2026-12-14T01:52:58 r0210-50f246 ok write rep_stosb 256 shm_open/4k 31.38 GB/s 8.2 ns/msg 
+2026-12-14T01:52:58 r0211-6cfbf9 ok write rep_stosb 4096 shm_open/4k 50.49 GB/s 81.1 ns/msg 
+2026-12-14T01:52:59 r0212-b545a8 ok write rep_stosb 65536 shm_open/4k 56.01 GB/s 1170.0 ns/msg 
+2026-12-14T01:52:59 r0213-cc8dd0 ok write memcpy 64 shm_open/4k 11.62 GB/s 5.5 ns/msg 
+2026-12-14T01:53:00 r0214-942ce2 ok write memcpy 256 shm_open/4k 32.83 GB/s 7.8 ns/msg 
+2026-12-14T01:53:00 r0215-f941fe ok write memcpy 4096 shm_open/4k 45.47 GB/s 90.1 ns/msg 
+2026-12-14T01:53:01 r0216-729d90 ok write memcpy 65536 shm_open/4k 23.33 GB/s 2809.9 ns/msg 
+2026-12-14T01:53:01 r0217-6bf0f2 ok write avx512_copy 64 shm_open/4k 12.53 GB/s 5.1 ns/msg 
+2026-12-14T01:53:02 r0218-f396d7 ok write avx512_copy 256 shm_open/4k 33.47 GB/s 7.6 ns/msg 
+2026-12-14T01:53:02 r0219-545ee4 ok write avx512_copy 4096 shm_open/4k 45.84 GB/s 89.4 ns/msg 
+2026-12-14T01:53:02 r0220-213977 ok write avx512_copy 65536 shm_open/4k 26.93 GB/s 2433.4 ns/msg 
+2026-12-14T01:53:09 r0221-a3e795 ok write avx512_nt_copy 64 shm_open/4k 0.66 GB/s 96.6 ns/msg 
+2026-12-14T01:53:11 r0222-c9230d ok write avx512_nt_copy 256 shm_open/4k 2.50 GB/s 102.3 ns/msg 
+2026-12-14T01:53:12 r0223-c9dae5 ok write avx512_nt_copy 4096 shm_open/4k 16.20 GB/s 252.9 ns/msg 
+2026-12-14T01:53:12 r0224-e04a83 ok write avx512_nt_copy 65536 shm_open/4k 22.68 GB/s 2889.0 ns/msg 
+2026-12-14T01:53:13 r0225-ed026b ok write avx512_nt_copy 64 shm_open/4k 12.39 GB/s 5.2 ns/msg 
+2026-12-14T01:53:13 r0226-817dee ok write avx512_nt_copy 256 shm_open/4k 27.26 GB/s 9.4 ns/msg 
+2026-12-14T01:53:14 r0227-09dfa1 ok write avx512_nt_copy 4096 shm_open/4k 27.38 GB/s 149.6 ns/msg 
+2026-12-14T01:53:14 r0228-544463 ok write avx512_nt_copy 65536 shm_open/4k 27.04 GB/s 2423.5 ns/msg 
+2026-12-14T01:53:16 r0229-af499c ok write byte_loop 64 shm_open/4k 9.15 GB/s 7.0 ns/msg 
+2026-12-14T01:53:18 r0230-7418c1 ok write byte_loop 256 shm_open/4k 5.50 GB/s 46.6 ns/msg 
+2026-12-14T01:53:20 r0231-06d7bf ok write byte_loop 1024 shm_open/4k 5.38 GB/s 190.3 ns/msg 
+2026-12-14T01:53:22 r0232-040162 ok write byte_loop 4096 shm_open/4k 5.36 GB/s 763.5 ns/msg 
+2026-12-14T01:53:24 r0233-4137f7 ok write byte_loop 16384 shm_open/4k 5.35 GB/s 3061.0 ns/msg 
+2026-12-14T01:53:26 r0234-4ace53 ok write byte_loop 65536 shm_open/4k 5.17 GB/s 12671.5 ns/msg 
+2026-12-14T01:53:27 r0235-65817c ok write u64_loop 64 shm_open/4k 26.58 GB/s 2.4 ns/msg 
+2026-12-14T01:53:28 r0236-cfc71b ok write u64_loop 256 shm_open/4k 23.05 GB/s 11.1 ns/msg 
+2026-12-14T01:53:29 r0237-7eaa3f ok write u64_loop 1024 shm_open/4k 22.66 GB/s 45.2 ns/msg 
+2026-12-14T01:53:30 r0238-87d702 ok write u64_loop 4096 shm_open/4k 23.66 GB/s 173.1 ns/msg 
+2026-12-14T01:53:31 r0239-cfc1cf ok write u64_loop 16384 shm_open/4k 23.48 GB/s 697.7 ns/msg 
+2026-12-14T01:53:32 r0240-b5ec6c ok write u64_loop 65536 shm_open/4k 23.07 GB/s 2841.4 ns/msg 
+2026-12-14T01:53:32 r0241-f15690 ok write u64_unroll8 64 shm_open/4k 22.88 GB/s 2.8 ns/msg 
+2026-12-14T01:53:33 r0242-668396 ok write u64_unroll8 256 shm_open/4k 23.04 GB/s 11.1 ns/msg 
+2026-12-14T01:53:34 r0243-da8f6c ok write u64_unroll8 1024 shm_open/4k 24.02 GB/s 42.6 ns/msg 
+2026-12-14T01:53:35 r0244-89fdb0 ok write u64_unroll8 4096 shm_open/4k 23.67 GB/s 173.0 ns/msg 
+2026-12-14T01:53:36 r0245-1cc065 ok write u64_unroll8 16384 shm_open/4k 23.87 GB/s 686.5 ns/msg 
+2026-12-14T01:53:37 r0246-dc80c9 ok write u64_unroll8 65536 shm_open/4k 23.61 GB/s 2776.2 ns/msg 
+2026-12-14T01:53:37 r0247-32e467 ok write autovec 64 shm_open/4k 23.75 GB/s 2.7 ns/msg 
+2026-12-14T01:53:38 r0248-a1346d ok write autovec 256 shm_open/4k 25.85 GB/s 9.9 ns/msg 
+2026-12-14T01:53:39 r0249-4e72b3 ok write autovec 1024 shm_open/4k 24.97 GB/s 41.0 ns/msg 
+2026-12-14T01:53:40 r0250-1b036f ok write autovec 4096 shm_open/4k 28.31 GB/s 144.7 ns/msg 
+2026-12-14T01:53:41 r0251-0dfcb7 ok write autovec 16384 shm_open/4k 28.30 GB/s 578.9 ns/msg 
+2026-12-14T01:53:41 r0252-0b91c1 ok write autovec 65536 shm_open/4k 27.91 GB/s 2348.1 ns/msg 
+2026-12-14T01:53:42 r0253-b33c67 ok write memset 64 shm_open/4k 24.40 GB/s 2.6 ns/msg 
+2026-12-14T01:53:43 r0254-f2b107 ok write memset 256 shm_open/4k 27.07 GB/s 9.5 ns/msg 
+2026-12-14T01:53:44 r0255-fd087a ok write memset 1024 shm_open/4k 26.69 GB/s 38.4 ns/msg 
+2026-12-14T01:53:44 r0256-d2cd0f ok write memset 4096 shm_open/4k 27.03 GB/s 151.5 ns/msg 
+2026-12-14T01:53:45 r0257-061fe7 ok write memset 16384 shm_open/4k 26.55 GB/s 617.0 ns/msg 
+2026-12-14T01:53:46 r0258-2738f3 ok write memset 65536 shm_open/4k 26.02 GB/s 2518.3 ns/msg 
+2026-12-14T01:53:47 r0259-e4ac38 ok write avx2 64 shm_open/4k 24.45 GB/s 2.6 ns/msg 
+2026-12-14T01:53:48 r0260-f83d1d ok write avx2 256 shm_open/4k 25.82 GB/s 9.9 ns/msg 
+2026-12-14T01:53:48 r0261-d8972d ok write avx2 1024 shm_open/4k 26.86 GB/s 38.1 ns/msg 
+2026-12-14T01:53:49 r0262-dc6f11 ok write avx2 4096 shm_open/4k 28.09 GB/s 145.8 ns/msg 
+2026-12-14T01:53:50 r0263-082ed3 ok write avx2 16384 shm_open/4k 26.49 GB/s 618.6 ns/msg 
+2026-12-14T01:53:51 r0264-9ff98a ok write avx2 65536 shm_open/4k 28.25 GB/s 2319.9 ns/msg 
+2026-12-14T01:53:51 r0265-a20979 ok write avx2_nt 64 shm_open/4k 26.86 GB/s 2.4 ns/msg 
+2026-12-14T01:53:52 r0266-2b18a8 ok write avx2_nt 256 shm_open/4k 26.76 GB/s 9.6 ns/msg 
+2026-12-14T01:53:53 r0267-c507cc ok write avx2_nt 1024 shm_open/4k 26.55 GB/s 38.6 ns/msg 
+2026-12-14T01:53:54 r0268-2787b5 ok write avx2_nt 4096 shm_open/4k 26.80 GB/s 152.9 ns/msg 
+2026-12-14T01:53:54 r0269-d9a28b ok write avx2_nt 16384 shm_open/4k 26.17 GB/s 626.3 ns/msg 
+2026-12-14T01:53:55 r0270-db5931 ok write avx2_nt 65536 shm_open/4k 26.81 GB/s 2444.9 ns/msg 
+2026-12-14T01:53:56 r0271-d8cd2a ok write avx512 64 shm_open/4k 25.30 GB/s 2.5 ns/msg 
+2026-12-14T01:53:57 r0272-807105 ok write avx512 256 shm_open/4k 26.34 GB/s 9.7 ns/msg 
+2026-12-14T01:53:57 r0273-8536d7 ok write avx512 1024 shm_open/4k 26.94 GB/s 38.0 ns/msg 
+2026-12-14T01:53:58 r0274-1fa78b ok write avx512 4096 shm_open/4k 27.14 GB/s 150.9 ns/msg 
+2026-12-14T01:53:59 r0275-98eb34 ok write avx512 16384 shm_open/4k 24.38 GB/s 672.3 ns/msg 
+2026-12-14T01:54:00 r0276-c46c7a ok write avx512 65536 shm_open/4k 28.33 GB/s 2313.2 ns/msg 
+2026-12-14T01:54:00 r0277-bef975 ok write avx512_nt 64 shm_open/4k 26.76 GB/s 2.4 ns/msg 
+2026-12-14T01:54:01 r0278-5e3c90 ok write avx512_nt 256 shm_open/4k 26.84 GB/s 9.5 ns/msg 
+2026-12-14T01:54:02 r0279-a92b36 ok write avx512_nt 1024 shm_open/4k 26.84 GB/s 38.1 ns/msg 
+2026-12-14T01:54:03 r0280-1cea48 ok write avx512_nt 4096 shm_open/4k 26.77 GB/s 153.0 ns/msg 
+2026-12-14T01:54:03 r0281-91e33e ok write avx512_nt 16384 shm_open/4k 26.80 GB/s 611.3 ns/msg 
+2026-12-14T01:54:04 r0282-37e021 ok write avx512_nt 65536 shm_open/4k 26.82 GB/s 2443.4 ns/msg 
+2026-12-14T01:54:05 r0283-4d20d8 ok write rep_stosb 64 shm_open/4k 22.91 GB/s 2.8 ns/msg 
+2026-12-14T01:54:06 r0284-b1060b ok write rep_stosb 256 shm_open/4k 24.77 GB/s 10.3 ns/msg 
+2026-12-14T01:54:06 r0285-b7f591 ok write rep_stosb 1024 shm_open/4k 26.47 GB/s 38.7 ns/msg 
+2026-12-14T01:54:07 r0286-fc4cdb ok write rep_stosb 4096 shm_open/4k 27.31 GB/s 150.0 ns/msg 
+2026-12-14T01:54:08 r0287-034fc7 ok write rep_stosb 16384 shm_open/4k 28.06 GB/s 584.0 ns/msg 
+2026-12-14T01:54:09 r0288-c93c70 ok write rep_stosb 65536 shm_open/4k 27.84 GB/s 2353.8 ns/msg 
+2026-12-14T01:55:07 r0289-193791 ok write pwrite 64 shm_open/4k 0.16 GB/s 389.2 ns/msg 
+2026-12-14T01:55:12 r0290-a13db1 ok write pwrite 1024 shm_open/4k 2.37 GB/s 432.1 ns/msg 
+2026-12-14T01:55:14 r0291-80a320 ok write pwrite 4096 shm_open/4k 4.65 GB/s 880.3 ns/msg 
+2026-12-14T01:55:16 r0292-6f4019 ok write pwrite 65536 shm_open/4k 6.11 GB/s 10729.4 ns/msg 
+2026-12-14T01:55:18 r0293-eed21d ok write memcpy 64 shm_open/4k 10.88 GB/s 5.9 ns/msg 
+2026-12-14T01:55:19 r0294-eab164 ok write memcpy 256 shm_open/4k 20.14 GB/s 12.7 ns/msg 
+2026-12-14T01:55:20 r0295-c14e42 ok write memcpy 1024 shm_open/4k 16.53 GB/s 62.0 ns/msg 
+2026-12-14T01:55:21 r0296-a00389 ok write memcpy 4096 shm_open/4k 18.42 GB/s 222.4 ns/msg 
+2026-12-14T01:55:22 r0297-efc8ea ok write memcpy 16384 shm_open/4k 18.34 GB/s 893.6 ns/msg 
+2026-12-14T01:55:23 r0298-dee3b8 ok write memcpy 65536 shm_open/4k 15.74 GB/s 4164.2 ns/msg 
+2026-12-14T01:55:24 r0299-8d8266 ok write avx2_copy 64 shm_open/4k 13.40 GB/s 4.8 ns/msg 
+2026-12-14T01:55:25 r0300-fd3a57 ok write avx2_copy 256 shm_open/4k 24.91 GB/s 10.3 ns/msg 
+2026-12-14T01:55:26 r0301-97526a ok write avx2_copy 1024 shm_open/4k 21.70 GB/s 47.2 ns/msg 
+2026-12-14T01:55:27 r0302-36fa78 ok write avx2_copy 4096 shm_open/4k 16.75 GB/s 244.6 ns/msg 
+2026-12-14T01:55:28 r0303-306f23 ok write avx2_copy 16384 shm_open/4k 18.60 GB/s 880.8 ns/msg 
+2026-12-14T01:55:29 r0304-c5a2a8 ok write avx2_copy 65536 shm_open/4k 12.85 GB/s 5101.2 ns/msg 
+2026-12-14T01:55:30 r0305-2ec09d ok write avx512_copy 64 shm_open/4k 11.91 GB/s 5.4 ns/msg 
+2026-12-14T01:55:31 r0306-332ed6 ok write avx512_copy 256 shm_open/4k 19.15 GB/s 13.4 ns/msg 
+2026-12-14T01:55:32 r0307-931277 ok write avx512_copy 1024 shm_open/4k 16.02 GB/s 63.9 ns/msg 
+2026-12-14T01:55:33 r0308-972548 ok write avx512_copy 4096 shm_open/4k 16.23 GB/s 252.4 ns/msg 
+2026-12-14T01:55:34 r0309-fcc1e1 ok write avx512_copy 16384 shm_open/4k 21.44 GB/s 764.1 ns/msg 
+2026-12-14T01:55:35 r0310-b9d2d0 ok write avx512_copy 65536 shm_open/4k 15.75 GB/s 4161.6 ns/msg 
+2026-12-14T01:55:36 r0311-8dbec8 ok write avx512_nt_copy 64 shm_open/4k 12.19 GB/s 5.3 ns/msg 
+2026-12-14T01:55:37 r0312-cc0ba7 ok write avx512_nt_copy 256 shm_open/4k 26.50 GB/s 9.7 ns/msg 
+2026-12-14T01:55:38 r0313-c9d9fe ok write avx512_nt_copy 1024 shm_open/4k 26.96 GB/s 38.0 ns/msg 
+2026-12-14T01:55:39 r0314-22cb39 ok write avx512_nt_copy 4096 shm_open/4k 25.03 GB/s 163.7 ns/msg 
+2026-12-14T01:55:40 r0315-a918ab ok write avx512_nt_copy 16384 shm_open/4k 26.79 GB/s 611.7 ns/msg 
+2026-12-14T01:55:41 r0316-0859f9 ok write avx512_nt_copy 65536 shm_open/4k 24.90 GB/s 2631.7 ns/msg 
+2026-12-14T01:55:43 r0317-2f0e2e ok write rep_movsb 64 shm_open/4k 5.60 GB/s 11.4 ns/msg 
+2026-12-14T01:55:44 r0318-b9828a ok write rep_movsb 256 shm_open/4k 21.74 GB/s 11.8 ns/msg 
+2026-12-14T01:55:45 r0319-17e980 ok write rep_movsb 1024 shm_open/4k 21.19 GB/s 48.3 ns/msg 
+2026-12-14T01:55:45 r0320-d5bca2 ok write rep_movsb 4096 shm_open/4k 23.80 GB/s 172.1 ns/msg 
+2026-12-14T01:55:46 r0321-1ee05b ok write rep_movsb 16384 shm_open/4k 19.43 GB/s 843.2 ns/msg 
+2026-12-14T01:55:47 r0322-70fafa ok write rep_movsb 65536 shm_open/4k 16.14 GB/s 4060.6 ns/msg 
+2026-12-14T01:56:02 r0323-71cef5 ok write avx512_nt 64 shm_open/4k 0.66 GB/s 96.5 ns/msg 
+2026-12-14T01:56:06 r0324-cc51ff ok write avx512_nt 256 shm_open/4k 2.44 GB/s 105.1 ns/msg 
+2026-12-14T01:56:08 r0325-c4670b ok write avx512_nt 1024 shm_open/4k 8.11 GB/s 126.3 ns/msg 
+2026-12-14T01:56:09 r0326-997e1a ok write avx512_nt 4096 shm_open/4k 17.64 GB/s 232.2 ns/msg 
+2026-12-14T01:56:10 r0327-4c19cd ok write avx512_nt 16384 shm_open/4k 22.78 GB/s 719.4 ns/msg 
+2026-12-14T01:56:11 r0328-873654 ok write avx512_nt 65536 shm_open/4k 26.03 GB/s 2518.0 ns/msg 
+2026-12-14T01:56:11 r0329-972644 ok write avx512_nt 64 shm_open/4k 27.31 GB/s 2.3 ns/msg 
+2026-12-14T01:56:12 r0330-3c8554 ok write avx512_nt 256 shm_open/4k 27.32 GB/s 9.4 ns/msg 
+2026-12-14T01:56:13 r0331-666280 ok write avx512_nt 1024 shm_open/4k 27.39 GB/s 37.4 ns/msg 
+2026-12-14T01:56:14 r0332-64219a ok write avx512_nt 4096 shm_open/4k 27.11 GB/s 151.1 ns/msg 
+2026-12-14T01:56:14 r0333-69ec19 ok write avx512_nt 16384 shm_open/4k 27.16 GB/s 603.3 ns/msg 
+2026-12-14T01:56:15 r0334-a2dc00 ok write avx512_nt 65536 shm_open/4k 27.17 GB/s 2411.9 ns/msg 
+2026-12-14T01:56:30 r0335-2a42ac ok write avx512_nt_copy 64 shm_open/4k 0.64 GB/s 99.9 ns/msg 
+2026-12-14T01:56:35 r0336-561d6d ok write avx512_nt_copy 256 shm_open/4k 2.37 GB/s 108.2 ns/msg 
+2026-12-14T01:56:36 r0337-22de37 ok write avx512_nt_copy 1024 shm_open/4k 7.43 GB/s 137.7 ns/msg 
+2026-12-14T01:56:37 r0338-3c6f3b ok write avx512_nt_copy 4096 shm_open/4k 15.08 GB/s 271.7 ns/msg 
+2026-12-14T01:56:38 r0339-6ffc96 ok write avx512_nt_copy 16384 shm_open/4k 20.17 GB/s 812.5 ns/msg 
+2026-12-14T01:56:39 r0340-4e70e2 ok write avx512_nt_copy 65536 shm_open/4k 22.57 GB/s 2903.2 ns/msg 
+2026-12-14T01:56:41 r0341-d1a204 ok write avx512_nt_copy 64 shm_open/4k 11.74 GB/s 5.5 ns/msg 
+2026-12-14T01:56:41 r0342-e51c14 ok write avx512_nt_copy 256 shm_open/4k 26.17 GB/s 9.8 ns/msg 
+2026-12-14T01:56:42 r0343-dc6653 ok write avx512_nt_copy 1024 shm_open/4k 26.91 GB/s 38.1 ns/msg 
+2026-12-14T01:56:43 r0344-671561 ok write avx512_nt_copy 4096 shm_open/4k 27.02 GB/s 151.6 ns/msg 
+2026-12-14T01:56:44 r0345-7c2f55 ok write avx512_nt_copy 16384 shm_open/4k 26.35 GB/s 621.9 ns/msg 
+2026-12-14T01:56:45 r0346-d56679 ok write avx512_nt_copy 65536 shm_open/4k 26.46 GB/s 2476.7 ns/msg 
+2026-12-14T01:56:46 r0347-144675 ok write memset 64 shm_open/4k 21.19 GB/s 3.0 ns/msg 
+2026-12-14T01:56:47 r0348-0de738 ok write memset 65536 shm_open/4k 21.87 GB/s 2996.8 ns/msg 
+2026-12-14T01:56:48 r0349-407d40 ok write memset 64 shm_open/4k 18.70 GB/s 3.4 ns/msg 
+2026-12-14T01:56:49 r0350-d1a513 ok write memset 65536 shm_open/4k 23.09 GB/s 2838.4 ns/msg 
+2026-12-14T01:56:49 r0351-c5f4f8 ok write memset 64 shm_open/thp 23.04 GB/s 2.8 ns/msg 
+2026-12-14T01:56:50 r0352-d1986e ok write memset 65536 shm_open/thp 21.32 GB/s 3073.5 ns/msg 
+2026-12-14T01:56:51 r0353-cb2e43 ok write memset 64 shm_open/thp 23.50 GB/s 2.7 ns/msg 
+2026-12-14T01:56:51 r0354-3ffa48 ok write memset 65536 shm_open/thp 25.89 GB/s 2531.3 ns/msg 
+2026-12-14T01:56:52 r0355-49f830 ok write memset 64 shm_open/thp 23.20 GB/s 2.8 ns/msg 
+2026-12-14T01:56:53 r0356-f66e6a ok write memset 65536 shm_open/thp 26.18 GB/s 2503.6 ns/msg 
+2026-12-14T01:56:53 r0357-0697b9 skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0358-a171a2 skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0359-89f84e skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0360-b1ccea skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0361-53f66e skipped write memset 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0362-f94376 skipped write memset 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:56:53 r0363-fba901 ok write memset 64 memfd/4k 23.34 GB/s 2.7 ns/msg 
+2026-12-14T01:56:54 r0364-aa226c ok write memset 65536 memfd/4k 23.72 GB/s 2762.8 ns/msg 
+2026-12-14T01:56:55 r0365-e2df90 ok write memset 64 memfd/4k 18.43 GB/s 3.5 ns/msg 
+2026-12-14T01:56:57 r0366-9bb6fc ok write memset 65536 memfd/4k 15.41 GB/s 4254.2 ns/msg 
+2026-12-14T01:56:58 r0367-c10836 ok write memset 64 memfd/4k 16.88 GB/s 3.8 ns/msg 
+2026-12-14T01:56:59 r0368-1ace9a ok write memset 65536 memfd/4k 20.20 GB/s 3244.8 ns/msg 
+2026-12-14T01:57:00 r0369-5fa232 ok write memset 64 memfd/thp 17.38 GB/s 3.7 ns/msg 
+2026-12-14T01:57:00 r0370-64fdeb ok write memset 65536 memfd/thp 21.95 GB/s 2985.4 ns/msg 
+2026-12-14T01:57:02 r0371-e06bba ok write memset 64 memfd/thp 11.73 GB/s 5.5 ns/msg 
+2026-12-14T01:57:04 r0372-d563d4 ok write memset 65536 memfd/thp 11.59 GB/s 5655.9 ns/msg 
+2026-12-14T01:57:06 r0373-8586f6 ok write memset 64 memfd/thp 11.58 GB/s 5.5 ns/msg 
+2026-12-14T01:57:08 r0374-ab5947 ok write memset 65536 memfd/thp 12.17 GB/s 5386.7 ns/msg 
+2026-12-14T01:57:10 r0375-fd16a6 ok write memset 64 memfd/2m 11.69 GB/s 5.5 ns/msg 
+2026-12-14T01:57:11 r0376-dc0b8d ok write memset 65536 memfd/2m 12.43 GB/s 5274.1 ns/msg 
+2026-12-14T01:57:12 r0377-fcc113 ok write memset 64 memfd/2m 11.64 GB/s 5.5 ns/msg 
+2026-12-14T01:57:13 r0378-9ccb57 ok write memset 65536 memfd/2m 11.67 GB/s 5614.4 ns/msg 
+2026-12-14T01:57:14 r0379-67f202 ok write memset 64 memfd/2m 11.29 GB/s 5.7 ns/msg 
+2026-12-14T01:57:15 r0380-600e1c ok write memset 65536 memfd/2m 12.61 GB/s 5198.1 ns/msg 
+2026-12-14T01:57:17 r0381-59e60f ok write memset 64 sysv/4k 12.52 GB/s 5.1 ns/msg 
+2026-12-14T01:57:19 r0382-6e0b5b ok write memset 65536 sysv/4k 12.36 GB/s 5300.8 ns/msg 
+2026-12-14T01:57:20 r0383-08d8b1 ok write memset 64 sysv/4k 11.57 GB/s 5.5 ns/msg 
+2026-12-14T01:57:22 r0384-359dd7 ok write memset 65536 sysv/4k 12.67 GB/s 5171.7 ns/msg 
+2026-12-14T01:57:23 r0385-9db448 ok write memset 64 sysv/4k 11.92 GB/s 5.4 ns/msg 
+2026-12-14T01:57:25 r0386-659d89 ok write memset 65536 sysv/4k 12.44 GB/s 5268.2 ns/msg 
+2026-12-14T01:57:25 r0387-3e1747 skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:25 r0388-f8683d skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:25 r0389-202421 skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:25 r0390-158223 skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:25 r0391-132d7a skipped write memset 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:25 r0392-5dd1ed skipped write memset 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:57:26 r0393-1bd670 ok write memset 64 sysv/2m 12.60 GB/s 5.1 ns/msg 
+2026-12-14T01:57:27 r0394-7fa7dd ok write memset 65536 sysv/2m 12.72 GB/s 5150.9 ns/msg 
+2026-12-14T01:57:28 r0395-c8e00f ok write memset 64 sysv/2m 13.26 GB/s 4.8 ns/msg 
+2026-12-14T01:57:30 r0396-2597b4 ok write memset 65536 sysv/2m 12.52 GB/s 5234.3 ns/msg 
+2026-12-14T01:57:31 r0397-335365 ok write memset 64 sysv/2m 12.50 GB/s 5.1 ns/msg 
+2026-12-14T01:57:32 r0398-b3d22f ok write memset 65536 sysv/2m 13.93 GB/s 4706.4 ns/msg 
+2026-12-14T01:57:33 r0399-85bc44 ok write memset 64 anon_shared/4k 11.80 GB/s 5.4 ns/msg 
+2026-12-14T01:57:35 r0400-db866e ok write memset 65536 anon_shared/4k 12.17 GB/s 5385.2 ns/msg 
+2026-12-14T01:57:36 r0401-96dbf4 ok write memset 64 anon_shared/4k 12.63 GB/s 5.1 ns/msg 
+2026-12-14T01:57:38 r0402-ee98fe ok write memset 65536 anon_shared/4k 10.99 GB/s 5964.5 ns/msg 
+2026-12-14T01:57:40 r0403-307105 ok write memset 64 anon_shared/4k 11.91 GB/s 5.4 ns/msg 
+2026-12-14T01:57:41 r0404-2e05a2 ok write memset 65536 anon_shared/4k 13.22 GB/s 4956.1 ns/msg 
+2026-12-14T01:57:43 r0405-d294b7 ok write memset 64 anon_shared/thp 12.22 GB/s 5.2 ns/msg 
+2026-12-14T01:57:44 r0406-dfcb16 ok write memset 65536 anon_shared/thp 13.00 GB/s 5042.5 ns/msg 
+2026-12-14T01:57:46 r0407-667b7d ok write memset 64 anon_shared/thp 13.72 GB/s 4.7 ns/msg 
+2026-12-14T01:57:48 r0408-9390e1 ok write memset 65536 anon_shared/thp 13.29 GB/s 4932.1 ns/msg 
+2026-12-14T01:57:49 r0409-876554 ok write memset 64 anon_shared/thp 12.50 GB/s 5.1 ns/msg 
+2026-12-14T01:57:51 r0410-480874 ok write memset 65536 anon_shared/thp 13.05 GB/s 5021.1 ns/msg 
+2026-12-14T01:57:51 r0411-3b2180 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0412-734d5e skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0413-d90cb4 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0414-262fc7 skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0415-2a9ef8 skipped write memset 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0416-c3bd84 skipped write memset 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:57:51 r0417-b4dc78 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0418-755996 skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0419-f28cc6 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0420-8b3c1e skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0421-daa0f6 skipped write memset 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0422-26edfc skipped write memset 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0423-09c9c3 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0424-cc779d skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0425-347349 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0426-b1da54 skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0427-5e2560 skipped write memset 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:51 r0428-3a5285 skipped write memset 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:57:52 r0429-446b3a ok write memset 64 hugetlbfs/2m 13.01 GB/s 4.9 ns/msg 
+2026-12-14T01:57:53 r0430-08a8d6 ok write memset 65536 hugetlbfs/2m 13.59 GB/s 4823.2 ns/msg 
+2026-12-14T01:57:54 r0431-64a13d ok write memset 64 hugetlbfs/2m 13.44 GB/s 4.8 ns/msg 
+2026-12-14T01:57:55 r0432-28daa7 ok write memset 65536 hugetlbfs/2m 13.65 GB/s 4801.3 ns/msg 
+2026-12-14T01:57:56 r0433-663a44 ok write memset 64 hugetlbfs/2m 12.57 GB/s 5.1 ns/msg 
+2026-12-14T01:57:57 r0434-d23e04 ok write memset 65536 hugetlbfs/2m 18.62 GB/s 3518.7 ns/msg 
+2026-12-14T01:57:59 r0435-be740b ok write avx512_nt 64 shm_open/4k 24.15 GB/s 2.7 ns/msg 
+2026-12-14T01:58:00 r0436-26743b ok write avx512_nt 65536 shm_open/4k 24.57 GB/s 2667.4 ns/msg 
+2026-12-14T01:58:01 r0437-94480c ok write avx512_nt 64 shm_open/4k 24.52 GB/s 2.6 ns/msg 
+2026-12-14T01:58:03 r0438-769a47 ok write avx512_nt 65536 shm_open/4k 24.83 GB/s 2639.2 ns/msg 
+2026-12-14T01:58:04 r0439-f1f5fd ok write avx512_nt 64 shm_open/thp 23.36 GB/s 2.7 ns/msg 
+2026-12-14T01:58:04 r0440-94f31a ok write avx512_nt 65536 shm_open/thp 24.24 GB/s 2703.4 ns/msg 
+2026-12-14T01:58:05 r0441-528d9b ok write avx512_nt 64 shm_open/thp 22.41 GB/s 2.9 ns/msg 
+2026-12-14T01:58:06 r0442-7dbf93 ok write avx512_nt 65536 shm_open/thp 14.20 GB/s 4614.5 ns/msg 
+2026-12-14T01:58:07 r0443-572c67 ok write avx512_nt 64 shm_open/thp 24.32 GB/s 2.6 ns/msg 
+2026-12-14T01:58:08 r0444-ff9c90 ok write avx512_nt 65536 shm_open/thp 24.09 GB/s 2719.9 ns/msg 
+2026-12-14T01:58:08 r0445-1d0586 skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:08 r0446-f33f20 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:08 r0447-fded3a skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:08 r0448-cd88d0 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:08 r0449-391bec skipped write avx512_nt 64 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:08 r0450-01ddc7 skipped write avx512_nt 65536 shm_open/2m - shm_open supports 4k / thp only
+2026-12-14T01:58:09 r0451-b1e237 ok write avx512_nt 64 memfd/4k 24.13 GB/s 2.7 ns/msg 
+2026-12-14T01:58:11 r0452-86c5af ok write avx512_nt 65536 memfd/4k 24.75 GB/s 2648.3 ns/msg 
+2026-12-14T01:58:12 r0453-c4e542 ok write avx512_nt 64 memfd/4k 24.13 GB/s 2.7 ns/msg 
+2026-12-14T01:58:13 r0454-e93eea ok write avx512_nt 65536 memfd/4k 25.39 GB/s 2581.4 ns/msg 
+2026-12-14T01:58:14 r0455-377dbb ok write avx512_nt 64 memfd/4k 25.31 GB/s 2.5 ns/msg 
+2026-12-14T01:58:15 r0456-daf98a ok write avx512_nt 65536 memfd/4k 25.71 GB/s 2548.7 ns/msg 
+2026-12-14T01:58:16 r0457-5e15dc ok write avx512_nt 64 memfd/thp 25.61 GB/s 2.5 ns/msg 
+2026-12-14T01:58:17 r0458-698847 ok write avx512_nt 65536 memfd/thp 25.49 GB/s 2570.8 ns/msg 
+2026-12-14T01:58:17 r0459-5905d8 ok write avx512_nt 64 memfd/thp 25.42 GB/s 2.5 ns/msg 
+2026-12-14T01:58:18 r0460-427e75 ok write avx512_nt 65536 memfd/thp 25.44 GB/s 2576.5 ns/msg 
+2026-12-14T01:58:19 r0461-d8e76b ok write avx512_nt 64 memfd/thp 25.07 GB/s 2.6 ns/msg 
+2026-12-14T01:58:20 r0462-56eb2b ok write avx512_nt 65536 memfd/thp 25.28 GB/s 2592.2 ns/msg 
+2026-12-14T01:58:20 r0463-b058d5 ok write avx512_nt 64 memfd/2m 25.79 GB/s 2.5 ns/msg 
+2026-12-14T01:58:21 r0464-91fabe ok write avx512_nt 65536 memfd/2m 24.48 GB/s 2676.8 ns/msg 
+2026-12-14T01:58:22 r0465-d04471 ok write avx512_nt 64 memfd/2m 25.34 GB/s 2.5 ns/msg 
+2026-12-14T01:58:23 r0466-5f5740 ok write avx512_nt 65536 memfd/2m 25.83 GB/s 2536.8 ns/msg 
+2026-12-14T01:58:23 r0467-e349fd ok write avx512_nt 64 memfd/2m 25.47 GB/s 2.5 ns/msg 
+2026-12-14T01:58:24 r0468-b0b4f1 ok write avx512_nt 65536 memfd/2m 26.20 GB/s 2501.5 ns/msg 
+2026-12-14T01:58:25 r0469-626335 ok write avx512_nt 64 sysv/4k 27.30 GB/s 2.3 ns/msg 
+2026-12-14T01:58:26 r0470-6cbdde ok write avx512_nt 65536 sysv/4k 26.46 GB/s 2477.2 ns/msg 
+2026-12-14T01:58:27 r0471-c60609 ok write avx512_nt 64 sysv/4k 26.27 GB/s 2.4 ns/msg 
+2026-12-14T01:58:28 r0472-85cd14 ok write avx512_nt 65536 sysv/4k 25.87 GB/s 2532.8 ns/msg 
+2026-12-14T01:58:28 r0473-5e8b8d ok write avx512_nt 64 sysv/4k 26.47 GB/s 2.4 ns/msg 
+2026-12-14T01:58:29 r0474-caf247 ok write avx512_nt 65536 sysv/4k 26.56 GB/s 2467.9 ns/msg 
+2026-12-14T01:58:29 r0475-7ba141 skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:29 r0476-ad237e skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:29 r0477-f75248 skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:29 r0478-e1d935 skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:29 r0479-2b540c skipped write avx512_nt 64 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:29 r0480-332358 skipped write avx512_nt 65536 sysv/thp - sysv supports 2m / 4k only
+2026-12-14T01:58:30 r0481-691d83 ok write avx512_nt 64 sysv/2m 25.30 GB/s 2.5 ns/msg 
+2026-12-14T01:58:31 r0482-dc36cb ok write avx512_nt 65536 sysv/2m 25.11 GB/s 2609.7 ns/msg 
+2026-12-14T01:58:31 r0483-937f80 ok write avx512_nt 64 sysv/2m 25.55 GB/s 2.5 ns/msg 
+2026-12-14T01:58:32 r0484-ed11f2 ok write avx512_nt 65536 sysv/2m 24.95 GB/s 2626.3 ns/msg 
+2026-12-14T01:58:33 r0485-e7f12c ok write avx512_nt 64 sysv/2m 24.36 GB/s 2.6 ns/msg 
+2026-12-14T01:58:33 r0486-5bc59a ok write avx512_nt 65536 sysv/2m 24.94 GB/s 2628.3 ns/msg 
+2026-12-14T01:58:34 r0487-c6ba84 ok write avx512_nt 64 anon_shared/4k 26.18 GB/s 2.4 ns/msg 
+2026-12-14T01:58:35 r0488-5bea9f ok write avx512_nt 65536 anon_shared/4k 26.34 GB/s 2488.5 ns/msg 
+2026-12-14T01:58:36 r0489-9ae009 ok write avx512_nt 64 anon_shared/4k 26.08 GB/s 2.5 ns/msg 
+2026-12-14T01:58:37 r0490-01438b ok write avx512_nt 65536 anon_shared/4k 26.69 GB/s 2455.6 ns/msg 
+2026-12-14T01:58:38 r0491-b28bb6 ok write avx512_nt 64 anon_shared/4k 26.41 GB/s 2.4 ns/msg 
+2026-12-14T01:58:39 r0492-1b59b2 ok write avx512_nt 65536 anon_shared/4k 25.99 GB/s 2521.4 ns/msg 
+2026-12-14T01:58:39 r0493-c3b0ae ok write avx512_nt 64 anon_shared/thp 24.77 GB/s 2.6 ns/msg 
+2026-12-14T01:58:40 r0494-df97f0 ok write avx512_nt 65536 anon_shared/thp 25.24 GB/s 2596.7 ns/msg 
+2026-12-14T01:58:41 r0495-5e336c ok write avx512_nt 64 anon_shared/thp 25.61 GB/s 2.5 ns/msg 
+2026-12-14T01:58:41 r0496-d2995a ok write avx512_nt 65536 anon_shared/thp 26.02 GB/s 2518.5 ns/msg 
+2026-12-14T01:58:42 r0497-7edd47 ok write avx512_nt 64 anon_shared/thp 25.68 GB/s 2.5 ns/msg 
+2026-12-14T01:58:43 r0498-caf649 ok write avx512_nt 65536 anon_shared/thp 25.49 GB/s 2571.4 ns/msg 
+2026-12-14T01:58:43 r0499-04c057 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0500-d557b8 skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0501-3e1d77 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0502-bc967e skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0503-40adb6 skipped write avx512_nt 64 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0504-1ca771 skipped write avx512_nt 65536 anon_shared/2m - anon_shared supports 4k / thp only
+2026-12-14T01:58:43 r0505-be958b skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0506-c42e34 skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0507-88275a skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0508-69dde8 skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0509-545e55 skipped write avx512_nt 64 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0510-7028dd skipped write avx512_nt 65536 hugetlbfs/4k - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0511-c9966d skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0512-7a5aa7 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0513-3eff1f skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0514-911a70 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0515-e23c26 skipped write avx512_nt 64 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:43 r0516-cb6a82 skipped write avx512_nt 65536 hugetlbfs/thp - hugetlbfs supports 1g / 2m only
+2026-12-14T01:58:44 r0517-5f85d3 ok write avx512_nt 64 hugetlbfs/2m 25.55 GB/s 2.5 ns/msg 
+2026-12-14T01:58:44 r0518-c6d7b7 ok write avx512_nt 65536 hugetlbfs/2m 25.54 GB/s 2565.8 ns/msg 
+2026-12-14T01:58:45 r0519-f335bc ok write avx512_nt 64 hugetlbfs/2m 25.79 GB/s 2.5 ns/msg 
+2026-12-14T01:58:45 r0520-7aa13e ok write avx512_nt 65536 hugetlbfs/2m 25.92 GB/s 2528.7 ns/msg 
+2026-12-14T01:58:46 r0521-2c8d44 ok write avx512_nt 64 hugetlbfs/2m 25.41 GB/s 2.5 ns/msg 
+2026-12-14T01:58:47 r0522-ca5134 ok write avx512_nt 65536 hugetlbfs/2m 25.43 GB/s 2577.4 ns/msg 
+2026-12-14T01:58:47 r0523-111a83 ok write memset 64 shm_open/4k 14.55 GB/s 4.4 ns/msg 
+2026-12-14T01:58:47 r0524-f6d714 ok write memset 65536 shm_open/4k 20.13 GB/s 3255.0 ns/msg 
+2026-12-14T01:58:48 r0525-86922a ok write avx512_nt 64 shm_open/4k 25.89 GB/s 2.5 ns/msg 
+2026-12-14T01:58:48 r0526-7b6e12 ok write avx512_nt 65536 shm_open/4k 26.22 GB/s 2499.6 ns/msg 
+2026-12-14T01:58:48 r0527-025626 ok write rep_stosb 64 shm_open/4k 19.00 GB/s 3.4 ns/msg 
+2026-12-14T01:58:49 r0528-bbb821 ok write rep_stosb 65536 shm_open/4k 14.96 GB/s 4379.8 ns/msg 
+2026-12-14T01:58:49 r0529-d93818 ok write memcpy 64 shm_open/4k 8.36 GB/s 7.7 ns/msg 
+2026-12-14T01:58:49 r0530-ddace2 ok write memcpy 65536 shm_open/4k 9.57 GB/s 6845.2 ns/msg 
+2026-12-14T01:59:01 r0531-6c59cb ok write pwrite 64 shm_open/4k 0.00 GB/s 13474.9 ns/msg 
+2026-12-14T01:59:01 r0532-998547 ok write pwrite 65536 shm_open/4k 1.45 GB/s 45056.1 ns/msg 
+2026-12-14T01:59:02 r0533-225f3a ok c2c c2c 1 line(s) 64 same_l3 45.0 ns one-way p50 
+2026-12-14T01:59:03 r0534-88f4a3 ok c2c c2c 2 line(s) 128 same_l3 45.0 ns one-way p50 
+2026-12-14T01:59:03 r0535-e8a78e ok c2c c2c 4 line(s) 256 same_l3 60.0 ns one-way p50 
+2026-12-14T01:59:04 r0536-b61711 ok c2c c2c 8 line(s) 512 same_l3 50.0 ns one-way p50 
+2026-12-14T01:59:05 r0537-28047a ok c2c c2c 16 line(s) 1024 same_l3 90.0 ns one-way p50 
+2026-12-14T01:59:05 r0538-6ed6c5 ok c2c c2c 32 line(s) 2048 same_l3 140.5 ns one-way p50 
+2026-12-14T01:59:06 r0539-92f25c ok c2c c2c 64 line(s) 4096 same_l3 240.5 ns one-way p50 
+2026-12-14T01:59:07 r0540-02a9ee ok c2c c2c 128 line(s) 8192 same_l3 465.5 ns one-way p50 
+2026-12-14T01:59:07 r0541-630593 ok c2c c2c 256 line(s) 16384 same_l3 1019.5 ns one-way p50 
+2026-12-14T01:59:08 r0542-70dfb4 ok c2c c2c 512 line(s) 32768 same_l3 2127.5 ns one-way p50 
+2026-12-14T01:59:09 r0543-0f67d2 ok c2c c2c 1024 line(s) 65536 same_l3 4127.5 ns one-way p50 
+2026-12-14T01:59:10 r0544-ffacce ok c2c c2c 1 line(s) 64 cross_l3 170.5 ns one-way p50 
+2026-12-14T01:59:11 r0545-39eeb6 ok c2c c2c 2 line(s) 128 cross_l3 174.5 ns one-way p50 
+2026-12-14T01:59:12 r0546-2f9bc1 ok c2c c2c 4 line(s) 256 cross_l3 180.5 ns one-way p50 
+2026-12-14T01:59:13 r0547-321ee0 ok c2c c2c 8 line(s) 512 cross_l3 220.5 ns one-way p50 
+2026-12-14T01:59:14 r0548-edc189 ok c2c c2c 16 line(s) 1024 cross_l3 281.5 ns one-way p50 
+2026-12-14T01:59:14 r0549-8c8daa ok c2c c2c 32 line(s) 2048 cross_l3 465.5 ns one-way p50 
+2026-12-14T01:59:15 r0550-8c54d3 ok c2c c2c 64 line(s) 4096 cross_l3 707.5 ns one-way p50 
+2026-12-14T01:59:16 r0551-ca4c87 ok c2c c2c 128 line(s) 8192 cross_l3 1495.5 ns one-way p50 
+2026-12-14T01:59:16 r0552-426b54 ok c2c c2c 256 line(s) 16384 cross_l3 2543.5 ns one-way p50 
+2026-12-14T01:59:18 r0553-3bb1a7 ok c2c c2c 512 line(s) 32768 cross_l3 5535.5 ns one-way p50 
+2026-12-14T01:59:19 r0554-ba507b ok c2c c2c 1024 line(s) 65536 cross_l3 9791.5 ns one-way p50 
+2026-12-14T01:59:20 r0555-348261 ok c2c c2c 1 line(s) 64 smt_sibling 35.0 ns one-way p50 
+2026-12-14T01:59:21 r0556-7f5e53 ok c2c c2c 2 line(s) 128 smt_sibling 35.0 ns one-way p50 
+2026-12-14T01:59:21 r0557-71df95 ok c2c c2c 4 line(s) 256 smt_sibling 35.0 ns one-way p50 
+2026-12-14T01:59:22 r0558-6910dd ok c2c c2c 8 line(s) 512 smt_sibling 40.0 ns one-way p50 
+2026-12-14T01:59:23 r0559-bc3f98 ok c2c c2c 16 line(s) 1024 smt_sibling 45.0 ns one-way p50 
+2026-12-14T01:59:24 r0560-223fbe ok c2c c2c 32 line(s) 2048 smt_sibling 105.0 ns one-way p50 
+2026-12-14T01:59:24 r0561-137ae8 ok c2c c2c 64 line(s) 4096 smt_sibling 190.5 ns one-way p50 
+2026-12-14T01:59:25 r0562-98cdef ok c2c c2c 128 line(s) 8192 smt_sibling 361.5 ns one-way p50 
+2026-12-14T01:59:26 r0563-9e1c89 ok c2c c2c 256 line(s) 16384 smt_sibling 683.5 ns one-way p50 
+2026-12-14T01:59:27 r0564-9b41c0 ok c2c c2c 512 line(s) 32768 smt_sibling 1351.5 ns one-way p50 
+2026-12-14T01:59:27 r0565-7bfd2b ok c2c c2c 1024 line(s) 65536 smt_sibling 2415.5 ns one-way p50 
+2026-12-14T01:59:30 r0566-e90e50 ok c2c c2c 1 line(s) 64 matrix 240 pairs 
+2026-12-14T01:59:33 r0567-15f561 ok ring shm 1x1 64 same_l3 40.24 M msg/s 2.58 GB/s  e2e p50 8.16 ms p99 13.70 ms 
+2026-12-14T01:59:36 r0568-2b34c7 ok ring aeron_ipc 1x1 64 same_l3 22.55 M msg/s 1.44 GB/s  e2e p50 100 ns p99 2.34 ms 
+2026-12-14T01:59:43 r0569-c4d4d1 ok ring aeron_udp 1x1 64 same_l3 4.59 M msg/s 0.29 GB/s  e2e p50 38.54 ms p99 43.78 ms 
+2026-12-14T02:00:04 r0570-2aff3c ok ring uws 1x1 64 same_l3 0.30 M msg/s 0.02 GB/s  e2e p50 7.52 us p99 2.67 ms 
+2026-12-14T02:00:07 r0571-5d48ba ok ring shm 1x1 64 cross_l3 32.95 M msg/s 2.11 GB/s  e2e p50 3.62 ms p99 8.16 ms 
+2026-12-14T02:00:12 r0572-278db4 ok ring aeron_ipc 1x1 64 cross_l3 11.49 M msg/s 0.74 GB/s  e2e p50 191.49 us p99 10.68 ms 
+2026-12-14T02:00:22 r0573-f5cffa ok ring aeron_udp 1x1 64 cross_l3 3.10 M msg/s 0.20 GB/s  e2e p50 50.59 ms p99 154.14 ms 
+2026-12-14T02:00:48 r0574-e98aae ok ring uws 1x1 64 cross_l3 0.18 M msg/s 0.01 GB/s  e2e p50 9.15 us p99 1.84 ms 
+2026-12-14T02:00:51 r0575-89c129 ok ring shm 1x1 64 smt_sibling 34.37 M msg/s 2.20 GB/s  e2e p50 3.95 ms p99 5.08 ms 
+2026-12-14T02:00:55 r0576-772861 ok ring aeron_ipc 1x1 64 smt_sibling 20.39 M msg/s 1.31 GB/s  e2e p50 5.47 ms p99 8.59 ms 
+2026-12-14T02:01:06 r0577-ced9ca ok ring aeron_udp 1x1 64 smt_sibling 2.54 M msg/s 0.16 GB/s  e2e p50 56.36 ms p99 162.53 ms 
+2026-12-14T02:01:26 r0578-4b31ea ok ring uws 1x1 64 smt_sibling 0.26 M msg/s 0.02 GB/s  e2e p50 4.83 us p99 6.43 us 
+2026-12-14T02:01:29 r0579-0de23f ok ring shm 1x1 128 same_l3 42.90 M msg/s 5.49 GB/s  e2e p50 80 ns p99 1.59 us 
+2026-12-14T02:01:32 r0580-eb8d15 ok ring aeron_ipc 1x1 128 same_l3 27.93 M msg/s 3.57 GB/s  e2e p50 100 ns p99 391.17 us 
+2026-12-14T02:01:45 r0581-cf1f03 ok ring aeron_udp 1x1 128 same_l3 0.92 M msg/s 0.12 GB/s  e2e p50 105.38 ms p99 208.67 ms 
+2026-12-14T02:02:03 r0582-fe634f ok ring uws 1x1 128 same_l3 0.31 M msg/s 0.04 GB/s  e2e p50 187.39 us p99 2.47 ms 
+2026-12-14T02:02:06 r0583-d2723c ok ring shm 1x1 128 cross_l3 26.03 M msg/s 3.33 GB/s  e2e p50 26.35 ms p99 33.42 ms 
+2026-12-14T02:02:10 r0584-62c2d4 ok ring aeron_ipc 1x1 128 cross_l3 16.52 M msg/s 2.11 GB/s  e2e p50 1.09 ms p99 2.51 ms 
+2026-12-14T02:02:25 r0585-2499ed ok ring aeron_udp 1x1 128 cross_l3 0.72 M msg/s 0.09 GB/s  e2e p50 141.56 ms p99 270.53 ms 
+2026-12-14T02:02:45 r0586-7ae174 ok ring uws 1x1 128 cross_l3 0.14 M msg/s 0.02 GB/s  e2e p50 12.48 us p99 1.93 ms 
+2026-12-14T02:02:49 r0587-67289e ok ring shm 1x1 128 smt_sibling 17.06 M msg/s 2.18 GB/s  e2e p50 50.07 ms p99 56.89 ms 
+2026-12-14T02:02:52 r0588-ca0c42 ok ring aeron_ipc 1x1 128 smt_sibling 17.31 M msg/s 2.22 GB/s  e2e p50 1.14 ms p99 3.95 ms 
+2026-12-14T02:03:07 r0589-42f06a ok ring aeron_udp 1x1 128 smt_sibling 0.88 M msg/s 0.11 GB/s  e2e p50 112.72 ms p99 198.18 ms 
+2026-12-14T02:03:24 r0590-13580a ok ring uws 1x1 128 smt_sibling 0.27 M msg/s 0.03 GB/s  e2e p50 5.92 us p99 2.02 ms 
+2026-12-14T02:03:27 r0591-88fef2 ok ring shm 1x1 256 same_l3 16.74 M msg/s 4.29 GB/s  e2e p50 94.72 us p99 1.79 ms 
+2026-12-14T02:03:30 r0592-e4c7b4 ok ring aeron_ipc 1x1 256 same_l3 12.15 M msg/s 3.11 GB/s  e2e p50 1.61 ms p99 5.54 ms 
+2026-12-14T02:03:43 r0593-5bb8dc ok ring aeron_udp 1x1 256 same_l3 0.52 M msg/s 0.13 GB/s  e2e p50 112.72 ms p99 160.43 ms 
+2026-12-14T02:03:57 r0594-8e1411 ok ring uws 1x1 256 same_l3 0.23 M msg/s 0.06 GB/s  e2e p50 6.37 us p99 1.96 ms 
+2026-12-14T02:04:01 r0595-e11a4d ok ring shm 1x1 256 cross_l3 15.43 M msg/s 3.95 GB/s  e2e p50 17.43 ms p99 26.35 ms 
+2026-12-14T02:04:04 r0596-25927c ok ring aeron_ipc 1x1 256 cross_l3 11.22 M msg/s 2.87 GB/s  e2e p50 1.16 ms p99 3.62 ms 
+2026-12-14T02:04:19 r0597-3b9ea8 ok ring aeron_udp 1x1 256 cross_l3 0.43 M msg/s 0.11 GB/s  e2e p50 137.36 ms p99 181.40 ms 
+2026-12-14T02:04:34 r0598-ba3612 ok ring uws 1x1 256 cross_l3 0.13 M msg/s 0.03 GB/s  e2e p50 12.10 us p99 1.63 ms 
+2026-12-14T02:04:37 r0599-ffe94b ok ring shm 1x1 256 smt_sibling 18.12 M msg/s 4.64 GB/s  e2e p50 23.72 ms p99 31.33 ms 
+2026-12-14T02:04:40 r0600-b628f6 ok ring aeron_ipc 1x1 256 smt_sibling 10.46 M msg/s 2.68 GB/s  e2e p50 3.92 ms p99 6.59 ms 
+2026-12-14T02:04:50 r0601-cb3a90 ok ring aeron_udp 1x1 256 smt_sibling 0.76 M msg/s 0.20 GB/s  e2e p50 68.68 ms p99 152.04 ms 
+2026-12-14T02:05:05 r0602-55f106 ok ring uws 1x1 256 smt_sibling 0.24 M msg/s 0.06 GB/s  e2e p50 5.66 us p99 1.88 ms 
+2026-12-14T02:05:07 r0603-db5edf ok ring shm 1x1 512 same_l3 14.59 M msg/s 7.47 GB/s  e2e p50 10.29 ms p99 20.05 ms 
+2026-12-14T02:05:11 r0604-de7b9d ok ring aeron_ipc 1x1 512 same_l3 5.14 M msg/s 2.63 GB/s  e2e p50 4.42 ms p99 7.90 ms 
+2026-12-14T02:05:20 r0605-d8953e ok ring aeron_udp 1x1 512 same_l3 0.38 M msg/s 0.20 GB/s  e2e p50 73.92 ms p99 177.21 ms 
+2026-12-14T02:05:34 r0606-c15b1a ok ring uws 1x1 512 same_l3 0.20 M msg/s 0.10 GB/s  e2e p50 7.01 us p99 1.81 ms 
+2026-12-14T02:05:37 r0607-ac57b1 ok ring shm 1x1 512 cross_l3 15.22 M msg/s 7.79 GB/s  e2e p50 9.63 ms p99 25.56 ms 
+2026-12-14T02:05:40 r0608-37ba08 ok ring aeron_ipc 1x1 512 cross_l3 5.55 M msg/s 2.84 GB/s  e2e p50 4.15 ms p99 8.09 ms 
+2026-12-14T02:05:49 r0609-509dc3 ok ring aeron_udp 1x1 512 cross_l3 0.39 M msg/s 0.20 GB/s  e2e p50 67.63 ms p99 175.11 ms 
+2026-12-14T02:06:04 r0610-4d4bbe ok ring uws 1x1 512 cross_l3 0.13 M msg/s 0.07 GB/s  e2e p50 12.35 us p99 1.83 ms 
+2026-12-14T02:06:07 r0611-981c76 ok ring shm 1x1 512 smt_sibling 12.94 M msg/s 6.63 GB/s  e2e p50 15.27 ms p99 28.44 ms 
+2026-12-14T02:06:10 r0612-9eeb47 ok ring aeron_ipc 1x1 512 smt_sibling 7.53 M msg/s 3.85 GB/s  e2e p50 3.03 ms p99 7.44 ms 
+2026-12-14T02:06:19 r0613-2b971d ok ring aeron_udp 1x1 512 smt_sibling 0.37 M msg/s 0.19 GB/s  e2e p50 80.22 ms p99 139.46 ms 
+2026-12-14T02:06:33 r0614-b637d5 ok ring uws 1x1 512 smt_sibling 0.22 M msg/s 0.11 GB/s  e2e p50 5.66 us p99 1.11 ms 
+2026-12-14T02:06:36 r0615-7d5fc6 ok ring shm 1x1 1024 same_l3 5.60 M msg/s 5.74 GB/s  e2e p50 21.10 ms p99 24.51 ms 
+2026-12-14T02:06:39 r0616-15200d ok ring aeron_ipc 1x1 1024 same_l3 5.08 M msg/s 5.20 GB/s  e2e p50 1.24 ms p99 4.08 ms 
+2026-12-14T02:06:47 r0617-cb2911 ok ring aeron_udp 1x1 1024 same_l3 0.21 M msg/s 0.22 GB/s  e2e p50 68.68 ms p99 128.45 ms 
+2026-12-14T02:06:56 r0618-dd3b34 ok ring uws 1x1 1024 same_l3 0.18 M msg/s 0.19 GB/s  e2e p50 7.07 us p99 1.63 ms 
+2026-12-14T02:06:59 r0619-0bb639 ok ring shm 1x1 1024 cross_l3 4.99 M msg/s 5.11 GB/s  e2e p50 23.20 ms p99 32.37 ms 
+2026-12-14T02:07:03 r0620-76b7b3 ok ring aeron_ipc 1x1 1024 cross_l3 4.17 M msg/s 4.27 GB/s  e2e p50 43.26 us p99 3.98 ms 
+2026-12-14T02:07:11 r0621-1be65b ok ring aeron_udp 1x1 1024 cross_l3 0.20 M msg/s 0.21 GB/s  e2e p50 71.83 ms p99 133.69 ms 
+2026-12-14T02:07:24 r0622-f42d1f ok ring uws 1x1 1024 cross_l3 0.12 M msg/s 0.12 GB/s  e2e p50 13.25 us p99 1.94 ms 
+2026-12-14T02:07:27 r0623-ed781a ok ring shm 1x1 1024 smt_sibling 7.05 M msg/s 7.22 GB/s  e2e p50 17.96 ms p99 26.08 ms 
+2026-12-14T02:07:30 r0624-66dc28 ok ring aeron_ipc 1x1 1024 smt_sibling 3.85 M msg/s 3.95 GB/s  e2e p50 3.23 ms p99 6.39 ms 
+2026-12-14T02:07:39 r0625-5ab3cd ok ring aeron_udp 1x1 1024 smt_sibling 0.20 M msg/s 0.21 GB/s  e2e p50 70.78 ms p99 149.95 ms 
+2026-12-14T02:07:47 r0626-11ce03 ok ring uws 1x1 1024 smt_sibling 0.22 M msg/s 0.23 GB/s  e2e p50 5.66 us p99 1.66 ms 
+2026-12-14T02:07:50 r0627-2b4c10 ok ring shm 1x1 2048 same_l3 3.53 M msg/s 7.24 GB/s  e2e p50 150.53 us p99 9.24 ms 
+2026-12-14T02:07:53 r0628-7bb2f8 ok ring aeron_ipc 1x1 2048 same_l3 1.00 M msg/s 2.05 GB/s  e2e p50 4.88 ms p99 13.17 ms 
+2026-12-14T02:08:02 r0629-1fdea7 ok ring aeron_udp 1x1 2048 same_l3 0.10 M msg/s 0.21 GB/s  e2e p50 70.78 ms p99 137.36 ms 
+2026-12-14T02:08:08 r0630-7da231 ok ring uws 1x1 2048 same_l3 0.18 M msg/s 0.36 GB/s  e2e p50 7.33 us p99 2.01 ms 
+2026-12-14T02:08:11 r0631-d7ff84 ok ring shm 1x1 2048 cross_l3 4.19 M msg/s 8.58 GB/s  e2e p50 9.90 ms p99 21.89 ms 
+2026-12-14T02:08:14 r0632-2e29ba ok ring aeron_ipc 1x1 2048 cross_l3 0.80 M msg/s 1.63 GB/s  e2e p50 8.22 ms p99 13.17 ms 
+2026-12-14T02:08:24 r0633-1cda1d ok ring aeron_udp 1x1 2048 cross_l3 0.10 M msg/s 0.20 GB/s  e2e p50 76.02 ms p99 137.36 ms 
+2026-12-14T02:08:32 r0634-d1d6b6 ok ring uws 1x1 2048 cross_l3 0.10 M msg/s 0.21 GB/s  e2e p50 12.74 us p99 1.56 ms 
+2026-12-14T02:08:35 r0635-88b4d6 ok ring shm 1x1 2048 smt_sibling 3.37 M msg/s 6.89 GB/s  e2e p50 17.17 ms p99 28.97 ms 
+2026-12-14T02:08:39 r0636-b6eb3a ok ring aeron_ipc 1x1 2048 smt_sibling 0.92 M msg/s 1.88 GB/s  e2e p50 7.24 ms p99 13.57 ms 
+2026-12-14T02:08:48 r0637-983169 ok ring aeron_udp 1x1 2048 smt_sibling 0.09 M msg/s 0.18 GB/s  e2e p50 79.17 ms p99 158.33 ms 
+2026-12-14T02:08:54 r0638-245e66 ok ring uws 1x1 2048 smt_sibling 0.22 M msg/s 0.46 GB/s  e2e p50 6.56 us p99 2.21 ms 
+2026-12-14T02:08:57 r0639-899aa7 ok ring shm 1x1 4096 same_l3 1.36 M msg/s 5.56 GB/s  e2e p50 21.36 ms p99 38.01 ms 
+2026-12-14T02:09:00 r0640-c311d6 ok ring aeron_ipc 1x1 4096 same_l3 0.47 M msg/s 1.92 GB/s  e2e p50 6.46 ms p99 14.88 ms 
+2026-12-14T02:09:09 r0641-5319c7 ok ring aeron_udp 1x1 4096 same_l3 0.05 M msg/s 0.21 GB/s  e2e p50 76.02 ms p99 128.45 ms 
+2026-12-14T02:09:14 r0642-4bc8c9 ok ring uws 1x1 4096 same_l3 0.16 M msg/s 0.66 GB/s  e2e p50 7.78 us p99 2.18 ms 
+2026-12-14T02:09:17 r0643-b14d26 ok ring shm 1x1 4096 cross_l3 1.18 M msg/s 4.84 GB/s  e2e p50 25.30 ms p99 40.63 ms 
+2026-12-14T02:09:20 r0644-a7c50e ok ring aeron_ipc 1x1 4096 cross_l3 0.53 M msg/s 2.16 GB/s  e2e p50 6.32 ms p99 10.03 ms 
+2026-12-14T02:09:30 r0645-5df49d ok ring aeron_udp 1x1 4096 cross_l3 0.05 M msg/s 0.20 GB/s  e2e p50 79.17 ms p99 137.36 ms 
+2026-12-14T02:09:36 r0646-54e4ed ok ring uws 1x1 4096 cross_l3 0.09 M msg/s 0.38 GB/s  e2e p50 15.17 us p99 1.96 ms 
+2026-12-14T02:09:39 r0647-77deee ok ring shm 1x1 4096 smt_sibling 1.82 M msg/s 7.45 GB/s  e2e p50 16.06 ms p99 29.75 ms 
+2026-12-14T02:09:42 r0648-2e070e ok ring aeron_ipc 1x1 4096 smt_sibling 0.63 M msg/s 2.60 GB/s  e2e p50 5.08 ms p99 9.90 ms 
+2026-12-14T02:09:50 r0649-819f27 ok ring aeron_udp 1x1 4096 smt_sibling 0.06 M msg/s 0.23 GB/s  e2e p50 58.98 ms p99 154.14 ms 
+2026-12-14T02:09:55 r0650-fc03c0 ok ring uws 1x1 4096 smt_sibling 0.20 M msg/s 0.81 GB/s  e2e p50 6.50 us p99 2.09 ms 
+2026-12-14T02:09:58 r0651-4e7e7e ok ring shm 1x1 8192 same_l3 0.63 M msg/s 5.18 GB/s  e2e p50 25.82 ms p99 30.80 ms 
+2026-12-14T02:10:01 r0652-4aff8e ok ring aeron_ipc 1x1 8192 same_l3 0.31 M msg/s 2.58 GB/s  e2e p50 4.05 ms p99 10.81 ms 
+2026-12-14T02:10:09 r0653-fdc1b8 ok ring aeron_udp 1x1 8192 same_l3 0.03 M msg/s 0.26 GB/s  e2e p50 54.26 ms p99 170.92 ms 
+2026-12-14T02:10:13 r0654-ec1984 ok ring uws 1x1 8192 same_l3 0.15 M msg/s 1.20 GB/s  e2e p50 9.02 us p99 4.75 ms 
+2026-12-14T02:10:16 r0655-1f2a9c ok ring shm 1x1 8192 cross_l3 0.75 M msg/s 6.13 GB/s  e2e p50 9.63 ms p99 29.23 ms 
+2026-12-14T02:10:19 r0656-aac39c ok ring aeron_ipc 1x1 8192 cross_l3 0.33 M msg/s 2.73 GB/s  e2e p50 4.29 ms p99 9.90 ms 
+2026-12-14T02:10:29 r0657-0777b4 ok ring aeron_udp 1x1 8192 cross_l3 0.02 M msg/s 0.19 GB/s  e2e p50 80.22 ms p99 152.04 ms 
+2026-12-14T02:10:33 r0658-438abd ok ring uws 1x1 8192 cross_l3 0.11 M msg/s 0.91 GB/s  e2e p50 1.88 ms p99 8.16 ms 
+2026-12-14T02:10:36 r0659-78e908 ok ring shm 1x1 8192 smt_sibling 0.64 M msg/s 5.26 GB/s  e2e p50 22.94 ms p99 30.28 ms 
+2026-12-14T02:10:39 r0660-e40e3a ok ring aeron_ipc 1x1 8192 smt_sibling 0.30 M msg/s 2.49 GB/s  e2e p50 4.75 ms p99 11.08 ms 
+2026-12-14T02:10:48 r0661-49bb2f ok ring aeron_udp 1x1 8192 smt_sibling 0.03 M msg/s 0.21 GB/s  e2e p50 60.56 ms p99 206.57 ms 
+2026-12-14T02:10:52 r0662-27517e ok ring uws 1x1 8192 smt_sibling 0.18 M msg/s 1.50 GB/s  e2e p50 6.75 us p99 2.74 ms 
+2026-12-14T02:10:55 r0663-c567d9 ok ring shm 1x1 16384 same_l3 0.49 M msg/s 8.06 GB/s  e2e p50 15.27 ms p99 27.39 ms 
+2026-12-14T02:10:58 r0664-82e18e ok ring aeron_ipc 1x1 16384 same_l3 0.16 M msg/s 2.62 GB/s  e2e p50 4.23 ms p99 9.50 ms 
+2026-12-14T02:11:07 r0665-2869eb ok ring aeron_udp 1x1 16384 same_l3 0.01 M msg/s 0.20 GB/s  e2e p50 82.31 ms p99 160.43 ms 
+2026-12-14T02:11:11 r0666-154992 ok ring uws 1x1 16384 same_l3 0.07 M msg/s 1.10 GB/s  e2e p50 667.65 us p99 8.85 ms 
+2026-12-14T02:11:14 r0667-cd2eb3 ok ring shm 1x1 16384 cross_l3 0.47 M msg/s 7.75 GB/s  e2e p50 43.78 us p99 4.23 ms 
+2026-12-14T02:11:17 r0668-f73942 ok ring aeron_ipc 1x1 16384 cross_l3 0.16 M msg/s 2.69 GB/s  e2e p50 659.46 us p99 7.44 ms 
+2026-12-14T02:11:27 r0669-8886e6 ok ring aeron_udp 1x1 16384 cross_l3 0.01 M msg/s 0.19 GB/s  e2e p50 83.36 ms p99 198.18 ms 
+2026-12-14T02:11:31 r0670-7d3901 ok ring uws 1x1 16384 cross_l3 0.06 M msg/s 0.97 GB/s  e2e p50 19.07 us p99 2.51 ms 
+2026-12-14T02:11:34 r0671-80c6c0 ok ring shm 1x1 16384 smt_sibling 0.48 M msg/s 7.93 GB/s  e2e p50 16.19 ms p99 21.89 ms 
+2026-12-14T02:11:37 r0672-38eff1 ok ring aeron_ipc 1x1 16384 smt_sibling 0.18 M msg/s 2.90 GB/s  e2e p50 4.11 ms p99 10.03 ms 
+2026-12-14T02:11:46 r0673-90952f ok ring aeron_udp 1x1 16384 smt_sibling 0.01 M msg/s 0.23 GB/s  e2e p50 66.32 ms p99 160.43 ms 
+2026-12-14T02:11:49 r0674-d0c948 ok ring uws 1x1 16384 smt_sibling 0.14 M msg/s 2.31 GB/s  e2e p50 7.97 us p99 3.62 ms 
+2026-12-14T02:11:52 r0675-51e5fc ok ring shm 1x1 32768 same_l3 0.19 M msg/s 6.09 GB/s  e2e p50 30.59 us p99 3.56 ms 
+2026-12-14T02:11:56 r0676-670bab ok ring aeron_ipc 1x1 32768 same_l3 0.07 M msg/s 2.20 GB/s  e2e p50 5.60 ms p99 13.17 ms 
+2026-12-14T02:12:06 r0677-a9f040 ok ring aeron_udp 1x1 32768 same_l3 0.01 M msg/s 0.17 GB/s  e2e p50 94.90 ms p99 189.79 ms 
+2026-12-14T02:12:10 r0678-877ebb ok ring uws 1x1 32768 same_l3 0.07 M msg/s 2.14 GB/s  e2e p50 11.84 us p99 5.21 ms 
+2026-12-14T02:12:13 r0679-620415 ok ring shm 1x1 32768 cross_l3 0.16 M msg/s 5.30 GB/s  e2e p50 12.65 ms p99 33.42 ms 
+2026-12-14T02:12:16 r0680-76945f ok ring aeron_ipc 1x1 32768 cross_l3 0.10 M msg/s 3.40 GB/s  e2e p50 2.31 ms p99 7.05 ms 
+2026-12-14T02:12:26 r0681-045524 ok ring aeron_udp 1x1 32768 cross_l3 0.01 M msg/s 0.19 GB/s  e2e p50 81.26 ms p99 177.21 ms 
+2026-12-14T02:12:30 r0682-ab6687 ok ring uws 1x1 32768 cross_l3 0.03 M msg/s 0.93 GB/s  e2e p50 31.62 us p99 10.68 ms 
+2026-12-14T02:12:34 r0683-c83795 ok ring shm 1x1 32768 smt_sibling 0.11 M msg/s 3.53 GB/s  e2e p50 39.06 ms p99 49.02 ms 
+2026-12-14T02:12:37 r0684-27e6f2 ok ring aeron_ipc 1x1 32768 smt_sibling 0.18 M msg/s 5.74 GB/s  e2e p50 5.15 us p99 164.86 us 
+2026-12-14T02:12:46 r0685-57b62a ok ring aeron_udp 1x1 32768 smt_sibling 0.01 M msg/s 0.22 GB/s  e2e p50 62.13 ms p99 191.89 ms 
+2026-12-14T02:12:49 r0686-72d7c3 ok ring uws 1x1 32768 smt_sibling 0.07 M msg/s 2.13 GB/s  e2e p50 13.38 us p99 5.47 ms 
+2026-12-14T02:12:52 r0687-931b4d ok ring shm 1x1 65536 same_l3 0.09 M msg/s 6.07 GB/s  e2e p50 12.12 ms p99 20.05 ms 
+2026-12-14T02:12:56 r0688-c0ef6e ok ring aeron_ipc 1x1 65536 same_l3 0.03 M msg/s 1.86 GB/s  e2e p50 6.98 ms p99 11.08 ms 
+2026-12-14T02:13:06 r0689-cb2173 ok ring aeron_udp 1x1 65536 same_l3 0.00 M msg/s 0.20 GB/s  e2e p50 77.07 ms p99 202.38 ms 
+2026-12-14T02:13:09 r0690-74f696 ok ring uws 1x1 65536 same_l3 0.05 M msg/s 3.06 GB/s  e2e p50 21.89 us p99 3.00 ms 
+2026-12-14T02:13:12 r0691-a14a07 ok ring shm 1x1 65536 cross_l3 0.07 M msg/s 4.53 GB/s  e2e p50 23.20 ms p99 32.90 ms 
+2026-12-14T02:13:16 r0692-7dd39c ok ring aeron_ipc 1x1 65536 cross_l3 0.04 M msg/s 2.66 GB/s  e2e p50 4.15 ms p99 10.16 ms 
+2026-12-14T02:13:25 r0693-abe750 ok ring aeron_udp 1x1 65536 cross_l3 0.00 M msg/s 0.21 GB/s  e2e p50 78.12 ms p99 137.36 ms 
+2026-12-14T02:13:28 r0694-1ef587 ok ring uws 1x1 65536 cross_l3 0.03 M msg/s 2.12 GB/s  e2e p50 32.64 us p99 1.96 ms 
+2026-12-14T02:13:31 r0695-439659 ok ring shm 1x1 65536 smt_sibling 0.09 M msg/s 5.61 GB/s  e2e p50 25.03 ms p99 34.34 ms 
+2026-12-14T02:13:35 r0696-e844be ok ring aeron_ipc 1x1 65536 smt_sibling 0.03 M msg/s 1.85 GB/s  e2e p50 7.18 ms p99 10.55 ms 
+2026-12-14T02:13:45 r0697-977512 ok ring aeron_udp 1x1 65536 smt_sibling 0.00 M msg/s 0.20 GB/s  e2e p50 72.88 ms p99 185.60 ms 
+2026-12-14T02:13:48 r0698-4f6044 ok ring uws 1x1 65536 smt_sibling 0.05 M msg/s 3.30 GB/s  e2e p50 56.58 us p99 5.08 ms 
+2026-12-14T02:13:51 r0699-9397ce ok ring shm 1x1 64 same_l3 30.79 M msg/s 1.97 GB/s  e2e p50 450 ns p99 54.53 us 
+2026-12-14T02:13:56 r0700-4eb414 ok ring aeron_ipc 1x1 64 same_l3 10.69 M msg/s 0.68 GB/s  e2e p50 200 ns p99 109.06 us 
+2026-12-14T02:14:08 r0701-52dc3c ok ring aeron_udp 1x1 64 same_l3 2.17 M msg/s 0.14 GB/s  e2e p50 203.78 us p99 2.28 ms 
+2026-12-14T02:14:28 r0702-4f5870 ok ring uws 1x1 64 same_l3 0.22 M msg/s 0.01 GB/s  e2e p50 6.88 us p99 1.84 ms 
+2026-12-14T02:14:33 r0703-0f7230 ok ring shm 1x1 64 cross_l3 14.39 M msg/s 0.92 GB/s  e2e p50 490 ns p99 57.09 us 
+2026-12-14T02:14:39 r0704-0d6644 ok ring aeron_ipc 1x1 64 cross_l3 4.76 M msg/s 0.30 GB/s  e2e p50 370 ns p99 798.72 us 
+2026-12-14T02:14:51 r0705-ecfa46 ok ring aeron_udp 1x1 64 cross_l3 2.16 M msg/s 0.14 GB/s  e2e p50 205.82 us p99 2.07 ms 
+2026-12-14T02:15:18 r0706-d86783 ok ring uws 1x1 64 cross_l3 0.13 M msg/s 0.01 GB/s  e2e p50 12.48 us p99 1.76 ms 
+2026-12-14T02:15:21 r0707-50e682 ok ring shm 1x1 256 same_l3 13.67 M msg/s 3.50 GB/s  e2e p50 9.15 us p99 15.42 us 
+2026-12-14T02:15:25 r0708-95ad19 ok ring aeron_ipc 1x1 256 same_l3 7.26 M msg/s 1.86 GB/s  e2e p50 6.37 us p99 12.48 us 
+2026-12-14T02:15:41 r0709-027f5a ok ring aeron_udp 1x1 256 same_l3 0.19 M msg/s 0.05 GB/s  e2e p50 252.93 us p99 5.87 ms 
+2026-12-14T02:15:56 r0710-8d9a30 ok ring uws 1x1 256 same_l3 0.20 M msg/s 0.05 GB/s  e2e p50 7.01 us p99 1.84 ms 
+2026-12-14T02:15:59 r0711-12a3a2 ok ring shm 1x1 256 cross_l3 10.61 M msg/s 2.72 GB/s  e2e p50 14.40 us p99 24.70 us 
+2026-12-14T02:16:03 r0712-f2cff0 ok ring aeron_ipc 1x1 256 cross_l3 6.49 M msg/s 1.66 GB/s  e2e p50 2.19 us p99 35.58 us 
+2026-12-14T02:16:14 r0713-1e08b0 ok ring aeron_udp 1x1 256 cross_l3 0.55 M msg/s 0.14 GB/s  e2e p50 234.50 us p99 2.57 ms 
+2026-12-14T02:16:31 r0714-db5d1c ok ring uws 1x1 256 cross_l3 0.12 M msg/s 0.03 GB/s  e2e p50 13.12 us p99 1.70 ms 
+2026-12-14T02:16:35 r0715-6bfccd ok ring shm 1x1 1024 same_l3 4.32 M msg/s 4.42 GB/s  e2e p50 3.98 us p99 10.82 us 
+2026-12-14T02:16:38 r0716-580639 ok ring aeron_ipc 1x1 1024 same_l3 3.16 M msg/s 3.24 GB/s  e2e p50 1.85 us p99 8.90 us 
+2026-12-14T02:16:49 r0717-11c0d0 ok ring aeron_udp 1x1 1024 same_l3 0.14 M msg/s 0.15 GB/s  e2e p50 264.19 us p99 3.00 ms 
+2026-12-14T02:16:59 r0718-73bfde ok ring uws 1x1 1024 same_l3 0.17 M msg/s 0.18 GB/s  e2e p50 6.82 us p99 1.99 ms 
+2026-12-14T02:17:02 r0719-acae57 ok ring shm 1x1 1024 cross_l3 2.65 M msg/s 2.71 GB/s  e2e p50 972 ns p99 12.74 us 
+2026-12-14T02:17:06 r0720-c2b20c ok ring aeron_ipc 1x1 1024 cross_l3 1.58 M msg/s 1.62 GB/s  e2e p50 1.26 us p99 17.28 us 
+2026-12-14T02:17:19 r0721-fc4d8a ok ring aeron_udp 1x1 1024 cross_l3 0.12 M msg/s 0.12 GB/s  e2e p50 261.12 us p99 3.56 ms 
+2026-12-14T02:17:33 r0722-1561db ok ring uws 1x1 1024 cross_l3 0.11 M msg/s 0.11 GB/s  e2e p50 13.38 us p99 2.01 ms 
+2026-12-14T02:17:36 r0723-aa387e ok ring shm 1x1 4096 same_l3 1.48 M msg/s 6.06 GB/s  e2e p50 2.02 us p99 6.05 us 
+2026-12-14T02:17:39 r0724-ac2a8e ok ring aeron_ipc 1x1 4096 same_l3 0.67 M msg/s 2.73 GB/s  e2e p50 3.18 us p99 10.82 us 
+2026-12-14T02:17:49 r0725-031d46 ok ring aeron_udp 1x1 4096 same_l3 0.05 M msg/s 0.18 GB/s  e2e p50 216.06 us p99 2.90 ms 
+2026-12-14T02:17:54 r0726-91e0fa ok ring uws 1x1 4096 same_l3 0.15 M msg/s 0.62 GB/s  e2e p50 7.52 us p99 189.44 us 
+2026-12-14T02:17:57 r0727-38e8ef ok ring shm 1x1 4096 cross_l3 0.91 M msg/s 3.74 GB/s  e2e p50 2.80 us p99 12.22 us 
+2026-12-14T02:18:01 r0728-67c0dd ok ring aeron_ipc 1x1 4096 cross_l3 0.28 M msg/s 1.14 GB/s  e2e p50 4.77 us p99 26.50 us 
+2026-12-14T02:18:10 r0729-05e2d3 ok ring aeron_udp 1x1 4096 cross_l3 0.05 M msg/s 0.19 GB/s  e2e p50 216.06 us p99 2.57 ms 
+2026-12-14T02:18:16 r0730-1a135a ok ring uws 1x1 4096 cross_l3 0.09 M msg/s 0.38 GB/s  e2e p50 13.38 us p99 1.91 ms 
+2026-12-14T02:18:20 r0731-3bd1c9 ok ring shm 1x1 64 cross_l3 31.74 M msg/s 2.03 GB/s  e2e p50 10.55 ms p99 44.83 ms 
+2026-12-14T02:18:24 r0732-8d49ab ok ring shm 1x1 64 cross_l3 19.70 M msg/s 1.26 GB/s  e2e p50 3.19 ms p99 14.48 ms 
+2026-12-14T02:18:28 r0733-4e34d8 ok ring shm 1x1 64 cross_l3 29.58 M msg/s 1.89 GB/s  e2e p50 1.94 us p99 2.11 ms 
+2026-12-14T02:18:31 r0734-31a037 ok ring shm 1x1 64 cross_l3 34.98 M msg/s 2.24 GB/s  e2e p50 34.34 ms p99 70.78 ms 
+2026-12-14T02:18:35 r0735-6b43b0 ok ring shm 1x1 64 cross_l3 18.94 M msg/s 1.21 GB/s  e2e p50 1.16 us p99 10.03 ms 
+2026-12-14T02:18:39 r0736-8fc51a ok ring shm 1x1 64 cross_l3 32.66 M msg/s 2.09 GB/s  e2e p50 25.56 ms p99 53.74 ms 
+2026-12-14T02:18:42 r0737-b08c90 ok ring shm 1x1 64 cross_l3 27.15 M msg/s 1.74 GB/s  e2e p50 32.90 ms p99 54.26 ms 
+2026-12-14T02:18:46 r0738-fd8f88 ok ring shm 1x1 64 cross_l3 26.28 M msg/s 1.68 GB/s  e2e p50 18.22 ms p99 33.82 ms 
+2026-12-14T02:18:50 r0739-5e58be ok ring shm 1x1 64 cross_l3 24.66 M msg/s 1.58 GB/s  e2e p50 38.01 ms p99 62.65 ms 
+2026-12-14T02:18:53 r0740-91f764 ok ring shm 1x1 64 cross_l3 25.33 M msg/s 1.62 GB/s  e2e p50 8.22 ms p99 38.54 ms 
+2026-12-14T02:18:57 r0741-dfe94f ok ring shm 1x1 64 cross_l3 27.20 M msg/s 1.74 GB/s  e2e p50 48.50 ms p99 64.23 ms 
+2026-12-14T02:19:01 r0742-77271c ok ring shm 1x1 64 cross_l3 30.47 M msg/s 1.95 GB/s  e2e p50 2.04 us p99 2.80 ms 
+2026-12-14T02:19:04 r0743-85bc28 ok ring shm 1x1 64 cross_l3 33.28 M msg/s 2.13 GB/s  e2e p50 12.26 ms p99 31.85 ms 
+2026-12-14T02:19:08 r0744-44583d ok ring shm 1x1 64 cross_l3 23.96 M msg/s 1.53 GB/s  e2e p50 2.90 ms p99 28.18 ms 
+2026-12-14T02:19:12 r0745-ad3b8c ok ring shm 1x1 64 cross_l3 31.49 M msg/s 2.02 GB/s  e2e p50 14.35 ms p99 37.49 ms 
+2026-12-14T02:19:15 r0746-4afa0e ok ring shm 1x1 64 cross_l3 23.82 M msg/s 1.52 GB/s  e2e p50 962.56 us p99 4.82 ms 
+2026-12-14T02:19:19 r0747-b076a8 ok ring shm 1x1 64 cross_l3 19.42 M msg/s 1.24 GB/s  e2e p50 2.31 ms p99 30.02 ms 
+2026-12-14T02:19:23 r0748-b3bc6c ok ring shm 1x1 64 cross_l3 23.12 M msg/s 1.48 GB/s  e2e p50 35.91 ms p99 47.45 ms 
+2026-12-14T02:19:26 r0749-4e78b3 ok ring shm 1x1 256 cross_l3 13.15 M msg/s 3.37 GB/s  e2e p50 29.23 ms p99 58.98 ms 
+2026-12-14T02:19:30 r0750-523949 ok ring shm 1x1 1024 cross_l3 4.93 M msg/s 5.05 GB/s  e2e p50 2.44 ms p99 5.41 ms 
+2026-12-14T02:19:33 r0751-906454 ok ring shm 1x1 4096 cross_l3 1.23 M msg/s 5.05 GB/s  e2e p50 5.47 ms p99 11.47 ms 
+2026-12-14T02:19:37 r0752-624a7a ok ring shm 1x1 64 cross_l3 29.12 M msg/s 1.86 GB/s  e2e p50 64.23 ms p99 85.46 ms 
+2026-12-14T02:19:40 r0753-4d4650 ok ring shm 1x1 256 cross_l3 18.64 M msg/s 4.77 GB/s  e2e p50 16.71 ms p99 27.13 ms 
+2026-12-14T02:19:43 r0754-0d308d ok ring shm 1x1 1024 cross_l3 4.42 M msg/s 4.52 GB/s  e2e p50 7.84 us p99 13.96 ms 
+2026-12-14T02:19:46 r0755-561813 ok ring shm 1x1 4096 cross_l3 1.18 M msg/s 4.83 GB/s  e2e p50 1.43 us p99 3.39 ms 
+2026-12-14T02:19:50 r0756-4d5d74 ok ring shm 1x1 64 cross_l3 35.09 M msg/s 2.25 GB/s  e2e p50 2.74 ms p99 5.34 ms 
+2026-12-14T02:19:53 r0757-b27d4e ok ring shm 1x1 256 cross_l3 20.38 M msg/s 5.22 GB/s  e2e p50 5.67 ms p99 12.26 ms 
+2026-12-14T02:19:56 r0758-2a7c39 ok ring shm 1x1 1024 cross_l3 7.39 M msg/s 7.57 GB/s  e2e p50 8.85 ms p99 13.43 ms 
+2026-12-14T02:19:59 r0759-7dc403 ok ring shm 1x1 4096 cross_l3 1.01 M msg/s 4.15 GB/s  e2e p50 1.40 us p99 5.67 ms 
+2026-12-14T02:20:03 r0760-434141 ok ring shm 1x1 64 cross_l3 24.96 M msg/s 1.60 GB/s  e2e p50 51.64 ms p99 88.60 ms 
+2026-12-14T02:20:06 r0761-c99ac3 ok ring shm 1x1 256 cross_l3 13.90 M msg/s 3.56 GB/s  e2e p50 27.13 ms p99 40.11 ms 
+2026-12-14T02:20:09 r0762-c619c8 ok ring shm 1x1 1024 cross_l3 4.63 M msg/s 4.74 GB/s  e2e p50 22.41 ms p99 40.11 ms 
+2026-12-14T02:20:12 r0763-73a4f6 ok ring shm 1x1 4096 cross_l3 1.69 M msg/s 6.93 GB/s  e2e p50 12.52 ms p99 23.72 ms 
+2026-12-14T02:20:28 r0764-99090a ok ring shm 1x1 64 cross_l3 1.16 M msg/s 0.07 GB/s  e2e p50 1.62 us p99 1.37 ms 
+2026-12-14T02:20:34 r0765-52807c ok ring shm 1x1 256 cross_l3 1.43 M msg/s 0.37 GB/s  e2e p50 1.30 us p99 1.00 ms 
+2026-12-14T02:20:38 r0766-f9b988 ok ring shm 1x1 1024 cross_l3 1.36 M msg/s 1.39 GB/s  e2e p50 1.51 us p99 1.89 ms 
+2026-12-14T02:20:41 r0767-a7824a ok ring shm 1x1 4096 cross_l3 1.41 M msg/s 5.79 GB/s  e2e p50 1.45 us p99 5.60 ms 
+2026-12-14T02:20:45 r0768-d98580 ok ring shm 1x1 64 cross_l3 24.01 M msg/s 1.54 GB/s  e2e p50 5.14 ms p99 90.70 ms 
+2026-12-14T02:20:49 r0769-26f0c9 ok ring shm 1x1 64 cross_l3 27.44 M msg/s 1.76 GB/s  e2e p50 16.19 ms p99 22.15 ms 
+2026-12-14T02:20:52 r0770-73c62a ok ring shm 1x1 64 cross_l3 30.02 M msg/s 1.92 GB/s  e2e p50 17.17 ms p99 19.01 ms 
+2026-12-14T02:20:56 r0771-f3652f ok ring shm 1x1 64 cross_l3 19.03 M msg/s 1.22 GB/s  e2e p50 390 ns p99 6.37 us 
+2026-12-14T02:21:00 r0772-154c5d ok ring shm 1x1 64 cross_l3 18.53 M msg/s 1.19 GB/s  e2e p50 442 ns p99 464.90 us 
+2026-12-14T02:21:03 r0773-d36d42 ok ring shm 1x1 64 cross_l3 35.39 M msg/s 2.27 GB/s  e2e p50 13.30 ms p99 38.54 ms 
+2026-12-14T02:21:06 r0774-332297 ok ring shm 1x1 4096 cross_l3 1.21 M msg/s 4.95 GB/s  e2e p50 27.13 ms p99 30.02 ms 
+2026-12-14T02:21:09 r0775-f554eb ok ring shm 1x1 64 cross_l3 21.14 M msg/s 1.35 GB/s  e2e p50 382 ns p99 4.05 us 
+2026-12-14T02:21:12 r0776-6761a7 ok ring shm 1x1 4096 cross_l3 1.52 M msg/s 6.22 GB/s  e2e p50 1.08 us p99 325.63 us 
+2026-12-14T02:21:16 r0777-6377a3 ok ring shm 1x1 64 cross_l3 21.25 M msg/s 1.36 GB/s  e2e p50 370 ns p99 2.58 us 
+2026-12-14T02:21:18 r0778-2583a4 ok ring shm 1x1 4096 cross_l3 1.30 M msg/s 5.31 GB/s  e2e p50 1.03 us p99 11.46 us 
+2026-12-14T02:21:21 r0779-baed92 ok ring shm 1x1 64 same_l3 37.09 M msg/s 2.37 GB/s  e2e p50 282 ns p99 27.01 us 
+2026-12-14T02:21:25 r0780-e14910 ok ring aeron_ipc 1x1 64 same_l3 23.26 M msg/s 1.49 GB/s  e2e p50 80 ns p99 342 ns 
+2026-12-14T02:21:32 r0781-4a18de ok ring aeron_udp 1x1 64 same_l3 3.90 M msg/s 0.25 GB/s  e2e p50 173.06 us p99 205.82 us 
+2026-12-14T02:21:55 r0782-3e7a89 ok ring uws 1x1 64 same_l3 0.22 M msg/s 0.01 GB/s  e2e p50 5.98 us p99 10.94 us 
+2026-12-14T02:21:57 r0783-879b2d ok ring shm 1x1 1024 same_l3 11.13 M msg/s 11.39 GB/s  e2e p50 4.51 us p99 7.07 us 
+2026-12-14T02:22:00 r0784-dc9d94 ok ring aeron_ipc 1x1 1024 same_l3 8.00 M msg/s 8.19 GB/s  e2e p50 240 ns p99 4.45 us 
+2026-12-14T02:22:06 r0785-9caa39 ok ring aeron_udp 1x1 1024 same_l3 0.39 M msg/s 0.40 GB/s  e2e p50 160.77 us p99 185.34 us 
+2026-12-14T02:22:12 r0786-f41264 ok ring uws 1x1 1024 same_l3 0.30 M msg/s 0.31 GB/s  e2e p50 4.13 us p99 5.92 us 
+2026-12-14T02:22:15 r0787-4e3b8c ok ring shm 1x1 16384 same_l3 1.11 M msg/s 18.27 GB/s  e2e p50 2.70 us p99 3.79 us 
+2026-12-14T02:22:18 r0788-5913d0 ok ring aeron_ipc 1x1 16384 same_l3 0.59 M msg/s 9.72 GB/s  e2e p50 2.77 us p99 8.10 us 
+2026-12-14T02:22:23 r0789-2666aa ok ring aeron_udp 1x1 16384 same_l3 0.03 M msg/s 0.53 GB/s  e2e p50 154.62 us p99 220.16 us 
+2026-12-14T02:22:26 r0790-93ca88 ok ring uws 1x1 16384 same_l3 0.22 M msg/s 3.59 GB/s  e2e p50 6.11 us p99 9.15 us 
+2026-12-14T02:22:29 r0791-4edc28 ok ring shm 1x1 64 cross_l3 21.18 M msg/s 1.36 GB/s  e2e p50 370 ns p99 2.58 us 
+2026-12-14T02:22:33 r0792-9aa8ae ok ring aeron_ipc 1x1 64 cross_l3 11.93 M msg/s 0.76 GB/s  e2e p50 290 ns p99 1.38 us 
+2026-12-14T02:22:40 r0793-5bf6f3 ok ring aeron_udp 1x1 64 cross_l3 4.27 M msg/s 0.27 GB/s  e2e p50 158.72 us p99 168.96 us 
+2026-12-14T02:23:06 r0794-a1100a ok ring uws 1x1 64 cross_l3 0.16 M msg/s 0.01 GB/s  e2e p50 8.90 us p99 16.51 us 
+2026-12-14T02:23:09 r0795-cef4ea ok ring shm 1x1 1024 cross_l3 3.63 M msg/s 3.72 GB/s  e2e p50 482 ns p99 2.86 us 
+2026-12-14T02:23:12 r0796-e45062 ok ring aeron_ipc 1x1 1024 cross_l3 4.20 M msg/s 4.30 GB/s  e2e p50 692 ns p99 4.13 us 
+2026-12-14T02:23:18 r0797-63340f ok ring aeron_udp 1x1 1024 cross_l3 0.31 M msg/s 0.32 GB/s  e2e p50 216.06 us p99 236.54 us 
+2026-12-14T02:23:28 r0798-d39535 ok ring uws 1x1 1024 cross_l3 0.17 M msg/s 0.18 GB/s  e2e p50 8.51 us p99 15.04 us 
+2026-12-14T02:23:30 r0799-c6410d ok ring shm 1x1 16384 cross_l3 0.61 M msg/s 9.98 GB/s  e2e p50 1.88 us p99 6.18 us 
+2026-12-14T02:23:33 r0800-477d58 ok ring aeron_ipc 1x1 16384 cross_l3 0.28 M msg/s 4.64 GB/s  e2e p50 4.05 us p99 17.54 us 
+2026-12-14T02:23:38 r0801-941797 ok ring aeron_udp 1x1 16384 cross_l3 0.03 M msg/s 0.56 GB/s  e2e p50 150.53 us p99 189.44 us 
+2026-12-14T02:23:41 r0802-0afa8c ok ring uws 1x1 16384 cross_l3 0.12 M msg/s 2.04 GB/s  e2e p50 11.97 us p99 18.56 us 
+2026-12-14T02:23:44 r0803-7c7a5a ok ring shm 1x1 64 same_l3 47.61 M msg/s 3.05 GB/s  e2e p50 50 ns p99 684 ns 
+2026-12-14T02:23:47 r0804-fd79f8 ok ring aeron_ipc 1x1 64 same_l3 36.33 M msg/s 2.32 GB/s  e2e p50 60 ns p99 58.62 us 
+2026-12-14T02:23:53 r0805-393df4 ok ring aeron_udp 1x1 64 same_l3 5.52 M msg/s 0.35 GB/s  e2e p50 987.14 us p99 1.06 ms 
+2026-12-14T02:24:13 r0806-6077fa ok ring uws 1x1 64 same_l3 0.17 M msg/s 0.01 GB/s  e2e p50 7.33 us p99 234.50 us 
+2026-12-14T02:24:16 r0807-127196 ok ring shm 1x1 1024 same_l3 8.96 M msg/s 9.18 GB/s  e2e p50 46.85 us p99 60.67 us 
+2026-12-14T02:24:19 r0808-cd30e1 ok ring aeron_ipc 1x1 1024 same_l3 6.86 M msg/s 7.03 GB/s  e2e p50 52.99 us p99 65.28 us 
+2026-12-14T02:24:27 r0809-21ba8f ok ring aeron_udp 1x1 1024 same_l3 0.24 M msg/s 0.24 GB/s  e2e p50 2.11 ms p99 3.72 ms 
+2026-12-14T02:24:37 r0810-32e5a1 ok ring uws 1x1 1024 same_l3 0.17 M msg/s 0.18 GB/s  e2e p50 7.52 us p99 82.43 us 
+2026-12-14T02:24:40 r0811-6a91fc ok ring shm 1x1 16384 same_l3 0.79 M msg/s 13.02 GB/s  e2e p50 6.75 us p99 44.29 us 
+2026-12-14T02:24:43 r0812-180bb8 ok ring aeron_ipc 1x1 16384 same_l3 0.44 M msg/s 7.22 GB/s  e2e p50 47.36 us p99 59.65 us 
+2026-12-14T02:24:50 r0813-201da8 ok ring aeron_udp 1x1 16384 same_l3 0.02 M msg/s 0.30 GB/s  e2e p50 1.79 ms p99 3.16 ms 
+2026-12-14T02:24:53 r0814-b9a40b ok ring uws 1x1 16384 same_l3 0.12 M msg/s 1.94 GB/s  e2e p50 10.18 us p99 1.89 ms 
+2026-12-14T02:24:57 r0815-660908 ok ring shm 1x1 64 cross_l3 21.87 M msg/s 1.40 GB/s  e2e p50 62.72 us p99 593.92 us 
+2026-12-14T02:25:02 r0816-4d4ec7 ok ring aeron_ipc 1x1 64 cross_l3 7.53 M msg/s 0.48 GB/s  e2e p50 410 ns p99 197.63 us 
+2026-12-14T02:25:11 r0817-11b04d ok ring aeron_udp 1x1 64 cross_l3 3.15 M msg/s 0.20 GB/s  e2e p50 1.70 ms p99 3.06 ms 
+2026-12-14T02:25:42 r0818-a624d2 ok ring uws 1x1 64 cross_l3 0.12 M msg/s 0.01 GB/s  e2e p50 12.61 us p99 154.62 us 
+2026-12-14T02:25:45 r0819-90373f ok ring shm 1x1 1024 cross_l3 4.37 M msg/s 4.47 GB/s  e2e p50 5.22 us p99 84.48 us 
+2026-12-14T02:25:48 r0820-67610b ok ring aeron_ipc 1x1 1024 cross_l3 4.70 M msg/s 4.81 GB/s  e2e p50 10.56 us p99 54.02 us 
+2026-12-14T02:25:56 r0821-581697 ok ring aeron_udp 1x1 1024 cross_l3 0.23 M msg/s 0.23 GB/s  e2e p50 2.15 ms p99 3.59 ms 
+2026-12-14T02:26:10 r0822-29f2c9 ok ring uws 1x1 1024 cross_l3 0.11 M msg/s 0.11 GB/s  e2e p50 12.74 us p99 602.11 us 
+2026-12-14T02:26:13 r0823-f4e32d ok ring shm 1x1 16384 cross_l3 0.38 M msg/s 6.30 GB/s  e2e p50 12.74 us p99 72.19 us 
+2026-12-14T02:26:17 r0824-bd51eb ok ring aeron_ipc 1x1 16384 cross_l3 0.22 M msg/s 3.63 GB/s  e2e p50 35.07 us p99 1.68 ms 
+2026-12-14T02:26:23 r0825-9fcd88 ok ring aeron_udp 1x1 16384 cross_l3 0.02 M msg/s 0.31 GB/s  e2e p50 1.71 ms p99 3.16 ms 
+2026-12-14T02:26:27 r0826-206b0c ok ring uws 1x1 16384 cross_l3 0.07 M msg/s 1.14 GB/s  e2e p50 19.07 us p99 1.88 ms 
+2026-12-14T02:26:31 r0827-203bd5 ok ring shm 1x1 64 same_l3 34.97 M msg/s 2.24 GB/s  e2e p50 3.86 us p99 724.99 us 
+2026-12-14T02:26:34 r0828-abd9ab ok ring aeron_ipc 1x1 64 same_l3 21.02 M msg/s 1.35 GB/s  e2e p50 90 ns p99 1.61 ms 
+2026-12-14T02:26:43 r0829-e48b7d ok ring aeron_udp 1x1 64 same_l3 3.01 M msg/s 0.19 GB/s  e2e p50 14.35 ms p99 18.22 ms 
+2026-12-14T02:27:08 r0830-1da78b ok ring uws 1x1 64 same_l3 0.17 M msg/s 0.01 GB/s  e2e p50 7.46 us p99 1.17 ms 
+2026-12-14T02:27:11 r0831-6a9ef5 ok ring shm 1x1 1024 same_l3 6.79 M msg/s 6.95 GB/s  e2e p50 395.26 us p99 2.18 ms 
+2026-12-14T02:27:14 r0832-3ebda4 ok ring aeron_ipc 1x1 1024 same_l3 6.31 M msg/s 6.46 GB/s  e2e p50 423.94 us p99 929.79 us 
+2026-12-14T02:27:22 r0833-fdc7f6 ok ring aeron_udp 1x1 1024 same_l3 0.23 M msg/s 0.24 GB/s  e2e p50 17.43 ms p99 19.79 ms 
+2026-12-14T02:27:32 r0834-ea0072 ok ring uws 1x1 1024 same_l3 0.17 M msg/s 0.17 GB/s  e2e p50 7.46 us p99 1.38 ms 
+2026-12-14T02:27:35 r0835-df7568 ok ring shm 1x1 16384 same_l3 0.50 M msg/s 8.27 GB/s  e2e p50 366.59 us p99 2.15 ms 
+2026-12-14T02:27:38 r0836-a394ae ok ring aeron_ipc 1x1 16384 same_l3 0.29 M msg/s 4.83 GB/s  e2e p50 3.12 us p99 1.25 ms 
+2026-12-14T02:27:45 r0837-c0640a ok ring aeron_udp 1x1 16384 same_l3 0.02 M msg/s 0.34 GB/s  e2e p50 11.99 ms p99 14.35 ms 
+2026-12-14T02:27:48 r0838-f6674c ok ring uws 1x1 16384 same_l3 0.15 M msg/s 2.38 GB/s  e2e p50 7.97 us p99 48.90 us 
+2026-12-14T02:27:51 r0839-fbdd57 ok ring shm 1x1 64 cross_l3 22.33 M msg/s 1.43 GB/s  e2e p50 34.05 us p99 3.16 ms 
+2026-12-14T02:27:56 r0840-927563 ok ring aeron_ipc 1x1 64 cross_l3 10.11 M msg/s 0.65 GB/s  e2e p50 1.40 us p99 1.19 ms 
+2026-12-14T02:28:05 r0841-15346d ok ring aeron_udp 1x1 64 cross_l3 3.18 M msg/s 0.20 GB/s  e2e p50 13.57 ms p99 17.17 ms 
+2026-12-14T02:28:37 r0842-b76d14 ok ring uws 1x1 64 cross_l3 0.10 M msg/s 0.01 GB/s  e2e p50 14.66 us p99 477.18 us 
+2026-12-14T02:28:40 r0843-9c0d08 ok ring shm 1x1 1024 cross_l3 4.79 M msg/s 4.90 GB/s  e2e p50 95.74 us p99 954.37 us 
+2026-12-14T02:28:44 r0844-4e173d ok ring aeron_ipc 1x1 1024 cross_l3 2.81 M msg/s 2.87 GB/s  e2e p50 6.37 us p99 1.50 ms 
+2026-12-14T02:28:51 r0845-f3c952 ok ring aeron_udp 1x1 1024 cross_l3 0.27 M msg/s 0.27 GB/s  e2e p50 14.75 ms p99 17.17 ms 
+2026-12-14T02:29:05 r0846-0670f4 ok ring uws 1x1 1024 cross_l3 0.10 M msg/s 0.10 GB/s  e2e p50 15.04 us p99 205.82 us 
+2026-12-14T02:29:08 r0847-69b993 ok ring shm 1x1 16384 cross_l3 0.30 M msg/s 4.92 GB/s  e2e p50 27.52 us p99 1.16 ms 
+2026-12-14T02:29:11 r0848-bcee47 ok ring aeron_ipc 1x1 16384 cross_l3 0.16 M msg/s 2.69 GB/s  e2e p50 175.10 us p99 1.63 ms 
+2026-12-14T02:29:18 r0849-1f6907 ok ring aeron_udp 1x1 16384 cross_l3 0.02 M msg/s 0.34 GB/s  e2e p50 11.99 ms p99 15.66 ms 
+2026-12-14T02:29:21 r0850-7fa5c0 ok ring uws 1x1 16384 cross_l3 0.07 M msg/s 1.11 GB/s  e2e p50 21.63 us p99 195.58 us 
+2026-12-14T02:29:25 r0851-401f52 ok ring shm 1x1 64 same_l3 37.36 M msg/s 2.39 GB/s  e2e p50 4.62 ms p99 11.86 ms 
+2026-12-14T02:29:29 r0852-e75da0 ok ring aeron_ipc 1x1 64 same_l3 25.32 M msg/s 1.62 GB/s  e2e p50 200 ns p99 6.39 ms 
+2026-12-14T02:29:38 r0853-9798bc ok ring aeron_udp 1x1 64 same_l3 3.19 M msg/s 0.20 GB/s  e2e p50 108.53 ms p99 122.16 ms 
+2026-12-14T02:30:00 r0854-81dec2 ok ring uws 1x1 64 same_l3 0.24 M msg/s 0.02 GB/s  e2e p50 5.34 us p99 22.66 us 
+2026-12-14T02:30:03 r0855-6b811d ok ring shm 1x1 1024 same_l3 4.45 M msg/s 4.55 GB/s  e2e p50 1.11 us p99 14.48 ms 
+2026-12-14T02:30:06 r0856-fb594c ok ring aeron_ipc 1x1 1024 same_l3 4.18 M msg/s 4.28 GB/s  e2e p50 5.01 ms p99 12.39 ms 
+2026-12-14T02:30:14 r0857-06c5a0 ok ring aeron_udp 1x1 1024 same_l3 0.27 M msg/s 0.27 GB/s  e2e p50 119.01 ms p99 125.30 ms 
+2026-12-14T02:30:21 r0858-16fb60 ok ring uws 1x1 1024 same_l3 0.27 M msg/s 0.27 GB/s  e2e p50 4.45 us p99 8.77 us 
+2026-12-14T02:30:24 r0859-0b517b ok ring shm 1x1 16384 same_l3 0.71 M msg/s 11.70 GB/s  e2e p50 2.67 ms p99 5.47 ms 
+2026-12-14T02:30:27 r0860-f5b2ed ok ring aeron_ipc 1x1 16384 same_l3 0.33 M msg/s 5.42 GB/s  e2e p50 5.14 ms p99 8.45 ms 
+2026-12-14T02:30:32 r0861-d35718 ok ring aeron_udp 1x1 16384 same_l3 0.03 M msg/s 0.47 GB/s  e2e p50 69.73 ms p99 77.07 ms 
+2026-12-14T02:30:35 r0862-c00e1d ok ring uws 1x1 16384 same_l3 0.19 M msg/s 3.19 GB/s  e2e p50 6.75 us p99 11.07 us 
+2026-12-14T02:30:39 r0863-9e28ab ok ring shm 1x1 64 cross_l3 19.97 M msg/s 1.28 GB/s  e2e p50 410 ns p99 15.30 us 
+2026-12-14T02:30:43 r0864-2451a3 ok ring aeron_ipc 1x1 64 cross_l3 13.99 M msg/s 0.90 GB/s  e2e p50 362 ns p99 173.06 us 
+2026-12-14T02:30:50 r0865-ba0556 ok ring aeron_udp 1x1 64 cross_l3 4.68 M msg/s 0.30 GB/s  e2e p50 73.92 ms p99 84.41 ms 
+2026-12-14T02:31:16 r0866-632f9d ok ring uws 1x1 64 cross_l3 0.16 M msg/s 0.01 GB/s  e2e p50 9.02 us p99 18.30 us 
+2026-12-14T02:31:19 r0867-eabe3b ok ring shm 1x1 1024 cross_l3 4.59 M msg/s 4.70 GB/s  e2e p50 548 ns p99 8.64 us 
+2026-12-14T02:31:22 r0868-de5d4d ok ring aeron_ipc 1x1 1024 cross_l3 7.11 M msg/s 7.28 GB/s  e2e p50 4.26 us p99 56.58 us 
+2026-12-14T02:31:28 r0869-eda7f4 ok ring aeron_udp 1x1 1024 cross_l3 0.38 M msg/s 0.39 GB/s  e2e p50 83.36 ms p99 84.41 ms 
+2026-12-14T02:31:37 r0870-b43fd0 ok ring uws 1x1 1024 cross_l3 0.17 M msg/s 0.17 GB/s  e2e p50 8.51 us p99 15.68 us 
+2026-12-14T02:31:40 r0871-444eb3 ok ring shm 1x1 16384 cross_l3 0.56 M msg/s 9.12 GB/s  e2e p50 5.47 us p99 1.04 ms 
+2026-12-14T02:31:43 r0872-21125f ok ring aeron_ipc 1x1 16384 cross_l3 0.34 M msg/s 5.64 GB/s  e2e p50 4.69 ms p99 6.72 ms 
+2026-12-14T02:31:48 r0873-b2a1aa ok ring aeron_udp 1x1 16384 cross_l3 0.03 M msg/s 0.51 GB/s  e2e p50 63.18 ms p99 67.63 ms 
+2026-12-14T02:31:52 r0874-abcf1a ok ring uws 1x1 16384 cross_l3 0.13 M msg/s 2.06 GB/s  e2e p50 11.84 us p99 18.05 us 
+2026-12-14T02:31:55 r0875-552adc ok ring shm 1x1 64 same_l3 40.23 M msg/s 2.57 GB/s  e2e p50 820 ns p99 468.99 us 
+2026-12-14T02:31:58 r0876-f0ae20 ok ring aeron_ipc 1x1 64 same_l3 32.07 M msg/s 2.05 GB/s  e2e p50 90 ns p99 3.28 us 
+2026-12-14T02:32:06 r0877-9bd6ef ok ring aeron_udp 1x1 64 same_l3 4.58 M msg/s 0.29 GB/s  e2e p50 295.70 ms p99 379.58 ms 

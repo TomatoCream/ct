@@ -43,35 +43,35 @@
   ring is (≈ bytes in flight ÷ throughput). Questions 1–2 are answered by =c2c= and, later, paced runs.
 
 * 2. Names in ct
-| First draft (c3)               | ct                                                                 |
-|--------------------------------+--------------------------------------------------------------------|
-| =c3= CLI                       | =ct= (=ct run=, =ct plan=, =ct agent=, =ct topology=, =ct run-info=) |
-| =c3_worker=                    | =ct-core --test ring --role writer\vert{}reader ...=                    |
-| =c3_c2c=                       | =ct-core --test c2c ...= (kind =c2c=, run through a testsuite)       |
-| =c3_ringtest=                  | CTest =test_ring= (+ a TSan build)                                 |
-| =C3_NATIVE=, =C3_OUTPUT=       | =CT_NATIVE=, =CT_OUTPUT= (exist)                                   |
-| =/dev/shm/c3-*=, ="C3RING03"=  | =/dev/shm/ct-<run_id>-w<i>=, ="CTRING01"=                          |
-| §12 host facts (minimum)       | hostinv (exists)                                                   |
-| =topology.hosts=               | =host:= block of the testsuite, plus =agents:= ([[*13. Testsuites][§13]])                       |
-| =results/c2c/<host>.csv=       | =results/<suite>/...= like every kind; the notebook finds c2c runs by =test= |
+| First draft (c3)          | ct                                                                       |
+|---------------------------+--------------------------------------------------------------------------|
+| =c3= CLI                    | =ct= (=ct run=, =ct plan=, =ct agent=, =ct topology=, =ct run-info=)                 |
+| =c3_worker=                 | =ct-core --test ring --role writer\vert{}reader ...=                             |
+| =c3_c2c=                    | =ct-core --test c2c ...= (kind =c2c=, run through a testsuite)               |
+| =c3_ringtest=               | CTest =test_ring= (+ a TSan build)                                         |
+| =C3_NATIVE=, =C3_OUTPUT=    | =CT_NATIVE=, =CT_OUTPUT= (exist)                                             |
+| =/dev/shm/c3-*=, ="C3RING03"= | =/dev/shm/ct-<run_id>-w<i>=, ="CTRING01"=                                    |
+| §12 host facts (minimum)  | hostinv (exists)                                                         |
+| =topology.hosts=            | =host:= block of the testsuite, plus =agents:= ([[*13. Testsuites][§13]])                         |
+| =results/c2c/<host>.csv=    | =results/<suite>/...= like every kind; the notebook finds c2c runs by =test= |
 
 ** Glossary
-| Term       | Meaning                                                                                                   |
-|------------+-----------------------------------------------------------------------------------------------------------|
-| Medium     | How bytes travel: =shm= (our ring), =aeron_ipc=, =aeron_udp=, =uws=; later =tcp=, =udp=                   |
-| Writer     | A process that publishes exactly one stream                                                               |
-| Stream     | One writer's message sequence: one ring, one Aeron stream id, one WebSocket server                        |
-| Reader     | A process that subscribes to one or more streams                                                          |
-| Delivery   | One message received by one reader. A message read by 3 readers = 3 deliveries                            |
-| Message    | =msg_size= bytes = *message header (32 B) + payload*. =msg_size= always includes the header               |
-| Framing    | Bytes a medium adds around a message. Never counted in =msg_size=                                         |
-| Slot       | One fixed-size cell of the ring: framing + message, rounded up to =slot_align=                            |
-| Window     | Bytes one writer may have in flight (published, not yet consumed by the slowest reader)                   |
-| L3 group   | CPUs that share one L3 cache. On AMD = a CCD. Read from sysfs, never hard-coded                           |
-| Placement  | Which CPU each process and driver thread runs on                                                          |
-| Run        | One parameter set of one kind (here: M writers x N readers, one medium, one placement)                    |
-| Testsuite / group | As in ct (plan 002)                                                                                |
-| Node agent | Long-running process per host that spawns, pins and collects =ring= workers                               |
+| Term              | Meaning                                                                                 |
+|-------------------+-----------------------------------------------------------------------------------------|
+| Medium            | How bytes travel: =shm= (our ring), =aeron_ipc=, =aeron_udp=, =uws=; later =tcp=, =udp=             |
+| Writer            | A process that publishes exactly one stream                                             |
+| Stream            | One writer's message sequence: one ring, one Aeron stream id, one WebSocket server      |
+| Reader            | A process that subscribes to one or more streams                                        |
+| Delivery          | One message received by one reader. A message read by 3 readers = 3 deliveries          |
+| Message           | =msg_size= bytes = *message header (32 B) + payload*. =msg_size= always includes the header   |
+| Framing           | Bytes a medium adds around a message. Never counted in =msg_size=                         |
+| Slot              | One fixed-size cell of the ring: framing + message, rounded up to =slot_align=            |
+| Window            | Bytes one writer may have in flight (published, not yet consumed by the slowest reader) |
+| L3 group          | CPUs that share one L3 cache. On AMD = a CCD. Read from sysfs, never hard-coded         |
+| Placement         | Which CPU each process and driver thread runs on                                        |
+| Run               | One parameter set of one kind (here: M writers x N readers, one medium, one placement)  |
+| Testsuite / group | As in ct (plan 002)                                                                     |
+| Node agent        | Long-running process per host that spawns, pins and collects =ring= workers               |
 
 * 3. Toolchain and build
 - As ct: C++20, LLVM 21 + libc++ from the flake, CMake + Ninja, =-O3 -march=native= (=-DCT_NATIVE=OFF= = portable build).
@@ -138,25 +138,25 @@ worker -> agent   DONE {...summary JSON...}  |  DONE {"status":"failed","reason"
   memory; they report =sched_getcpu()=.
 
 ** 4.5 Run states (same for every medium)
-| State   | What happens                                                                            |
-|---------+-----------------------------------------------------------------------------------------|
-| PREPARE | start driver, spawn workers, create + pre-fault rings / streams                         |
-| READY   | barrier: every worker READY                                                             |
-| WARMUP  | first =warmup_bytes= of each stream; recorded, marked =warmup=                          |
-| MEASURE | the next =bytes= of each stream (or until =max_s=); only this counts in headline numbers |
+| State   | What happens                                                                           |
+|---------+----------------------------------------------------------------------------------------|
+| PREPARE | start driver, spawn workers, create + pre-fault rings / streams                        |
+| READY   | barrier: every worker READY                                                            |
+| WARMUP  | first =warmup_bytes= of each stream; recorded, marked =warmup=                             |
+| MEASURE | the next =bytes= of each stream (or until =max_s=); only this counts in headline numbers   |
 | DRAIN   | writers send an END message; readers finish when every stream ended (=drain_timeout_ms=) |
-| COLLECT | agent returns result files                                                              |
-| CLEANUP | kill leftovers, stop driver, delete shm; verify nothing is left                         |
+| COLLECT | agent returns result files                                                             |
+| CLEANUP | kill leftovers, stop driver, delete shm; verify nothing is left                        |
 
 * 5. Message schema
 ** 5.1 Layers
-| Layer             | Owner                         | Size                                                                    | In =msg_size=? |
-|-------------------+-------------------------------+-------------------------------------------------------------------------+----------------|
-| Message header    | ct, identical on every medium | 32 B                                                                    | yes            |
-| Payload           | ct                            | =msg_size - 32=                                                         | yes            |
-| Ring framing      | =shm=                         | 0 B (=framing: inline=, default) or 16 B (=framing: separate=)          | no             |
-| Aeron framing     | Aeron                         | 32 B data frame header; frame aligned to 32 B                           | no             |
-| WebSocket framing | RFC 6455                      | 2 B (≤125 B), 4 B (≤64 KiB), 10 B above; +4 B mask client→server only   | no             |
+| Layer             | Owner                         | Size                                                                  | In =msg_size=? |
+|-------------------+-------------------------------+-----------------------------------------------------------------------+--------------|
+| Message header    | ct, identical on every medium | 32 B                                                                  | yes          |
+| Payload           | ct                            | =msg_size - 32=                                                         | yes          |
+| Ring framing      | =shm=                           | 0 B (=framing: inline=, default) or 16 B (=framing: separate=)            | no           |
+| Aeron framing     | Aeron                         | 32 B data frame header; frame aligned to 32 B                         | no           |
+| WebSocket framing | RFC 6455                      | 2 B (≤125 B), 4 B (≤64 KiB), 10 B above; +4 B mask client→server only | no           |
 
 - =runs.csv= records =msg_size=, =header_bytes= (32), =payload_bytes=, =framing_bytes=, =slot_bytes= (shm) or
   =frame_bytes= (Aeron), and =lines_per_msg= (cache lines one message occupies in the medium's buffer).

@@ -1,0 +1,45 @@
+{
+ "run_id": "r0414-262fc7",
+ "groups": [
+  "write-128m/regions"
+ ],
+ "params": {
+  "repeats": 3,
+  "perf": "counters",
+  "pages": "2m",
+  "region_size": 134217728,
+  "align": 64,
+  "create": "anon_shared",
+  "prefault": "populate",
+  "pattern": "fill",
+  "warmup_passes": 2,
+  "passes": 20,
+  "max_pass_s": 5.0,
+  "threads": 1,
+  "reader": "none",
+  "test": "write",
+  "method": "memset",
+  "msg_size": 65536
+ },
+ "cpu": 1,
+ "host_hash": "15e7268faac7",
+ "perf_mode": "counters",
+ "headline_valid": true,
+ "test": "write",
+ "disasm": {
+  "ok": true,
+  "expected_found": true,
+  "missing": [],
+  "forbidden": [],
+  "vector_width": "scalar"
+ },
+ "glibc": {
+  "version": "ld.so (GNU libc) stable release version 2.42.",
+  "x86_non_temporal_threshold": "0x1800000",
+  "x86_rep_stosb_threshold": "0xffffffffffffffff",
+  "x86_rep_movsb_threshold": "0x1800000",
+  "GLIBC_TUNABLES": null
+ },
+ "status": "skipped",
+ "reason": "anon_shared supports 4k / thp only"
+}

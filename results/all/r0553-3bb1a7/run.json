@@ -1,0 +1,256 @@
+{
+ "run_id": "r0553-3bb1a7",
+ "groups": [
+  "c2c/lines"
+ ],
+ "params": {
+  "repeats": 1,
+  "perf": "off",
+  "placement": "cross_l3",
+  "lines": 512,
+  "round_trips": 0,
+  "test": "c2c"
+ },
+ "cpu": 1,
+ "host_hash": "15e7268faac7",
+ "perf_mode": "off",
+ "headline_valid": true,
+ "test": "c2c",
+ "disasm": null,
+ "glibc": null,
+ "cpus": [
+  1,
+  9
+ ],
+ "cmd": [
+  "/home/df/projects/ct/build/ct-core",
+  "--run_id",
+  "r0553-3bb1a7",
+  "--out",
+  "results/all/r0553-3bb1a7",
+  "--cpu",
+  "1",
+  "--repeats",
+  "1",
+  "--perf",
+  "off",
+  "--placement",
+  "cross_l3",
+  "--lines",
+  "512",
+  "--round_trips",
+  "0",
+  "--test",
+  "c2c",
+  "--cpu_a",
+  "1",
+  "--cpu_b",
+  "9"
+ ],
+ "wall_s": 1.0190918790030992,
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "51258cd7b1c2ab79",
+   "settings": "cd6fa16fd22418b6",
+   "all": "f3219103b66834ea"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-14T01:59:16+0800",
+    "loadavg": [
+     33.77,
+     17.0,
+     8.06
+    ],
+    "uptime_s": 41877.46,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 4662212,
+     "9": 4481434,
+     "min": 4431966,
+     "max": 4718329
+    },
+    "temps_c": {
+     "k10temp.Tctl": 77.375,
+     "k10temp.Tccd1": 79.5,
+     "k10temp.Tccd2": 69.375
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 560012,
+      "comm": "rustc",
+      "cpu_s": 0.07,
+      "cpu_pct": 183.3
+     },
+     {
+      "pid": 598444,
+      "comm": "cp",
+      "cpu_s": 0.04,
+      "cpu_pct": 104.7
+     },
+     {
+      "pid": 595439,
+      "comm": "rustc",
+      "cpu_s": 0.04,
+      "cpu_pct": 104.7
+     },
+     {
+      "pid": 594977,
+      "comm": "rustc",
+      "cpu_s": 0.04,
+      "cpu_pct": 104.7
+     },
+     {
+      "pid": 594157,
+      "comm": "rustc",
+      "cpu_s": 0.04,
+      "cpu_pct": 104.7
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-14T01:59:18+0800",
+    "loadavg": [
+     33.77,
+     17.0,
+     8.06
+    ],
+    "uptime_s": 41878.52,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 4533158,
+     "9": 4351505,
+     "min": 4351345,
+     "max": 4565325
+    },
+    "temps_c": {
+     "k10temp.Tctl": 77.375,
+     "k10temp.Tccd1": 71.875,
+     "k10temp.Tccd2": 72.125
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 560012,
+      "comm": "rustc",
+      "cpu_s": 3.58,
+      "cpu_pct": 339.0
+     },
+     {
+      "pid": 572308,
+      "comm": "clang",
+      "cpu_s": 0.92,
+      "cpu_pct": 87.1
+     },
+     {
+      "pid": 586967,
+      "comm": "rustc",
+      "cpu_s": 0.87,
+      "cpu_pct": 82.4
+     },
+     {
+      "pid": 591556,
+      "comm": "rustc",
+      "cpu_s": 0.85,
+      "cpu_pct": 80.5
+     },
+     {
+      "pid": 594157,
+      "comm": "rustc",
+      "cpu_s": 0.81,
+      "cpu_pct": 76.7
+     }
+    ]
+   }
+  },
+  "drift": [
+   "load-rose@prepare"
+  ]
+ },
+ "status": "ok",
+ "reason": null,
+ "core": {
+  "status": "ok",
+  "reason": null,
+  "test": "c2c",
+  "run_id": "r0553-3bb1a7",
+  "tsc_hz": 2495312102,
+  "lines": 512,
+  "placement": "cross_l3",
+  "cpu_a": 1,
+  "cpu_b": 9,
+  "round_trips": 20000,
+  "repeats": [
+   {
+    "one_way": {
+     "count": 20000,
+     "mean": 8823.67595,
+     "min": 3691,
+     "p50": 5535.5,
+     "p90": 7263.5,
+     "p99": 12991.5,
+     "p999": 823295.5,
+     "max": 2777032
+    }
+   }
+  ],
+  "build": {
+   "name": "ct-core",
+   "compiler": "Clang",
+   "compiler_version": "21.1.8",
+   "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+   "build_type": "Release",
+   "git_commit": "ad1e5a57dfb6",
+   "git_dirty": false,
+   "avx2": true,
+   "avx512": true,
+   "glibc": "2.42",
+   "aeron_version": "aeron version=1.44.1 commit=+guilty",
+   "aeron_path": "/nix/store/1p2khv2dv0swqjcwcz6dsigihvc7hl6m-aeron-cpp-1.50.2",
+   "uws_path": "/nix/store/0i87smgxjn63v7iip3g3f6x8cs3gfjpr-source",
+   "media": [
+    "shm",
+    "aeron_ipc",
+    "aeron_udp",
+    "uws"
+   ],
+   "glibc_tunables_env": null
+  }
+ }
+}

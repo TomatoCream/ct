@@ -1,0 +1,649 @@
+{
+ "run_id": "r0692-7dd39c",
+ "groups": [
+  "ring-latency/size-placement"
+ ],
+ "params": {
+  "perf": "off",
+  "medium": "aeron_ipc",
+  "writers": 1,
+  "readers": 1,
+  "msg_size": 65536,
+  "bytes": 1073741824,
+  "warmup_bytes": 134217728,
+  "max_s": 10.0,
+  "interval_ms": 100,
+  "drain_timeout_ms": 3000,
+  "rate": "max",
+  "placement": "cross_l3",
+  "read_mode": "checksum",
+  "fill": "memset",
+  "poll_limit": 64,
+  "threading": "dedicated",
+  "idle": "noop",
+  "term_length": 33554432,
+  "mtu": 1408,
+  "socket_buf": 2097152,
+  "test": "ring"
+ },
+ "cpu": 1,
+ "host_hash": "15e7268faac7",
+ "perf_mode": "off",
+ "headline_valid": true,
+ "test": "ring",
+ "disasm": null,
+ "glibc": null,
+ "placement": {
+  "writers": [
+   1
+  ],
+  "readers": [
+   9
+  ],
+  "driver": [
+   2,
+   3,
+   4
+  ],
+  "agent": 15,
+  "writer_l3": [
+   0
+  ],
+  "reader_l3": [
+   1
+  ],
+  "driver_l3": [
+   0,
+   0,
+   0
+  ]
+ },
+ "geometry": {
+  "msg_size": 65536,
+  "header_bytes": 32,
+  "payload_bytes": 65504,
+  "framing_bytes": 32,
+  "frame_bytes": 65568,
+  "lines_per_msg": 1024.5,
+  "buffer_bytes": 100663296,
+  "window_bytes": 16777216
+ },
+ "driver": {
+  "cmd": [
+   "aeronmd"
+  ],
+  "env": {
+   "AERON_DIR": "/dev/shm/ct-aeron-r0692-7dd39c",
+   "AERON_DIR_DELETE_ON_START": "true",
+   "AERON_DIR_DELETE_ON_SHUTDOWN": "true",
+   "AERON_THREADING_MODE": "DEDICATED",
+   "AERON_TERM_BUFFER_SPARSE_FILE": "false",
+   "AERON_TERM_BUFFER_LENGTH": "33554432",
+   "AERON_IPC_TERM_BUFFER_LENGTH": "33554432",
+   "AERON_MTU_LENGTH": "1408",
+   "AERON_IPC_MTU_LENGTH": "1408",
+   "AERON_SOCKET_SO_RCVBUF": "2097152",
+   "AERON_SOCKET_SO_SNDBUF": "2097152",
+   "AERON_CONDUCTOR_IDLE_STRATEGY": "noop",
+   "AERON_SENDER_IDLE_STRATEGY": "noop",
+   "AERON_RECEIVER_IDLE_STRATEGY": "noop",
+   "AERON_CONDUCTOR_CPU_AFFINITY": "2",
+   "AERON_SENDER_CPU_AFFINITY": "3",
+   "AERON_RECEIVER_CPU_AFFINITY": "4"
+  },
+  "cpus": [
+   2,
+   3,
+   4
+  ],
+  "dir": "/dev/shm/ct-aeron-r0692-7dd39c",
+  "ready_timeout_s": 20
+ },
+ "ready": {
+  "w0": {
+   "tsc_hz": 2495312113,
+   "perf_counters": 0,
+   "cpu": 1
+  },
+  "r0": {
+   "tsc_hz": 2495312101,
+   "perf_counters": 0,
+   "cpu": 9
+  }
+ },
+ "prepare_s": 2.361915059002058,
+ "start_ns": 1797185595698926741,
+ "exit": {
+  "w0": 0,
+  "r0": 0
+ },
+ "workers": {
+  "w0": {
+   "status": "ok",
+   "reason": null,
+   "test": "ring",
+   "run_id": "r0692-7dd39c",
+   "role": "writer",
+   "id": 0,
+   "medium": "aeron_ipc",
+   "tsc_hz": 2495312113,
+   "stamp_overhead_ns": {
+    "min": 0.400751471,
+    "median": 10.01878677
+   },
+   "aeron": {
+    "version": "aeron version=1.44.1 commit=+guilty",
+    "dir": "/dev/shm/ct-aeron-r0692-7dd39c",
+    "term_length": 33554432,
+    "mtu": 1408,
+    "channel": "aeron:ipc?term-length=33554432|mtu=1408",
+    "stream_id": 1000,
+    "max_payload": 1376,
+    "fragmented": true
+   },
+   "warmup_msgs": 2048,
+   "measure_msgs_planned": 16384,
+   "tx_msgs": 16384,
+   "tx_bytes": 1073741824,
+   "measure_ns": 407062304,
+   "end_seq": 18432,
+   "backpressure": 168933,
+   "backpressure_total": 190405,
+   "truncated": false,
+   "wait": {
+    "count": 16384,
+    "mean": 11556.69714,
+    "min": 530,
+    "p50": 683.5,
+    "p90": 891.5,
+    "p99": 301055.5,
+    "p999": 2088959.5,
+    "p9999": 2736127.5,
+    "max": 2753743
+   },
+   "lag": {
+    "count": 16384,
+    "mean": 0,
+    "min": 0,
+    "p50": 0,
+    "p90": 0,
+    "p99": 0,
+    "p999": 0,
+    "p9999": 0,
+    "max": 0
+   },
+   "rusage_measure": {
+    "minflt": 0,
+    "majflt": 0,
+    "nvcsw": 0,
+    "nivcsw": 84
+   },
+   "counters_measure": {
+    "cycles": null,
+    "instructions": null,
+    "ref_cycles": null,
+    "llc_miss": null,
+    "dtlb_miss": null,
+    "page_faults": null,
+    "context_switches": null,
+    "cpu_migrations": null,
+    "syscalls": null
+   },
+   "cpu": 1,
+   "counters": [],
+   "build": {
+    "name": "ct-core",
+    "compiler": "Clang",
+    "compiler_version": "21.1.8",
+    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+    "build_type": "Release",
+    "git_commit": "ad1e5a57dfb6",
+    "git_dirty": false,
+    "avx2": true,
+    "avx512": true,
+    "glibc": "2.42",
+    "aeron_version": "aeron version=1.44.1 commit=+guilty",
+    "aeron_path": "/nix/store/1p2khv2dv0swqjcwcz6dsigihvc7hl6m-aeron-cpp-1.50.2",
+    "uws_path": "/nix/store/0i87smgxjn63v7iip3g3f6x8cs3gfjpr-source",
+    "media": [
+     "shm",
+     "aeron_ipc",
+     "aeron_udp",
+     "uws"
+    ],
+    "glibc_tunables_env": null
+   },
+   "args": {
+    "aeron_dir": "/dev/shm/ct-aeron-r0692-7dd39c",
+    "bytes": "1073741824",
+    "cpu": "1",
+    "drain_timeout_ms": "3000",
+    "fill": "memset",
+    "id": "0",
+    "idle": "noop",
+    "interval_ms": "100",
+    "max_s": "10.0",
+    "medium": "aeron_ipc",
+    "msg_size": "65536",
+    "mtu": "1408",
+    "out": "/tmp/ct-agent-1000/r0692-7dd39c",
+    "perf": "off",
+    "poll_limit": "64",
+    "rate": "max",
+    "read_mode": "checksum",
+    "readers": "1",
+    "role": "writer",
+    "run_id": "r0692-7dd39c",
+    "socket_buf": "2097152",
+    "term_length": "33554432",
+    "threading": "dedicated",
+    "warmup_bytes": "134217728"
+   }
+  },
+  "r0": {
+   "status": "ok",
+   "reason": null,
+   "test": "ring",
+   "run_id": "r0692-7dd39c",
+   "role": "reader",
+   "id": 0,
+   "medium": "aeron_ipc",
+   "tsc_hz": 2495312101,
+   "stamp_overhead_ns": {
+    "min": 0.4007514729,
+    "median": 10.01878682
+   },
+   "aeron": {
+    "version": "aeron version=1.44.1 commit=+guilty",
+    "dir": "/dev/shm/ct-aeron-r0692-7dd39c",
+    "term_length": 33554432,
+    "mtu": 1408,
+    "channels": [
+     "aeron:ipc?term-length=33554432|mtu=1408"
+    ]
+   },
+   "streams": [
+    {
+     "stream": 0,
+     "rx_msgs": 16384,
+     "rx_bytes": 1073741824,
+     "lost": 0,
+     "corrupt": 0,
+     "empty_polls": 14310,
+     "warmup_msgs": 2048,
+     "measure_ns": 404152851,
+     "first_error": null,
+     "e2e": {
+      "count": 16384,
+      "mean": 4846879.531,
+      "min": 1234785,
+      "p50": 4145151.5,
+      "p90": 7372799.5,
+      "p99": 10158079.5,
+      "p999": 11862015.5,
+      "p9999": 11862015.5,
+      "max": 11926914
+     },
+     "transit": {
+      "count": 16384,
+      "mean": 4835322.525,
+      "min": 1233202,
+      "p50": 4145151.5,
+      "p90": 7307263.5,
+      "p99": 10158079.5,
+      "p999": 11730943.5,
+      "p9999": 11862015.5,
+      "max": 11926313
+     }
+    }
+   ],
+   "rx_msgs": 16384,
+   "rx_bytes": 1073741824,
+   "lost": 0,
+   "corrupt": 0,
+   "empty_polls": 14310,
+   "measure_ns": 404152851,
+   "e2e": {
+    "count": 16384,
+    "mean": 4846879.531,
+    "min": 1234785,
+    "p50": 4145151.5,
+    "p90": 7372799.5,
+    "p99": 10158079.5,
+    "p999": 11862015.5,
+    "p9999": 11862015.5,
+    "max": 11926914
+   },
+   "transit": {
+    "count": 16384,
+    "mean": 4835322.525,
+    "min": 1233202,
+    "p50": 4145151.5,
+    "p90": 7307263.5,
+    "p99": 10158079.5,
+    "p999": 11730943.5,
+    "p9999": 11862015.5,
+    "max": 11926313
+   },
+   "rusage_measure": {
+    "minflt": 0,
+    "majflt": 0,
+    "nvcsw": 0,
+    "nivcsw": 255
+   },
+   "counters_measure": {
+    "cycles": null,
+    "instructions": null,
+    "ref_cycles": null,
+    "llc_miss": null,
+    "dtlb_miss": null,
+    "page_faults": null,
+    "context_switches": null,
+    "cpu_migrations": null,
+    "syscalls": null
+   },
+   "cpu": 9,
+   "counters": [],
+   "build": {
+    "name": "ct-core",
+    "compiler": "Clang",
+    "compiler_version": "21.1.8",
+    "flags": "-O3 -fno-omit-frame-pointer -march=native -std=c++20",
+    "build_type": "Release",
+    "git_commit": "ad1e5a57dfb6",
+    "git_dirty": false,
+    "avx2": true,
+    "avx512": true,
+    "glibc": "2.42",
+    "aeron_version": "aeron version=1.44.1 commit=+guilty",
+    "aeron_path": "/nix/store/1p2khv2dv0swqjcwcz6dsigihvc7hl6m-aeron-cpp-1.50.2",
+    "uws_path": "/nix/store/0i87smgxjn63v7iip3g3f6x8cs3gfjpr-source",
+    "media": [
+     "shm",
+     "aeron_ipc",
+     "aeron_udp",
+     "uws"
+    ],
+    "glibc_tunables_env": null
+   },
+   "args": {
+    "aeron_dir": "/dev/shm/ct-aeron-r0692-7dd39c",
+    "bytes": "1073741824",
+    "cpu": "9",
+    "drain_timeout_ms": "3000",
+    "fill": "memset",
+    "id": "0",
+    "idle": "noop",
+    "interval_ms": "100",
+    "max_s": "10.0",
+    "medium": "aeron_ipc",
+    "msg_size": "65536",
+    "mtu": "1408",
+    "out": "/tmp/ct-agent-1000/r0692-7dd39c",
+    "perf": "off",
+    "poll_limit": "64",
+    "rate": "max",
+    "read_mode": "checksum",
+    "role": "reader",
+    "run_id": "r0692-7dd39c",
+    "socket_buf": "2097152",
+    "streams": "0",
+    "term_length": "33554432",
+    "threading": "dedicated",
+    "warmup_bytes": "134217728"
+   }
+  }
+ },
+ "cleanup": {
+  "killed": [],
+  "removed": [],
+  "left": []
+ },
+ "hostinv": {
+  "host": "n1n1",
+  "hashes": {
+   "hardware": "89f3fe800f4e455a",
+   "platform": "14975395e4959292",
+   "software": "51258cd7b1c2ab79",
+   "settings": "cd6fa16fd22418b6",
+   "all": "f3219103b66834ea"
+  },
+  "snapshots": {
+   "prepare": {
+    "time": "2026-12-14T02:13:12+0800",
+    "loadavg": [
+     53.68,
+     47.53,
+     32.09
+    ],
+    "uptime_s": 42713.42,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 4363227,
+     "9": 4169853,
+     "2": 4363223,
+     "3": 4363229,
+     "4": 4363243,
+     "min": 4139615,
+     "max": 4363235
+    },
+    "temps_c": {
+     "k10temp.Tctl": 75.0,
+     "k10temp.Tccd1": 73.875,
+     "k10temp.Tccd2": 70.625
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 956027,
+      "comm": "ankivec-mcp",
+      "cpu_s": 0.67,
+      "cpu_pct": 866.6
+     },
+     {
+      "pid": 956899,
+      "comm": "ld.lld",
+      "cpu_s": 0.12,
+      "cpu_pct": 155.2
+     },
+     {
+      "pid": 956854,
+      "comm": "clang",
+      "cpu_s": 0.11,
+      "cpu_pct": 142.3
+     },
+     {
+      "pid": 956704,
+      "comm": "clang",
+      "cpu_s": 0.11,
+      "cpu_pct": 142.3
+     },
+     {
+      "pid": 956626,
+      "comm": "clang",
+      "cpu_s": 0.11,
+      "cpu_pct": 142.3
+     }
+    ]
+   },
+   "end": {
+    "time": "2026-12-14T02:13:16+0800",
+    "loadavg": [
+     52.5,
+     47.38,
+     32.13
+    ],
+    "uptime_s": 42716.73,
+    "governor": "performance",
+    "boost": true,
+    "epp": "performance",
+    "thp": "always",
+    "smt_control": "on",
+    "on_ac": {
+     "unavailable": "no Mains power supply (desktop?)"
+    },
+    "platform_profile": {
+     "unavailable": "no platform_profile"
+    },
+    "cpu_khz": {
+     "1": 4327529,
+     "9": 4142464,
+     "2": 4307384,
+     "3": 4307125,
+     "4": 4307063,
+     "min": 4113957,
+     "max": 4280370
+    },
+    "temps_c": {
+     "k10temp.Tctl": 77.125,
+     "k10temp.Tccd1": 76.0,
+     "k10temp.Tccd2": 70.75
+    },
+    "throttle": {
+     "unavailable": "no thermal_throttle counters (Intel only)"
+    },
+    "hugepages_free": {
+     "2048kB": 520,
+     "1048576kB": 0
+    },
+    "busy_procs": [
+     {
+      "pid": 668107,
+      "comm": "omp",
+      "cpu_s": 3.22,
+      "cpu_pct": 97.4
+     },
+     {
+      "pid": 956566,
+      "comm": "clang",
+      "cpu_s": 2.74,
+      "cpu_pct": 82.9
+     },
+     {
+      "pid": 956027,
+      "comm": "ankivec-mcp",
+      "cpu_s": 2.72,
+      "cpu_pct": 82.3
+     },
+     {
+      "pid": 953689,
+      "comm": "cabal",
+      "cpu_s": 2.7,
+      "cpu_pct": 81.7
+     },
+     {
+      "pid": 957317,
+      "comm": "clang",
+      "cpu_s": 1.81,
+      "cpu_pct": 54.8
+     }
+    ]
+   }
+  },
+  "drift": [
+   "load-rose@prepare"
+  ]
+ },
+ "core": {
+  "repeats": [
+   {
+    "e2e_count": 16384,
+    "e2e_mean": 4847026.5,
+    "e2e_p50": 4145151.5,
+    "e2e_p90": 7372799.5,
+    "e2e_p99": 10158079.5,
+    "e2e_p999": 11862015.5,
+    "e2e_p9999": 11862015.5,
+    "e2e_max": 11926914.0,
+    "transit_mean": 4835455.5,
+    "transit_p50": 4145151.5,
+    "transit_p99": 10158079.5,
+    "transit_p999": 11730943.5,
+    "transit_max": 11926313.0,
+    "wait_mean": 11558.832763671875,
+    "wait_p50": 683.5,
+    "wait_p99": 301055.5,
+    "wait_p999": 2088959.5,
+    "wait_max": 2753743.0,
+    "lag_mean": 0.0,
+    "lag_p50": 0.0,
+    "lag_p99": 0.0,
+    "lag_max": 0.0,
+    "tx_msgs_per_s": 40249.36683893972,
+    "tx_gb_per_s": 2.6377825051567534,
+    "rx_msgs_per_s": 40539.11771118497,
+    "rx_gb_per_s": 2.656771618320218,
+    "tx_msgs": 16384,
+    "rx_msgs": 16384,
+    "backpressure": 168933,
+    "lost": 0,
+    "corrupt": 0,
+    "empty_polls": 14310,
+    "identity_err_ns": 12.167236328125,
+    "identity_ok": true,
+    "writer_cycles_per_msg": null,
+    "writer_instructions_per_msg": null,
+    "writer_llc_miss_per_msg": null,
+    "writer_dtlb_miss_per_msg": null,
+    "writer_syscalls_per_msg": null,
+    "writer_ipc": null,
+    "writer_minflt": 0,
+    "writer_majflt": 0,
+    "writer_nvcsw": 0,
+    "writer_nivcsw": 84,
+    "reader_cycles_per_msg": null,
+    "reader_instructions_per_msg": null,
+    "reader_llc_miss_per_msg": null,
+    "reader_dtlb_miss_per_msg": null,
+    "reader_syscalls_per_msg": null,
+    "reader_ipc": null,
+    "reader_minflt": 0,
+    "reader_majflt": 0,
+    "reader_nvcsw": 0,
+    "reader_nivcsw": 255,
+    "flags": "preempted load-rose@prepare",
+    "rate_note": "rate max: e2e ~ queueing (window / throughput)"
+   }
+  ],
+  "run": {
+   "header_bytes": 32,
+   "payload_bytes": 65504,
+   "framing_bytes": 32,
+   "slot_bytes": null,
+   "frame_bytes": 65568,
+   "lines_per_msg": 1024.5,
+   "buffer_bytes": 100663296,
+   "window_bytes": 16777216,
+   "writer_cpus": "1",
+   "reader_cpus": "9",
+   "driver_cpus": "2 3 4",
+   "writer_l3": "0",
+   "reader_l3": "1",
+   "agent_cpu": 15,
+   "stamp_overhead_ns": 10.01878677,
+   "huge_bytes": null,
+   "prefault_ns": null
+  },
+  "tsc_hz": 2495312113
+ },
+ "tsc_hz": 2495312113,
+ "wall_s": 3.4886789730007877,
+ "status": "ok",
+ "reason": null
+}
